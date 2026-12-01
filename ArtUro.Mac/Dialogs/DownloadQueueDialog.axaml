@@ -1,0 +1,97 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AtelierIndexDesktop.Dialogs.DownloadQueueDialog"
+        Title="Download — ArtUro" Width="720" Height="600" MinWidth="320" MinHeight="420"
+        WindowStartupLocation="CenterOwner" Background="{DynamicResource PaperBrush}">
+    <Window.Styles>
+        <StyleInclude Source="/Controls/EditorialPanelStyles.axaml" />
+        <StyleInclude Source="/Dialogs/DownloadQueueStyles.axaml" />
+    </Window.Styles>
+    <Grid RowDefinitions="Auto,Auto,*,Auto">
+        <StackPanel Margin="20,20,20,14" Spacing="5">
+            <TextBlock x:Name="QueueTitleText" Text="Download" FontFamily="Georgia" FontSize="24"
+                       Foreground="{DynamicResource VermilionBrush}" />
+            <TextBlock x:Name="QueueSummaryText" FontSize="12" TextWrapping="Wrap"
+                       Foreground="{DynamicResource TextMutedBrush}" />
+        </StackPanel>
+
+        <Border Grid.Row="1" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="16,0,16,10">
+            <WrapPanel>
+                <Button x:Name="FilterAllButton" Classes="editorial-secondary queue-filter active" Tag="All" Content="Tutti (0)" Click="OnFilterClicked" />
+                <Button x:Name="FilterActiveButton" Classes="editorial-secondary queue-filter" Tag="Active" Content="Attivi (0)" Click="OnFilterClicked" ToolTip.Tip="Download in corso, in attesa e in pausa" />
+                <Button x:Name="FilterFailedButton" Classes="editorial-secondary queue-filter" Tag="Failed" Content="Con errori (0)" Click="OnFilterClicked" />
+                <Button x:Name="FilterCompletedButton" Classes="editorial-secondary queue-filter" Tag="Completed" Content="Completati (0)" Click="OnFilterClicked" />
+            </WrapPanel>
+        </Border>
+
+        <Grid Grid.Row="2">
+            <ListBox x:Name="QueueListBox" Background="Transparent" BorderThickness="0" Padding="16,0"
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <Border Classes="queue-row" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="4,14">
+                            <Grid ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto">
+                                <TextBlock Classes="queue-work-title" Text="{Binding Title}" FontFamily="Georgia" FontSize="16" LineHeight="22"
+                                           TextWrapping="Wrap" Foreground="{DynamicResource InkBrush}" VerticalAlignment="Center" />
+                                <Button Grid.Column="1" Classes="editorial-icon queue-remove" Margin="10,-4,-4,0" VerticalAlignment="Top"
+                                        AutomationProperties.Name="Rimuovi dalla coda" ToolTip.Tip="{Binding RemoveHint}"
+                                        IsEnabled="{Binding CanRemove}" Tag="{Binding Id}" Click="OnRemoveItemClicked">
+                                    <Path Classes="editorial-glyph" Data="M5,5 L19,19 M19,5 L5,19" />
+                                </Button>
+                                <TextBlock Grid.Row="1" Grid.ColumnSpan="2" Text="{Binding Metadata}" FontSize="12" TextWrapping="Wrap"
+                                           Margin="0,3,0,8" Foreground="{DynamicResource TextMutedBrush}" IsVisible="{Binding HasMetadata}" />
+                                <Grid Grid.Row="2" Grid.ColumnSpan="2" ColumnDefinitions="16,*" Margin="0,3,0,0">
+                                    <Path Classes="editorial-glyph" Width="13" Height="13" Data="{Binding StatusGeometry}" Stroke="{Binding StatusBrush}" VerticalAlignment="Top" Margin="0,2,0,0" />
+                                    <TextBlock Grid.Column="1" Text="{Binding StatusLabel}" FontSize="12" TextWrapping="Wrap" Margin="5,0,0,0" Foreground="{Binding StatusBrush}" />
+                                </Grid>
+                                <ProgressBar Grid.Row="3" Grid.ColumnSpan="2" Value="{Binding ProgressValue}" Minimum="0" Maximum="100" Height="4" Margin="0,9,0,0"
+                                             Foreground="{DynamicResource VermilionBrush}" Background="{DynamicResource SageBrush}" IsVisible="{Binding HasProgress}" />
+                                <TextBlock Grid.Row="4" Grid.ColumnSpan="2" Classes="queue-error" Text="{Binding ErrorMessage}" FontSize="12" TextWrapping="Wrap" LineHeight="18"
+                                           Margin="0,7,0,0" Foreground="{DynamicResource InkBrush}" IsVisible="{Binding HasError}" />
+                                <Button Grid.Row="5" Grid.ColumnSpan="2" Classes="editorial-link" Content="Riprova" Margin="0,5,0,-4" HorizontalAlignment="Left"
+                                        AutomationProperties.Name="Riprova questo download" IsVisible="{Binding CanRetry}" Tag="{Binding Id}" Click="OnRetryItemClicked" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <StackPanel x:Name="EmptyQueuePanel" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="24" Spacing="8" IsHitTestVisible="False">
+                <TextBlock x:Name="EmptyQueueTitle" FontFamily="Georgia" FontSize="19" TextAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource InkBrush}" />
+                <TextBlock x:Name="EmptyQueueDescription" FontSize="12" TextAlignment="Center" TextWrapping="Wrap" Foreground="{DynamicResource TextMutedBrush}" />
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="3" x:Name="QueueActionFooter" Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="16,12">
+            <Grid ColumnDefinitions="Auto,*,Auto,Auto">
+                <Button x:Name="PauseResumeButton" Classes="editorial-primary" Click="OnPauseResumeClicked" ToolTip.Tip="Mette in pausa o riprende la coda">
+                    <StackPanel Orientation="Horizontal" Spacing="7">
+                        <Path x:Name="PauseResumeGlyph" Classes="editorial-glyph" Stroke="{DynamicResource HeaderForegroundBrush}" />
+                        <TextBlock x:Name="PauseResumeText" Text="Pausa" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button Grid.Column="2" x:Name="OpenFolderButton" Classes="editorial-secondary" Margin="8,0,8,0" AutomationProperties.Name="Apri cartella dei download" ToolTip.Tip="Apri cartella dei download">
+                    <StackPanel Orientation="Horizontal" Spacing="7">
+                        <Path Classes="editorial-glyph" Data="M2,6 L9,6 L11,9 L22,9 L22,20 L2,20 Z M2,6 L2,4 L9,4 L11,6 L21,6 L21,9" />
+                        <TextBlock x:Name="OpenFolderText" Text="Apri cartella" VerticalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+                <Button Grid.Column="3" x:Name="ManageButton" Classes="editorial-secondary" AutomationProperties.Name="Gestisci la coda">
+                    <StackPanel Orientation="Horizontal" Spacing="7">
+                        <TextBlock Text="Gestisci" VerticalAlignment="Center" />
+                        <Path Classes="editorial-glyph" Width="10" Height="10" Data="M5,8 L12,15 L19,8" />
+                    </StackPanel>
+                    <Button.Flyout>
+                        <Flyout Placement="TopEdgeAlignedRight">
+                            <StackPanel x:Name="QueueManagementPanel" Spacing="3" MaxWidth="252">
+                                <Button x:Name="RetryFailedButton" Classes="editorial-link queue-menu" Content="Riprova tutti gli errori" />
+                                <Button x:Name="ClearFailedButton" Classes="editorial-link queue-menu" Content="Rimuovi errori e temporanei" ToolTip.Tip="Rimuove dalla coda i download falliti e cancella i loro file temporanei parziali" />
+                                <Border BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Margin="0,5" />
+                                <Button x:Name="ClearCompletedButton" Classes="editorial-link queue-menu" Content="Rimuovi voci completate" ToolTip.Tip="Rimuove solo le voci dalla coda; conserva le immagini scaricate" />
+                            </StackPanel>
+                        </Flyout>
+                    </Button.Flyout>
+                </Button>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

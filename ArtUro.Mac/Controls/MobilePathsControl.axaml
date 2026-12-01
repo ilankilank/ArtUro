@@ -1,0 +1,13 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="AtelierIndexDesktop.Controls.MobilePathsControl" Background="{DynamicResource PaperBrush}">
+  <Grid RowDefinitions="Auto,*">
+    <StackPanel Margin="16,12,16,8" Spacing="8">
+      <TextBlock Text="Percorsi" Classes="mobile-title" />
+      <TextBox x:Name="PathSearchBox" Watermark="Cerca un tema o un autore" AutomationProperties.Name="Cerca tra tutti i percorsi" TextChanged="OnPathSearchChanged" />
+      <ComboBox x:Name="PathCategoryBox" HorizontalAlignment="Stretch" SelectionChanged="OnPathCategoryChanged" />
+      <TextBlock x:Name="PathCountText" Classes="mobile-caption" />
+    </StackPanel>
+    <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled" Padding="16,0,16,16">
+      <StackPanel><TextBlock x:Name="NoPathsText" Text="Nessun percorso corrispondente. Prova un altro tema o autore." TextWrapping="Wrap" Margin="0,24" IsVisible="False" /><StackPanel x:Name="PathCardsPanel" /></StackPanel>
+    </ScrollViewer>
+  </Grid>
+</UserControl>

@@ -1,0 +1,63 @@
+# Build .NET
+bin/
+obj/
+
+# Output di pubblicazione e copie portabili generate
+publish/
+publish-*/
+dist/
+ArtUro-Portable/
+
+# Artefatti binari distribuiti separatamente
+*.exe
+*.zip
+*.pdb
+*.apk
+*.aab
+*.ipa
+*.dmg
+*.app/
+
+# Feed e cache NuGet locali
+.nuget/
+.nuget-feed/
+.dotnet-sdk/
+.dotnet-user/
+.tools-local/
+
+# Output diagnostici e smoke test generati
+*-test*.json
+*-retest.json
+*-retest.png
+self-test-output.json
+audit*.json
+publish-smoke.json
+smoke-test.png
+*-test*.png
+arturo-export-fixture.csv
+arturo-export-fixture.json
+*.trace
+*.log
+test_report.json
+test.export.json
+
+# Credenziali, impostazioni personali e certificati di firma
+.env
+.env.*
+!.env.example
+settings.json
+settings.json.new
+.protect_key
+*.pfx
+*.p12
+*.keystore
+*.jks
+*.mobileprovision
+
+# Preferenze e dati locali dell'IDE
+.vs/
+.idea/
+.DS_Store
+Thumbs.db
+*.user
+*.suo

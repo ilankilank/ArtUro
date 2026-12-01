@@ -1,0 +1,85 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AtelierIndexDesktop.Controls.ArtworkCardControl"
+             Width="310" Margin="8">
+    <Border Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="8"
+            ClipToBounds="True">
+        <Grid RowDefinitions="Auto,*,Auto">
+            <!-- Immagine di anteprima -->
+            <Border Grid.Row="0" Height="210" Background="{DynamicResource SageBrush}" ClipToBounds="True">
+                <Panel>
+                    <!-- Placeholder durante il caricamento -->
+                    <TextBlock x:Name="PlaceholderText" Text="Caricamento miniatura…"
+                               VerticalAlignment="Center" HorizontalAlignment="Center"
+                               Foreground="{DynamicResource TextMutedBrush}" FontSize="11" FontStyle="Italic" />
+                    <!-- Immagine opera -->
+                    <Image x:Name="ThumbnailImage" Stretch="Uniform"
+                           RenderOptions.BitmapInterpolationMode="MediumQuality" />
+                </Panel>
+            </Border>
+
+            <!-- Metadati opera -->
+            <StackPanel Grid.Row="1" Margin="12,10,12,6" Spacing="4">
+                <!-- Titolo -->
+                <TextBlock x:Name="TitleText" Text="Titolo dell'opera"
+                           FontFamily="Georgia" FontSize="14" FontWeight="SemiBold"
+                           Foreground="{DynamicResource InkBrush}" TextWrapping="Wrap" MaxLines="2" />
+
+                <!-- Autore -->
+                <TextBlock x:Name="ArtistText" Text="Autore sconosciuto"
+                           FontSize="12" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis" />
+
+                <!-- Badge / Informazioni tecniche -->
+                <WrapPanel Margin="0,6,0,0">
+                    <!-- Fonte -->
+                    <Border Background="{DynamicResource SageBrush}" CornerRadius="4" Padding="6,2" Margin="0,0,4,4">
+                        <TextBlock x:Name="ProviderBadge" Text="Wikimedia" FontSize="10.5"
+                                   Foreground="{DynamicResource InkBrush}" FontWeight="Medium" />
+                    </Border>
+                    <!-- Risoluzione / MP -->
+                    <Border Background="{DynamicResource SageBrush}" CornerRadius="4" Padding="6,2" Margin="0,0,4,4">
+                        <TextBlock x:Name="ResolutionBadge" Text="0 × 0 (0.0 MP)" FontSize="10.5"
+                                   Foreground="{DynamicResource TextMutedBrush}" />
+                    </Border>
+                    <!-- Licenza / Accesso -->
+                    <Border x:Name="LicenseBorder" Background="{DynamicResource SageBrush}" CornerRadius="4" Padding="6,2" Margin="0,0,4,4">
+                        <TextBlock x:Name="LicenseBadge" Text="Pubblico Dominio" FontSize="10.5"
+                                   Foreground="{DynamicResource VermilionBrush}" />
+                    </Border>
+                    <!-- Badge Sincronizzazione / Raccolta -->
+                    <Border x:Name="CollectionStatusBorder" Background="{DynamicResource PrimarySubtleBrush}" CornerRadius="4" Padding="6,2" Margin="0,0,4,4" IsVisible="False">
+                        <TextBlock x:Name="CollectionStatusBadge" Text="✓ In Raccolta" FontSize="10.5"
+                                   Foreground="{DynamicResource VermilionBrush}" FontWeight="SemiBold" />
+                    </Border>
+                    <!-- Badge Curatela / Da Vagliare -->
+                    <Border x:Name="CurationStatusBorder" Background="{DynamicResource SageBrush}" CornerRadius="4" Padding="6,2" Margin="0,0,4,4" IsVisible="False">
+                        <TextBlock x:Name="CurationStatusBadge" Text="" FontSize="10.5"
+                                   Foreground="{DynamicResource TextMutedBrush}" FontWeight="Medium" />
+                    </Border>
+                </WrapPanel>
+            </StackPanel>
+
+            <!-- Barra azioni / pulsanti -->
+            <Border Grid.Row="2" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="10,8" Margin="0,4,0,0">
+                <Grid ColumnDefinitions="*,8,Auto">
+                    <!-- Tasto Scarica / Consulta -->
+                    <Button Grid.Column="0" x:Name="DownloadButton" Classes="vermilion"
+                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                            FontSize="12" Padding="8,6">
+                        <StackPanel Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center">
+                            <TextBlock Text="↓" FontWeight="Bold" />
+                            <TextBlock x:Name="DownloadButtonLabel" Text="Scarica originale" />
+                        </StackPanel>
+                    </Button>
+
+                    <!-- Tasto Scheda / Originale -->
+                    <Button Grid.Column="2" x:Name="OpenSourceButton" Classes="secondary"
+                            ToolTip.Tip="Apri scheda dell'opera nel catalogo della fonte"
+                            FontSize="12" Padding="8,6">
+                        <TextBlock x:Name="OpenSourceButtonText" Text="Scheda ↗" />
+                    </Button>
+                </Grid>
+            </Border>
+        </Grid>
+    </Border>
+</UserControl>

@@ -1,0 +1,195 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:AtelierIndexDesktop.Controls"
+             x:Class="AtelierIndexDesktop.Controls.AboutGuideControl"
+             Background="{DynamicResource PaperBrush}" Foreground="{DynamicResource InkBrush}">
+    <UserControl.Styles>
+        <Style Selector="Border.guide-card">
+            <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="16,13" />
+        </Style>
+        <Style Selector="TextBlock.guide-heading">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Foreground" Value="{DynamicResource VermilionBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style Selector="TextBlock.guide-body">
+            <Setter Property="FontSize" Value="12.5" />
+            <Setter Property="LineHeight" Value="19" />
+            <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style Selector="TextBlock.guide-note">
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="LineHeight" Value="17" />
+            <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+            <Setter Property="TextWrapping" Value="Wrap" />
+        </Style>
+        <Style Selector="TabItem">
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Padding" Value="14,10" />
+        </Style>
+        <Style Selector=":is(UserControl).tablet-guide TabItem">
+            <Setter Property="MinHeight" Value="48" />
+            <Setter Property="FontSize" Value="14" />
+        </Style>
+        <Style Selector=":is(UserControl).tablet-guide TextBlock.guide-body">
+            <Setter Property="FontSize" Value="14" />
+            <Setter Property="LineHeight" Value="21" />
+        </Style>
+        <Style Selector=":is(UserControl).tablet-guide TextBlock.guide-note">
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="LineHeight" Value="19" />
+        </Style>
+    </UserControl.Styles>
+    <Grid RowDefinitions="Auto,*,Auto">
+        <Border Background="{DynamicResource HeaderBackgroundBrush}" Padding="20,16">
+            <Grid ColumnDefinitions="Auto,*">
+                <controls:BrandLogoImage Width="56" Height="56" Margin="0,0,16,0" VerticalAlignment="Center" />
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Spacing="3">
+                    <StackPanel Orientation="Horizontal" Spacing="9">
+                        <TextBlock Text="Benvenuto in ArtUro" FontFamily="Georgia" FontSize="22" FontWeight="Bold"
+                                   Foreground="{DynamicResource HeaderForegroundBrush}" />
+                        <Border Background="{DynamicResource VermilionBrush}" CornerRadius="4" Padding="6,2" VerticalAlignment="Center">
+                            <TextBlock x:Name="VersionLabel" FontSize="10" FontWeight="Bold" Foreground="White" />
+                        </Border>
+                    </StackPanel>
+                    <TextBlock Text="Cerca un’opera, costruisci la tua raccolta, approfondisci l’arte."
+                               FontSize="12" Foreground="{DynamicResource HeaderSubtextBrush}" TextWrapping="Wrap" />
+                </StackPanel>
+            </Grid>
+        </Border>
+        <TabControl Grid.Row="1" x:Name="GuideTabs" SelectedIndex="0" Margin="12,6,12,0">
+            <TabItem Header="Primi passi">
+                <ScrollViewer x:Name="GettingStartedScroll" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Spacing="12" Margin="6,12,6,16">
+                        <TextBlock x:Name="GuideIntroduction" Classes="guide-note" Text="Una prima visita in quattro passi. Puoi riaprire questa guida in qualsiasi momento cliccando sull’uro in alto a sinistra." />
+                        <Border Classes="guide-card">
+                            <StackPanel Spacing="8">
+                                <TextBlock Classes="guide-heading" Text="Email di contatto Wikimedia" />
+                                <TextBlock Classes="guide-body" Text="L'email è facoltativa, tuttavia è consigliata poiché permette ricerche più rapide. L’indirizzo viene inviato a Wikimedia e ad alcune altre fonti come recapito per eventuali problemi tecnici." />
+                                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                    <TextBox x:Name="GuideContactEmailBox" Watermark="nome@esempio.it" MinHeight="48"
+                                             AutomationProperties.Name="Email di contatto Wikimedia" />
+                                    <Button Grid.Column="1" x:Name="SaveGuideContactEmailButton" Classes="vermilion" Content="Salva email"
+                                            MinHeight="48" Click="OnSaveContactEmailClicked" />
+                                </Grid>
+                                <TextBlock x:Name="GuideContactEmailStatus" Classes="guide-note" IsVisible="False"
+                                           AutomationProperties.LiveSetting="Polite" />
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="guide-card">
+                            <StackPanel Spacing="6">
+                                <TextBlock Classes="guide-heading" Text="1. Scegli dove salvare" />
+                                <TextBlock x:Name="SaveLocationGuide" Classes="guide-body" Text="Nella Ricerca, apri l’icona della cartella per scegliere la destinazione dei download. Dall’ingranaggio puoi configurare le chiavi API per le fonti che le richiedono." />
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="guide-card">
+                            <StackPanel Spacing="6">
+                                <TextBlock Classes="guide-heading" Text="2. Trova un artista o un’opera" />
+                                <TextBlock x:Name="SearchGuide" Classes="guide-body" Text="Scrivi un autore, per esempio Odilon Redon; aggiungi un titolo o una serie se vuoi restringere la ricerca. Premi Cerca o Invio. Dai comandi Fonti e Opzioni scegli cataloghi, risoluzione e tipo di accesso." />
+                                <TextBlock Classes="guide-note" Text="Le schede indicano provenienza, dimensioni e licenza. Alcune permettono il download; altre rimandano alla pagina della fonte per la consultazione." />
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="guide-card">
+                            <StackPanel Spacing="6">
+                                <TextBlock Classes="guide-heading" Text="3. Scarica e guarda da vicino" />
+                                <TextBlock x:Name="DownloadGuide" Classes="guide-body" Text="Premi Scarica originale sulla scheda. Segui il trasferimento nella Coda. Quando il pulsante diventa Completato ✓, cliccalo: l’immagine si apre direttamente nella Raccolta, con zoom e trascinamento." />
+                                <TextBlock Classes="guide-note" Text="Per scaricare insieme le opere trovate di un autore, usa Download Completo: trovi i dettagli nella scheda Download e Raccolta." />
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="guide-card">
+                            <StackPanel Spacing="6">
+                                <TextBlock Classes="guide-heading" Text="4. Affianca immagini e letture" />
+                                <TextBlock x:Name="PaneGuide" Classes="guide-body" Text="Nella barra in alto, scegli Ricerca o Raccolta per il pannello sinistro, Percorsi o Biblioteca per quello destro. I tre pulsanti centrali mostrano la sola sinistra, la vista affiancata o la sola destra. Trascina il divisore per regolare lo spazio." />
+                                <TextBlock x:Name="ToolsGuide" Classes="guide-note" Text="Percorsi propone itinerari e artisti; Biblioteca raccoglie saggi e monografie. I due pallini in alto cambiano palette: Avorio e borgogna oppure Pietra e petrolio. Passa il mouse sulle icone per leggerne la funzione." />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="Download e Raccolta">
+                <ScrollViewer x:Name="CollectionGuideScroll" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Spacing="12" Margin="6,12,6,16">
+                        <Border Classes="guide-card">
+                            <StackPanel Spacing="7">
+                                <TextBlock Classes="guide-heading" Text="Download Completo · il precedente Repertorio" />
+                                <TextBlock Classes="guide-body" Text="Inserisci un autore e premi Download Completo. ArtUro cerca nelle fonti attive e mette in coda le immagini scaricabili, salvandole in una sottocartella dell’autore nella destinazione scelta. Puoi continuare a usare il programma durante i trasferimenti." />
+                                <TextBlock Classes="guide-body" Text="Il confronto con i file locali distingue nuove opere, immagini già presenti e possibili versioni a risoluzione maggiore. La barra di avanzamento e la Coda permettono di seguire il lavoro, mettere in pausa, riprendere e riprovare gli errori." />
+                                <TextBlock x:Name="CatalogGuide" Classes="guide-note" Text="Viene creato anche un Catalogo Monografico nella cartella dell’autore, con opere, fonti e riferimenti ai file: aprilo con Leggi Catalogo nella barra di avanzamento. Il risultato dipende dalle opere disponibili nelle fonti attive." />
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="guide-card">
+                            <StackPanel Spacing="7">
+                                <TextBlock Classes="guide-heading" Text="La tua Raccolta, anche da cartelle esistenti" />
+                                <TextBlock x:Name="ArchiveGuide" Classes="guide-body" Text="I download entrano automaticamente nella Raccolta con il nome dell’autore come tag, quando disponibile. Clicca il tag nella barra laterale per vedere insieme le opere dello stesso autore. Con + Cartella aggiungi un archivio locale; Scansiona aggiorna i file rilevati. La barra laterale permette di esplorare cartelle, collezioni e tag: aprila o chiudila dalla linguetta sul bordo sinistro, oppure con Ctrl+B." />
+                                <TextBlock Classes="guide-note" Text="I tag sono salvati nel catalogo di ArtUro e puoi aggiungerli o rimuoverli dalla scheda dell’opera. Il tag autore viene aggiunto anche ai download già presenti nello storico, una sola volta." />
+                                <TextBlock x:Name="GroupTagsGuide" Classes="guide-body" Text="Clicca uno o più tag per selezionarli insieme: la galleria mostra le opere con almeno uno dei tag scelti. Premi Riunisci in cartella…: ArtUro propone l’archivio attivo, oppure quello dei download, e un nome di sottocartella modificabile. Le immagini nella radice del proprio archivio vengono spostate, quelle nelle sottocartelle vengono copiate. Le copie compaiono subito nell’albero e conservano la scheda e i tag dell’opera; i file già presenti non vengono sovrascritti. Puoi usare lo stesso comando anche con un clic destro su un tag selezionato." />
+                                <TextBlock x:Name="MissingTagsGuide" Classes="guide-note" Text="Tag mancanti assegna il tag autore alle immagini che non hanno alcun tag nella cartella download attuale, incluse le sottocartelle. Se l’autore non è disponibile, assegna Autore da identificare. I tag già presenti vengono conservati." />
+                                <TextBlock Classes="guide-body" Text="Cerca per titolo, autore o note; scegli ordinamento, dimensione delle miniature e filtri. I filtri intelligenti aiutano a trovare immagini recenti, grandi, senza autore o da vagliare. La classificazione automatica è un aiuto alla selezione, da verificare sulle singole opere." />
+                                <TextBlock x:Name="ManageArtworksGuide" Classes="guide-body" Text="Clicca una scheda per modificarne titolo, autore e note, aggiungere tag o assegnarla a una collezione. Con Seleziona puoi agire su più opere insieme. Duplicati aiuta a confrontare le copie; nel Cestino puoi ripristinare le opere. Elimina definitivamente rimuove anche il file dal disco." />
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="guide-card">
+                            <StackPanel Spacing="7">
+                                <TextBlock Classes="guide-heading" Text="Un’immagine in tutta l’area della Raccolta" />
+                                <TextBlock x:Name="OpenArtworkGuide" Classes="guide-body" Text="Nella griglia usa le frecce per scegliere una miniatura e Invio per ingrandirla. Puoi anche fare doppio clic sull’immagine o premere Ingrandisci nella scheda. Nel visualizzatore usa ← e → per sfogliare tutte le opere che corrispondono ai filtri. Esc ti riporta alla miniatura dell’ultima opera guardata." />
+                                <TextBlock x:Name="ZoomArtworkGuide" Classes="guide-body" Text="Usa la rotella o + / − per lo zoom. Trascina o premi Maiusc e una freccia per spostarti sui dettagli. Adatta mostra tutta l’opera e 1:1 porta alle dimensioni originali. Il doppio clic alterna le due viste." />
+                                <TextBlock x:Name="AnnotateGuide" Classes="guide-body" Text="Nota apre il Blocco Note sull’immagine corrente. Salva nota o Ctrl+Invio conservano il testo anche nella scheda dell’opera. Per dedicare più spazio all’immagine, scegli il pannello sinistro a tutto schermo nella barra in alto." />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+            <TabItem Header="Info e crediti">
+                <ScrollViewer x:Name="CreditsScroll" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Spacing="12" Margin="6,12,6,16">
+                        <Border Classes="guide-card">
+                            <StackPanel Spacing="7">
+                                <TextBlock Classes="guide-heading" Text="Un archivio visivo e uno spazio di studio" />
+                                <TextBlock x:Name="EditionGuide" Classes="guide-body" Text="ArtUro unisce ricerca di immagini, organizzazione di archivi personali e lettura di saggi d’arte. Questa edizione desktop usa Avalonia UI e .NET, con SkiaSharp per le immagini e SQLite per la Raccolta locale." />
+                                <TextBlock Classes="guide-note" Text="© 2026 ArtUro · ArtUro Team&#10;Software per lo studio e la valorizzazione del patrimonio artistico." />
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="guide-card">
+                            <StackPanel Spacing="7">
+                                <TextBlock Classes="guide-heading" Text="Software libero e versioni ufficiali" />
+                                <TextBlock Classes="guide-body" Text="Il software originale è distribuito sotto GNU GPL versione 3 (GPL-3.0-only). Puoi usarlo, modificarlo e ridistribuirlo rispettando la licenza e rendendo disponibili ai destinatari i sorgenti corrispondenti. Il programma è fornito senza garanzie, nei limiti della licenza." />
+                                <SelectableTextBlock Classes="guide-note" Text="Sorgenti e canali ufficiali: https://github.com/ilankilank/ArtUro" TextWrapping="Wrap" />
+                                <TextBlock Classes="guide-note" Text="Nome e logo identificano il progetto originale. Le versioni derivate devono distinguersi dalle release ufficiali. I testi originali della Biblioteca sono sotto CC BY-SA 4.0; immagini, citazioni e componenti di terzi conservano condizioni proprie. I documenti completi sono nella cartella Legal del pacchetto." />
+                                <Expander Header="Leggi la licenza GPLv3" HorizontalAlignment="Stretch">
+                                    <TextBox x:Name="GplLicenseText" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" Height="240" FontSize="12" AutomationProperties.Name="Testo integrale della licenza GPLv3" />
+                                </Expander>
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="guide-card">
+                            <StackPanel Spacing="7">
+                                <TextBlock Classes="guide-heading" Text="Fonti, istituzioni e progetti" />
+                                <TextBlock Classes="guide-body" Text="Wikimedia Commons e Wikidata; Openverse e Flickr; cataloghi museali fra cui Art Institute of Chicago, Cleveland Museum of Art, The Met, SMK, National Gallery of Art, Yale, Getty, Rijksmuseum e MoMA; Gallica / BnF, Internet Archive e Grand Comics Database; cataloghi commerciali e d’asta, fra cui Meisterdrucke e Invaluable." />
+                                <TextBlock Classes="guide-note" Text="La disponibilità varia per fonte e configurazione. Il pannello Fonti mostra quelle selezionabili. ArtUro deve immagini e metadati agli artisti, alle istituzioni, agli archivi e ai contributori indicati nelle rispettive schede." />
+                                <TextBlock Classes="guide-note" Text="This product uses the Flickr API but is not endorsed or certified by SmugMug, Inc." />
+                            </StackPanel>
+                        </Border>
+                        <Border Classes="guide-card">
+                            <StackPanel Spacing="7">
+                                <TextBlock Classes="guide-heading" Text="Provenienza, diritti e dati locali" />
+                                <TextBlock Classes="guide-body" Text="Consulta la pagina della fonte e la licenza della singola immagine prima di riutilizzarla: la possibilità di scaricare un file non equivale a un’autorizzazione per qualsiasi uso." />
+                                <TextBlock Classes="guide-body" Text="Le ricerche online contattano le fonti selezionate. Le immagini scaricate vengono salvate nella destinazione scelta; la Raccolta, le preferenze e la coda sono gestite localmente. Le credenziali delle fonti si configurano nelle Impostazioni." />
+                            </StackPanel>
+                        </Border>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+        <Border Grid.Row="2" Background="{DynamicResource SageBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="18,10">
+            <Grid ColumnDefinitions="*,Auto">
+                <TextBlock Text="La guida resta sempre disponibile dall’icona dell’uro." Classes="guide-note" VerticalAlignment="Center" Margin="0,0,12,0" />
+                <Button Grid.Column="1" x:Name="CloseGuideButton" Classes="vermilion" Content="Ho capito, iniziamo" Padding="16,7" Click="OnCloseClicked" IsCancel="True" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

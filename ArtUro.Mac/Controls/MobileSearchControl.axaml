@@ -1,0 +1,123 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:controls="clr-namespace:AtelierIndexDesktop.Controls" xmlns:app="clr-namespace:AtelierIndexDesktop" x:Class="AtelierIndexDesktop.Controls.MobileSearchControl" Background="{DynamicResource PaperBrush}">
+  <Grid RowDefinitions="*,Auto">
+    <ScrollViewer x:Name="ResultsScrollViewer" HorizontalScrollBarVisibility="Disabled">
+      <StackPanel MaxWidth="1100">
+        <StackPanel Margin="16,8,16,12" Spacing="8">
+          <Grid x:Name="MobileHeaderActionsGrid" ColumnDefinitions="*,48,48" ColumnSpacing="6">
+            <StackPanel x:Name="SearchBrand" Orientation="Horizontal" Spacing="7" VerticalAlignment="Center"><controls:BrandLogoImage x:Name="MobileBrandLogo" Width="28" Height="28" /><TextBlock Text="ArtUro" FontFamily="{DynamicResource EditorialSerif}" FontSize="22" Foreground="{DynamicResource VermilionBrush}" VerticalAlignment="Center" /></StackPanel>
+            <TextBlock x:Name="SearchSectionTitle" Text="Ricerca" Classes="mobile-title" VerticalAlignment="Center" IsVisible="False" />
+            <Button Grid.Column="1" x:Name="DownloadsButton" Classes="mobile-header-action" Click="OnOpenDownloadsClicked" ToolTip.Tip="Coda dei download" AutomationProperties.Name="Coda dei download"><Grid Width="24" Height="24"><Viewbox Width="22" Height="22"><Canvas Width="24" Height="24"><Path Classes="mobile-header-glyph" Data="M12,3 L12,15 M7,10 L12,15 L17,10 M4,16 L4,21 L20,21 L20,16" /></Canvas></Viewbox><Border x:Name="DownloadsBadge" IsVisible="False" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-7,-9,0" MinWidth="17" Height="17" CornerRadius="9" Padding="3,0" Background="{DynamicResource VermilionBrush}"><TextBlock x:Name="DownloadsBadgeText" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource CardBrush}" HorizontalAlignment="Center" VerticalAlignment="Center" /></Border></Grid></Button>
+
+            <Button Grid.Column="2" x:Name="SearchMenuButton" Classes="mobile-header-action" ToolTip.Tip="Altre azioni" AutomationProperties.Name="Altre azioni di ricerca"><Viewbox Width="22" Height="22"><Canvas Width="24" Height="24"><Path Classes="mobile-header-glyph" Data="M5,12 L5,12.01 M12,12 L12,12.01 M19,12 L19,12.01" StrokeThickness="3" /></Canvas></Viewbox><Button.Flyout><Flyout Placement="BottomEdgeAlignedRight"><StackPanel MaxWidth="250" Spacing="4"><Button x:Name="InventoryButton" Classes="editorial-link" Content="Download Completo" Click="OnInventoryClicked" /><Button x:Name="QuickFolderButton" Classes="editorial-link" Click="OnQuickFolderClicked"><TextBlock x:Name="QuickFolderText" Text="Cartella download" MaxWidth="210" TextTrimming="CharacterEllipsis" /></Button></StackPanel></Flyout></Button.Flyout></Button>
+          </Grid>
+          <TextBox x:Name="MobileArtistBox" Watermark="Artista o autore" AutomationProperties.Name="Artista o autore" KeyDown="OnSearchKeyDown" />
+          <TextBox x:Name="MobileWorkBox" Watermark="Opera o albo (facoltativo)" AutomationProperties.Name="Opera o albo facoltativo" KeyDown="OnSearchKeyDown" />
+          <Grid ColumnDefinitions="*,8,Auto"><Button x:Name="SearchButton" Classes="editorial-primary" Content="Cerca" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="OnSearchClicked" /><Button Grid.Column="2" x:Name="ToggleOptionsButton" Classes="editorial-secondary" Click="OnToggleOptionsClicked"><StackPanel Orientation="Horizontal" Spacing="5"><TextBlock Text="Filtri" /><TextBlock x:Name="ActiveFiltersBadge" /></StackPanel></Button></Grid>
+          <Grid ColumnDefinitions="*,Auto"><TextBlock x:Name="StatusText" Text="Cerca un autore o un'opera per iniziare." Classes="mobile-caption" /><TextBlock Grid.Column="1" x:Name="CountBadgeText" FontSize="13" Margin="6,0,0,0" Foreground="{DynamicResource VermilionBrush}" VerticalAlignment="Center" /></Grid>
+          <ProgressBar x:Name="SearchProgressBar" Height="3" IsIndeterminate="True" Foreground="{DynamicResource VermilionBrush}" Background="{DynamicResource SageBrush}" IsVisible="False" />
+        </StackPanel>
+        <StackPanel Margin="16,0,16,16" Spacing="12">
+          <Border x:Name="EmptyStateBorder" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="8,24"><StackPanel Spacing="8"><TextBlock Text="Esplora l’arte" FontFamily="{DynamicResource EditorialSerif}" FontSize="22" Foreground="{DynamicResource InkBrush}" /><TextBlock Text="Dipinti, stampe e illustrazioni da scoprire, leggere e raccogliere." Classes="mobile-caption" /></StackPanel></Border>
+          <WrapPanel x:Name="CardsContainer" HorizontalAlignment="Center" />
+          <Button x:Name="LoadMoreButton" Classes="editorial-secondary" Content="Mostra altre opere trovate" HorizontalAlignment="Stretch" IsVisible="False" Click="OnLoadMoreClicked" />
+          <Button x:Name="LoadOnlineButton" Classes="editorial-primary" Content="Cerca altre opere online" HorizontalAlignment="Stretch" IsVisible="False" Click="OnLoadOnlineClicked" />
+          <Button x:Name="PrevOnlineButton" Classes="editorial-link" Content="Pagina precedente online" HorizontalAlignment="Stretch" IsVisible="False" Click="OnPrevOnlineClicked" />
+        </StackPanel>
+      </StackPanel>
+    </ScrollViewer>
+
+    <StackPanel Grid.Row="1" Background="{DynamicResource CardBrush}">
+      <Button x:Name="RefreshSearchOrderButton" Classes="editorial-secondary" Content="Aggiorna ordine" IsVisible="False"
+              HorizontalAlignment="Stretch" Margin="16,4" Click="OnRefreshSearchOrderClicked" />
+      <Button x:Name="PrepareSearchIndexesButton" Classes="editorial-secondary" Content="Prepara indici locali" IsVisible="False"
+              HorizontalAlignment="Stretch" Margin="16,4" Click="OnPrepareSearchIndexesClicked" />
+    </StackPanel>
+
+    <Border Grid.RowSpan="2" x:Name="OptionsContentPanel" Background="{DynamicResource PaperBrush}" IsVisible="False" ZIndex="90">
+      <Grid RowDefinitions="Auto,*,Auto">
+        <Grid ColumnDefinitions="*,Auto" Margin="16,8"><TextBlock Text="Filtri di ricerca" Classes="mobile-title" VerticalAlignment="Center" /><Button Grid.Column="1" Content="Chiudi" Classes="editorial-link" Click="OnToggleOptionsClicked" /></Grid>
+        <ScrollViewer Grid.Row="1" Padding="16" HorizontalScrollBarVisibility="Disabled"><StackPanel Spacing="12">
+          <TextBlock Text="Dimensioni delle immagini" Classes="mobile-caption" />
+          <ComboBox x:Name="MinimumBox" SelectedIndex="0" HorizontalAlignment="Stretch"><ComboBoxItem Content="Tutte le dimensioni" /><ComboBoxItem Content="Oltre 2.000 px · Stampa" /><ComboBoxItem Content="1.000–2.000 px · Piccolo" /><ComboBoxItem Content="Sotto 1.000 px · Schede" /><ComboBoxItem Content="Da 4.000 px · Archivio HD" /></ComboBox>
+          <TextBlock Text="Ordinamento" Classes="mobile-caption" /><ComboBox x:Name="SortBox" SelectedIndex="0" HorizontalAlignment="Stretch"><ComboBoxItem Content="Più grandi" /><ComboBoxItem Content="Attribuzione" /><ComboBoxItem Content="Titolo A–Z" /></ComboBox>
+          <TextBlock Text="Accesso" Classes="mobile-caption" /><ComboBox x:Name="AccessBox" SelectedIndex="0" HorizontalAlignment="Stretch"><ComboBoxItem Content="Tutte le opere" /><ComboBoxItem Content="Scaricabili" /><ComboBoxItem Content="Solo schede" /></ComboBox>
+          <CheckBox x:Name="ExtendedCheck" Content="Includi varianti e pseudonimi" IsChecked="True" />
+          <WrapPanel IsVisible="False"><Button x:Name="MobileChipAll" /><Button x:Name="MobileChipPrintLarge" /><Button x:Name="MobileChipPrintSmall" /><Button x:Name="MobileChipCatalogOnly" /><Button x:Name="MobileChipArchiveHd" /></WrapPanel>
+        </StackPanel></ScrollViewer>
+        <Border Grid.Row="2" Padding="16,8" Background="{DynamicResource CardBrush}"><Button Content="Mostra risultati" Classes="editorial-primary" HorizontalAlignment="Stretch" Click="OnToggleOptionsClicked" /></Border>
+      </Grid>
+    </Border>
+
+    <Border Grid.RowSpan="2" x:Name="SettingsOverlay" Background="{DynamicResource PaperBrush}" IsVisible="False" ZIndex="100">
+      <Grid RowDefinitions="Auto,*,Auto">
+        <Grid ColumnDefinitions="Auto,*,Auto" Margin="8,8,16,8"><Button x:Name="SettingsBackButton" Content="Indietro" Classes="editorial-link" IsVisible="False" Click="OnSettingsBackClicked" /><TextBlock Grid.Column="1" x:Name="SettingsPageTitle" Text="Preferenze" Classes="mobile-title" Margin="8,0" VerticalAlignment="Center" /><Button Grid.Column="2" x:Name="SettingsCloseButton" Content="Chiudi" Classes="editorial-link" Click="OnCloseSettingsClicked" /></Grid>
+        <ScrollViewer Grid.Row="1" x:Name="SettingsScrollViewer" Padding="16,0,16,16" HorizontalScrollBarVisibility="Disabled">
+          <StackPanel x:Name="SettingsContentPanel" Spacing="12" MaxWidth="700">
+            <StackPanel x:Name="SettingsHomePanel">
+              <Button Classes="mobile-row" Tag="Appearance" Click="OnSettingsPageClicked"><StackPanel Spacing="5"><TextBlock Text="Aspetto" FontFamily="{DynamicResource EditorialSerif}" FontSize="20" /><TextBlock Text="Palette e temi ricavati dalle opere" Classes="mobile-caption" /></StackPanel></Button>
+              <Button Classes="mobile-row" Tag="Accessibility" Click="OnSettingsPageClicked"><StackPanel Spacing="5"><TextBlock Text="Accessibilità" FontFamily="{DynamicResource EditorialSerif}" FontSize="20" /><TextBlock Text="Dimensioni dei pulsanti delle barre" Classes="mobile-caption" /></StackPanel></Button>
+              <Button Classes="mobile-row" Tag="Folders" Click="OnSettingsPageClicked"><StackPanel Spacing="5"><TextBlock Text="Cartella download" FontFamily="{DynamicResource EditorialSerif}" FontSize="20" /><TextBlock x:Name="DownloadFolderSummary" Classes="mobile-caption" /></StackPanel></Button>
+              <Button Classes="mobile-row" Tag="Sources" Click="OnSettingsPageClicked"><StackPanel Spacing="5"><TextBlock Text="Fonti" FontFamily="{DynamicResource EditorialSerif}" FontSize="20" /><TextBlock Text="Musei, archivi, cataloghi e credenziali" Classes="mobile-caption" /></StackPanel></Button>
+              <Button Classes="mobile-row" Tag="Storage" Click="OnSettingsPageClicked"><StackPanel Spacing="5"><TextBlock Text="Spazio sul dispositivo" FontFamily="{DynamicResource EditorialSerif}" FontSize="20" /><TextBlock Text="Gestisci le anteprime temporanee" Classes="mobile-caption" /></StackPanel></Button>
+              <Expander Header="Backup e ripristino" HorizontalAlignment="Stretch" Margin="0,12,0,0"><controls:BackupPanelControl /></Expander>
+              <Expander Header="Privacy e computer condivisi" HorizontalAlignment="Stretch" Margin="0,12,0,0"><TextBox x:Name="MobilePrivacyText" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" Height="240" AutomationProperties.Name="Informativa privacy e dati locali" /></Expander>
+              <Expander Header="Licenza e progetto" Margin="0,12,0,0" HorizontalAlignment="Stretch">
+                <StackPanel Spacing="10">
+                  <TextBlock x:Name="MobileVersionText" Classes="mobile-caption" />
+                  <TextBlock Text="© 2026 ArtUro Team e contributori. Software originale sotto GNU GPL versione 3 (GPL-3.0-only): puoi usarlo, modificarlo e ridistribuirlo rispettando la licenza e fornendo ai destinatari i sorgenti corrispondenti. Il programma è fornito senza garanzie, nei limiti della licenza." Classes="mobile-caption" TextWrapping="Wrap" />
+                  <SelectableTextBlock Text="Sorgenti e canali ufficiali: https://github.com/ilankilank/ArtUro" TextWrapping="Wrap" />
+                  <TextBlock Text="Le versioni derivate devono distinguersi dalle release ufficiali. Biblioteca, immagini e componenti di terzi conservano condizioni proprie. I documenti di licenza e la politica del nome e del logo sono nella cartella Legal del pacchetto e nel repository." Classes="mobile-caption" TextWrapping="Wrap" />
+                  <TextBlock Text="I testi originali della Biblioteca sono disponibili sotto CC BY-SA 4.0, con attribuzione e condivisione degli adattamenti sotto la stessa licenza. Citazioni, immagini e altri materiali di terzi conservano i propri diritti." Classes="mobile-caption" TextWrapping="Wrap" />
+                  <TextBlock Text="This product uses the Flickr API but is not endorsed or certified by SmugMug, Inc." Classes="mobile-caption" TextWrapping="Wrap" />
+                  <Expander Header="Leggi la GPLv3" HorizontalAlignment="Stretch">
+                    <TextBox x:Name="MobileGplLicenseText" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" Height="240" FontSize="12" AutomationProperties.Name="Testo integrale della licenza GPLv3" />
+                  </Expander>
+                </StackPanel>
+              </Expander>
+            </StackPanel>
+            <StackPanel x:Name="SettingsAppearancePanel" Spacing="12" IsVisible="False"><TextBlock Text="La palette si applica subito e viene conservata al riavvio." Classes="mobile-caption" /><ComboBox x:Name="MobileThemeBox" HorizontalAlignment="Stretch" SelectionChanged="OnMobileThemeChanged" /><TextBlock Text="Puoi creare altri temi dalla scheda di un’opera nella Raccolta." Classes="mobile-caption" /><Button x:Name="DeleteThemeButton" Classes="editorial-link" Content="Elimina tema personalizzato" IsVisible="False" Click="OnDeleteThemeClicked" /><TextBlock x:Name="ThemeStatusText" Classes="mobile-caption" /></StackPanel>
+            <StackPanel x:Name="SettingsAccessibilityPanel" Spacing="8" IsVisible="False">
+              <CheckBox x:Name="LargeToolbarButtonsCheck" Content="Pulsanti più grandi" Click="OnLargeToolbarButtonsClicked" />
+              <TextBlock Text="Ingrandisce i pulsanti della barra in basso sul telefono e di quella in alto sul tablet." Classes="mobile-caption" />
+            </StackPanel>
+            <StackPanel x:Name="SettingsFoldersPanel" Spacing="12" IsVisible="False"><TextBlock Text="Le opere scaricate saranno disponibili anche nella Raccolta." Classes="mobile-caption" /><TextBox x:Name="DownloadFolderBox" Watermark="Cartella di salvataggio" TextChanged="OnDownloadFolderTextChanged" /><Button x:Name="BrowseFolderButton" Classes="editorial-primary" Content="Cambia cartella…" Click="OnBrowseFolderClicked" /><Button x:Name="DefaultFolderButton" Classes="editorial-link" Content="Usa la cartella dell'app" Click="OnDefaultFolderClicked" /></StackPanel>
+            <StackPanel x:Name="SettingsStoragePanel" Spacing="12" IsVisible="False"><TextBlock Text="Libera le anteprime temporanee. Opere e appunti salvati vengono conservati." Classes="mobile-caption" /><Button x:Name="ClearCacheButton" Content="Svuota cache" Classes="editorial-secondary" Click="OnClearCacheClicked" /><TextBlock x:Name="CacheStatusText" Classes="mobile-caption" /></StackPanel>
+            <StackPanel x:Name="SettingsSourcesPanel" Spacing="12" IsVisible="False">
+              <TextBox x:Name="MobileSourceSearchBox" Watermark="Cerca una fonte" TextChanged="OnMobileSourceSearchChanged" />
+              <ComboBox x:Name="MobileSourceCategoryBox" HorizontalAlignment="Stretch" SelectionChanged="OnMobileSourceCategoryChanged" />
+              <TextBlock x:Name="MobileSourceCountText" Classes="mobile-caption" />
+              <Grid ColumnDefinitions="*,*"><Button x:Name="SelectAllMuseumsButton" Content="Seleziona visibili" Classes="editorial-link" Click="OnSelectAllMuseumsClicked" /><Button Grid.Column="1" x:Name="DeselectAllMuseumsButton" Content="Deseleziona" Classes="editorial-link" Click="OnDeselectAllMuseumsClicked" /></Grid>
+              <StackPanel x:Name="MuseumChecksPanel" />
+              <TextBlock x:Name="NoMobileSourcesText" Text="Nessuna fonte corrispondente." Classes="mobile-caption" IsVisible="False" />
+              <Expander Header="Canali di ricerca" HorizontalContentAlignment="Stretch">
+                <StackPanel Spacing="8">
+                  <CheckBox x:Name="WikimediaCheck" Content="Wikimedia Commons" IsChecked="True" />
+                  <CheckBox x:Name="ArchiveOrgCheck" Content="Internet Archive" IsChecked="True" />
+                  <CheckBox x:Name="MuseumsCheck" Content="Collezioni museali" IsChecked="True" />
+                  <CheckBox x:Name="OpenverseCheck" Content="Openverse" IsChecked="True" />
+                  <CheckBox x:Name="AuctionsCheck" Content="Case d'asta" IsVisible="{x:Static app:AuctionClient.IsEnabled}"
+                            IsChecked="{x:Static app:AuctionClient.IsEnabled}" />
+                  <CheckBox x:Name="FlickrPublicCheck" Content="Flickr API diretta" />
+                </StackPanel>
+              </Expander>
+              <Expander x:Name="MobileCredentialsExpander" Header="Credenziali e contatto" HorizontalContentAlignment="Stretch"><StackPanel Spacing="8"><TextBlock Text="Email di contatto per Wikimedia" Classes="mobile-caption" /><TextBox x:Name="ContactEmailBox" Watermark="nome@dominio.it" /><TextBlock Text="Flickr" Classes="mobile-caption" /><TextBox x:Name="FlickrApiKeyBox" Watermark="Chiave API Flickr" PasswordChar="●" /><TextBlock Text="Smithsonian" Classes="mobile-caption" /><TextBox x:Name="SmithsonianApiKeyBox" Watermark="Chiave API Smithsonian" PasswordChar="●" /><TextBlock Text="Europeana" Classes="mobile-caption" /><TextBox x:Name="EuropeanaApiKeyBox" Watermark="Chiave API Europeana" PasswordChar="●" /><TextBlock Text="Harvard" Classes="mobile-caption" /><TextBox x:Name="HarvardApiKeyBox" Watermark="Chiave API Harvard" PasswordChar="●" /></StackPanel></Expander>
+            </StackPanel>
+          </StackPanel>
+        </ScrollViewer>
+        <Border Grid.Row="2" Background="{DynamicResource CardBrush}" Padding="16,8" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0"><StackPanel Spacing="4"><TextBlock x:Name="SettingsStatusText" TextWrapping="Wrap" FontSize="13" /><Button x:Name="SaveSettingsButton" Content="Salva preferenze" Classes="editorial-primary" HorizontalAlignment="Stretch" Click="OnSaveSettingsClicked" /></StackPanel></Border>
+      </Grid>
+    </Border>
+
+    <Border Grid.RowSpan="2" x:Name="ArtistChoiceOverlay" Background="{DynamicResource PaperBrush}" IsVisible="False" ZIndex="120" Padding="16"><Grid RowDefinitions="Auto,*,Auto"><TextBlock Text="Scegli l’autore" Classes="mobile-title" Margin="0,0,0,12" /><ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Disabled"><StackPanel x:Name="ArtistChoicesPanel" Spacing="8" /></ScrollViewer><Button Grid.Row="2" Content="Annulla" Classes="editorial-link" Click="OnCancelArtistChoiceClicked" /></Grid></Border>
+
+    <Border Grid.RowSpan="2" x:Name="DownloadsOverlay" Background="{DynamicResource PaperBrush}" IsVisible="False" ZIndex="110">
+      <Grid RowDefinitions="Auto,Auto,Auto,*,Auto">
+        <Grid ColumnDefinitions="*,Auto" Margin="16,8"><StackPanel><TextBlock Text="Download" Classes="mobile-title" /><TextBlock x:Name="QueueSummaryText" Classes="mobile-caption" /></StackPanel><Button Grid.Column="1" Content="Chiudi" Classes="editorial-link" Click="OnCloseDownloadsClicked" /></Grid>
+        <Border Grid.Row="1" x:Name="SyncPanel" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="16,8" IsVisible="False"><StackPanel Spacing="6"><TextBlock x:Name="SyncStatusText" TextWrapping="Wrap" FontSize="14" /><ProgressBar x:Name="SyncProgress" Height="4" Minimum="0" Maximum="100" Foreground="{DynamicResource VermilionBrush}" Background="{DynamicResource SageBrush}" /><TextBlock x:Name="SyncFolderText" Classes="mobile-caption" /><WrapPanel><Button x:Name="StopScanButton" Content="Interrompi scansione" Classes="editorial-link" Click="OnStopScanClicked" /><Button x:Name="OpenCatalogButton" Content="Apri catalogo" Classes="editorial-link" Click="OnOpenCatalogClicked" /></WrapPanel></StackPanel></Border>
+        <ComboBox Grid.Row="2" x:Name="QueueFilterBox" SelectedIndex="0" HorizontalAlignment="Stretch" Margin="16,8" SelectionChanged="OnQueueFilterChanged"><ComboBoxItem Content="Tutti i download" /><ComboBoxItem Content="Attivi, anche in pausa" /><ComboBoxItem Content="Con errori" /><ComboBoxItem Content="Completati" /></ComboBox>
+        <Grid Grid.Row="3"><ListBox x:Name="QueueItemsPanel" Background="Transparent" BorderThickness="0" Padding="16,0" ScrollViewer.HorizontalScrollBarVisibility="Disabled"><ListBox.ItemTemplate><DataTemplate><Border BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="0,12"><StackPanel Spacing="6"><TextBlock Text="{Binding Title}" FontFamily="{DynamicResource EditorialSerif}" FontSize="18" TextWrapping="Wrap" /><TextBlock Text="{Binding Artist}" Classes="mobile-caption" /><TextBlock Text="{Binding StatusLabel}" FontSize="13" Foreground="{DynamicResource VermilionBrush}" TextWrapping="Wrap" /><ProgressBar Value="{Binding Progress}" IsVisible="{Binding HasProgress}" Height="4" Foreground="{DynamicResource VermilionBrush}" Background="{DynamicResource SageBrush}" /><TextBlock Text="{Binding Error}" IsVisible="{Binding CanRetry}" TextWrapping="Wrap" FontSize="14" /><Button Content="Riprova" Classes="editorial-link" Tag="{Binding Id}" IsVisible="{Binding CanRetry}" Click="OnMobileRetryItemClicked" /><Button Content="Apri opera" Classes="editorial-link" Tag="{Binding Id}" IsVisible="{Binding CanOpen}" Click="OnMobileOpenItemClicked" /></StackPanel></Border></DataTemplate></ListBox.ItemTemplate></ListBox><TextBlock x:Name="NoMobileDownloadsText" Text="Nessun download in questa vista." Classes="mobile-caption" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="16" /></Grid>
+        <Border Grid.Row="4" Background="{DynamicResource CardBrush}" Padding="16,8" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0"><StackPanel Spacing="4"><TextBlock x:Name="DownloadsStatusText" FontSize="13" TextWrapping="Wrap" /><Grid ColumnDefinitions="*,8,Auto"><Button x:Name="PauseDownloadsButton" Content="Pausa" Classes="editorial-primary" Click="OnPauseDownloadsClicked" HorizontalAlignment="Stretch" /><Button Grid.Column="2" x:Name="DownloadManageButton" Content="Gestisci" Classes="editorial-secondary"><Button.Flyout><Flyout Placement="TopEdgeAlignedRight"><StackPanel MaxWidth="250"><Button x:Name="RetryDownloadsButton" Content="Riprova tutti gli errori" Classes="editorial-link" Click="OnRetryDownloadsClicked" /><Button x:Name="ClearCompletedDownloadsButton" Content="Rimuovi voci completate" Classes="editorial-link" Click="OnClearDownloadsClicked" ToolTip.Tip="Conserva le immagini scaricate" /><Button x:Name="MoreDownloadsButton" Content="Mostra altri download" Classes="editorial-link" Click="OnMoreDownloadsClicked" /></StackPanel></Flyout></Button.Flyout></Button></Grid></StackPanel></Border>
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

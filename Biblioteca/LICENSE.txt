@@ -1,0 +1,19 @@
+BIBLIOTECA DI ARTURO — LICENZA DEI TESTI ORIGINALI
+
+Creative Commons Attribuzione - Condividi allo stesso modo 4.0 Internazionale
+(CC BY-SA 4.0): https://creativecommons.org/licenses/by-sa/4.0/deed.it
+
+La concessione riguarda i testi originali nei limiti dei diritti spettanti
+agli autori e contributori del progetto. Conservare titolo, attribuzioni,
+fonti e avvisi; indicare le modifiche; condividere gli adattamenti secondo
+i termini della licenza.
+
+Citazioni, immagini, marchi e altri materiali di terzi mantengono i diritti
+e le condizioni dei rispettivi titolari. Il pubblico dominio non è limitato.
+La licenza non certifica una revisione scientifica integrale dei saggi.
+
+Per l'ambito completo consultare BIBLIOTECA_LICENSE.md nel repository o
+nella cartella Legal del pacchetto. Il testo integrale della licenza è in
+LICENSES/CC-BY-SA-4.0.txt nel repository e in Legal/LICENSES nel pacchetto.
+
+Repository: https://github.com/ilankilank/ArtUro

@@ -1,0 +1,79 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:AtelierIndexDesktop.Controls"
+        x:Class="AtelierIndexDesktop.Dialogs.SettingsDialog"
+        Title="Impostazioni — ArtUro"
+        Width="580" Height="520"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource PaperBrush}">
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Header -->
+        <Border Grid.Row="0" Background="{DynamicResource InkBrush}" Padding="18,14">
+            <StackPanel Spacing="2">
+                <TextBlock Text="IMPOSTAZIONI E CREDENZIALI" FontFamily="Georgia" FontSize="16"
+                           FontWeight="Bold" Foreground="White" />
+                <TextBlock Text="Configura l'email di contatto per le API e le chiavi personali opzionali."
+                           FontSize="12" Foreground="{DynamicResource HeaderSubtextBrush}" />
+            </StackPanel>
+        </Border>
+
+        <!-- Form impostazioni -->
+        <ScrollViewer x:Name="SettingsBodyScroll" Grid.Row="1" Margin="20" HorizontalScrollBarVisibility="Disabled" HorizontalContentAlignment="Stretch">
+            <StackPanel Spacing="16" MaxWidth="{Binding #SettingsBodyScroll.Bounds.Width}">
+                <Expander Header="Backup e ripristino" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                    <controls:BackupPanelControl />
+                </Expander>
+                <Expander Header="Privacy e computer condivisi" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                    <TextBox x:Name="PrivacyText" IsReadOnly="True" AcceptsReturn="True" TextWrapping="Wrap" Height="240" AutomationProperties.Name="Informativa privacy e dati locali" />
+                </Expander>
+                <!-- Email contatto -->
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Email di contatto Wikimedia (facoltativa)"
+                               FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" />
+                    <TextBox x:Name="ContactEmailBox" Watermark="nome@esempio.it" />
+                    <TextBlock Text="L'indirizzo viene inviato alle fonti nelle richieste del client. Nei laboratori usa un contatto istituzionale del docente o della scuola."
+                               TextWrapping="Wrap" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" />
+                </StackPanel>
+
+                <!-- Flickr API -->
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Chiave API Flickr (opzionale, per Flickr Public):"
+                               FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" />
+                    <TextBox x:Name="FlickrApiKeyBox" Watermark="Chiave API Flickr (richiesta solo per Flickr Public)" PasswordChar="●" />
+                </StackPanel>
+
+                <!-- Smithsonian API -->
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Chiave API Smithsonian (opzionale):"
+                               FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" />
+                    <TextBox x:Name="SmithsonianApiKeyBox" Watermark="Chiave API Smithsonian" PasswordChar="●" />
+                </StackPanel>
+
+                <!-- Europeana API -->
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Chiave API Europeana (opzionale):"
+                               FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" />
+                    <TextBox x:Name="EuropeanaApiKeyBox" Watermark="Chiave API Europeana" PasswordChar="●" />
+                </StackPanel>
+
+                <!-- Harvard API -->
+                <StackPanel Spacing="4">
+                    <TextBlock Text="Chiave API Harvard Art Museums (opzionale):"
+                               FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" />
+                    <TextBox x:Name="HarvardApiKeyBox" Watermark="Chiave API Harvard" PasswordChar="●" />
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Barra pulsanti Salva / Annulla -->
+        <Border Grid.Row="2" Background="{DynamicResource SageBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="16,12">
+            <Grid ColumnDefinitions="*,Auto,8,Auto">
+                <TextBlock x:Name="SaveErrorText" Grid.Column="0" FontSize="11" Foreground="#D9381E"
+                           VerticalAlignment="Center" TextWrapping="Wrap" />
+
+                <Button Grid.Column="1" x:Name="CancelButton" Classes="secondary" Content="Annulla" />
+                <Button Grid.Column="3" x:Name="SaveButton" Classes="vermilion" Content="Salva impostazioni" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

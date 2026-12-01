@@ -1,0 +1,633 @@
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="AtelierIndexDesktop.App"
+             RequestedThemeVariant="Light">
+    <Application.Styles>
+        <FluentTheme />
+        <Style Selector="Window">
+            <Setter Property="Icon" Value="{DynamicResource ApplicationIcon}" />
+        </Style>
+
+        <!-- Regola globale anti-sfasamento: ogni Button mantiene centratura orizzontale e verticale fin dal primo frame (rispettando eventuali override locali come Stretch) -->
+        <Style Selector="Button">
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button /template/ ContentPresenter#PART_ContentPresenter > TextBlock">
+            <Setter Property="TextAlignment" Value="Center" />
+            <Setter Property="HorizontalAlignment" Value="Center" />
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.brand-info /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+        </Style>
+        <Style Selector="Border.welcome-glow">
+            <Setter Property="Opacity" Value="0" />
+        </Style>
+        <Style Selector="Border.welcome-glow.pulsing">
+            <Style.Animations>
+                <Animation Duration="0:0:2.6" IterationCount="INFINITE" Easing="SineEaseInOut">
+                    <KeyFrame Cue="0%"><Setter Property="Opacity" Value="0.18" /></KeyFrame>
+                    <KeyFrame Cue="50%"><Setter Property="Opacity" Value="0.85" /></KeyFrame>
+                    <KeyFrame Cue="100%"><Setter Property="Opacity" Value="0.18" /></KeyFrame>
+                </Animation>
+            </Style.Animations>
+        </Style>
+
+        <!-- Resolve icon glyphs in an emoji font during the first measure pass, rather
+             than switching fallback fonts when a hover recolors the text. -->
+        <Style Selector="TextBlock.icon-glyph">
+            <Setter Property="FontFamily" Value="Segoe UI Emoji, Apple Color Emoji, Noto Color Emoji" />
+        </Style>
+
+        <!-- Regola strutturale fondamentale: forza padding zero e centratura perfetta a livello di ContentPresenter fin dall'avvio (elimina sfasamento iniziale delle icone) -->
+        <Style Selector="Button.header-mode-active /template/ ContentPresenter#PART_ContentPresenter,
+                         Button.header-mode-inactive /template/ ContentPresenter#PART_ContentPresenter,
+                         Button.header-icon-action /template/ ContentPresenter#PART_ContentPresenter,
+                         Button.icon-tool /template/ ContentPresenter#PART_ContentPresenter,
+                         Button.sidebar-drawer-tab /template/ ContentPresenter#PART_ContentPresenter,
+                         Button.theme-dot /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+
+        <!-- Stile pallini selettore temi circolare -->
+        <Style Selector="Button.theme-dot">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="RenderTransformOrigin" Value="50%,50%" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.12" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.theme-dot:pointerover">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="RenderTransform" Value="scale(1.15)" />
+        </Style>
+        <Style Selector="Button.theme-dot:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+
+        <!-- Stile pulsanti primari Vermilion / Accento -->
+        <Style Selector="Button.vermilion">
+            <Setter Property="Background" Value="{DynamicResource VermilionBrush}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="14,8" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.12" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.vermilion:pointerover">
+            <Setter Property="Background" Value="{DynamicResource VermilionHoverBrush}" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="Button.vermilion:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource VermilionHoverBrush}" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="Button.vermilion:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource VermilionBrush}" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+
+        <!-- Stile pulsanti Ink (scuri) -->
+        <Style Selector="Button.ink">
+            <Setter Property="Background" Value="{DynamicResource InkBrush}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="Medium" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="12,7" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.12" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.ink:pointerover">
+            <Setter Property="Background" Value="{DynamicResource InkHoverBrush}" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="Button.ink:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource InkHoverBrush}" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+        <Style Selector="Button.ink:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource InkBrush}" />
+            <Setter Property="Foreground" Value="White" />
+        </Style>
+
+        <!-- Stile pulsanti secondari Card con bordo e hover coordinato -->
+        <Style Selector="Button.secondary">
+            <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ButtonSecondaryBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="10,6" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.12" />
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.12" />
+                    <BrushTransition Property="Foreground" Duration="0:0:0.12" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.secondary:pointerover">
+            <Setter Property="Background" Value="{DynamicResource SecondaryHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ButtonSecondaryHoverBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+        </Style>
+        <Style Selector="Button.secondary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SecondaryHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ButtonSecondaryHoverBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+        </Style>
+        <Style Selector="Button.secondary:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource BorderSubtleBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+        </Style>
+
+        <!-- Stile pulsanti azioni header scuro -->
+        <Style Selector="Button.header-action">
+            <Setter Property="Background" Value="{DynamicResource HeaderActionBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource HeaderForegroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource HeaderActionBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Padding" Value="10,5" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.12" />
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.12" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.header-action:pointerover">
+            <Setter Property="Background" Value="{DynamicResource HeaderActionHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource HeaderActionHoverBorderBrush}" />
+        </Style>
+        <Style Selector="Button.header-action:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource HeaderActionHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource HeaderActionHoverBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource HeaderForegroundBrush}" />
+        </Style>
+        <Style Selector="Button.header-action:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource HeaderBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource HeaderForegroundBrush}" />
+        </Style>
+
+        <!-- Stile pulsante a icona parlante header scuro (es. Impostazioni) -->
+        <Style Selector="Button.header-icon-action">
+            <Setter Property="Background" Value="{DynamicResource HeaderActionBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource HeaderForegroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource HeaderActionBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Width" Value="32" />
+            <Setter Property="Height" Value="28" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.12" />
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.12" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.header-icon-action:pointerover">
+            <Setter Property="Background" Value="{DynamicResource HeaderActionHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource HeaderActionHoverBorderBrush}" />
+        </Style>
+        <Style Selector="Button.header-icon-action:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource HeaderActionHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource HeaderActionHoverBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource HeaderForegroundBrush}" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.header-icon-action:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource HeaderBackgroundBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource HeaderForegroundBrush}" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+
+        <!-- Stile pulsanti modalità vista header (icone compatte 32x28 con anti-jitter e centratura totale) -->
+        <Style Selector="Button.header-mode-active">
+            <Setter Property="Background" Value="{DynamicResource HeaderModeActiveBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource HeaderForegroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource HeaderModeActiveBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="FontWeight" Value="Bold" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Width" Value="32" />
+            <Setter Property="Height" Value="28" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.12" />
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.12" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.header-mode-active:pointerover">
+            <Setter Property="Background" Value="{DynamicResource HeaderModeActiveHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource HeaderModeActiveHoverBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource HeaderForegroundBrush}" />
+        </Style>
+        <Style Selector="Button.header-mode-active:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource HeaderModeActiveHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource HeaderModeActiveHoverBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource HeaderForegroundBrush}" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.header-mode-active:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource HeaderBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource HeaderModeActiveBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource HeaderForegroundBrush}" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.header-mode-inactive">
+            <Setter Property="Background" Value="{DynamicResource HeaderModeInactiveBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource HeaderModeInactiveTextBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource HeaderModeInactiveBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Width" Value="32" />
+            <Setter Property="Height" Value="28" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.12" />
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.12" />
+                    <BrushTransition Property="Foreground" Duration="0:0:0.12" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.header-mode-inactive:pointerover">
+            <Setter Property="Background" Value="{DynamicResource HeaderModeInactiveHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource HeaderModeInactiveHoverBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource HeaderForegroundBrush}" />
+        </Style>
+        <Style Selector="Button.header-mode-inactive:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource HeaderModeInactiveHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource HeaderModeInactiveHoverBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource HeaderForegroundBrush}" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.header-mode-inactive:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource HeaderBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource HeaderModeInactiveBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource HeaderForegroundBrush}" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+
+        <!-- Stile pulsanti schede sidebar (Percorsi / Affini / Biblioteca) -->
+        <Style Selector="Button.mode-active">
+            <Setter Property="Background" Value="{DynamicResource InkBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource CardBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource InkBrush}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="CornerRadius" Value="5" />
+            <Setter Property="Padding" Value="10,5" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.12" />
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.12" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.mode-active:pointerover">
+            <Setter Property="Background" Value="{DynamicResource InkHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource InkHoverBrush}" />
+        </Style>
+        <Style Selector="Button.mode-active:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource InkHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource InkHoverBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource CardBrush}" />
+        </Style>
+        <Style Selector="Button.mode-inactive">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+            <Setter Property="CornerRadius" Value="5" />
+            <Setter Property="Padding" Value="10,5" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ButtonSecondaryBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.12" />
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.12" />
+                    <BrushTransition Property="Foreground" Duration="0:0:0.12" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.mode-inactive:pointerover">
+            <Setter Property="Background" Value="{DynamicResource SecondaryHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ButtonSecondaryHoverBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource VermilionBrush}" />
+        </Style>
+        <Style Selector="Button.mode-inactive:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SecondaryHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ButtonSecondaryHoverBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource VermilionBrush}" />
+        </Style>
+
+        <!-- Stili pulsanti Bottom Navigation Bar Mobile -->
+        <Style Selector="Button.mobile-nav-active">
+            <Setter Property="Background" Value="{DynamicResource VermilionBrush}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="14,6" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.mobile-nav-inactive">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="14,6" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.mobile-nav-inactive:pointerover">
+            <Setter Property="Background" Value="{DynamicResource SecondaryHoverBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+        </Style>
+        <Style Selector="Button.mobile-nav-inactive:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SecondaryHoverBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+
+        <!-- Stile pulsante Svuota Cache Mobile -->
+        <Style Selector="Button.mobile-nav-cache">
+            <Setter Property="Background" Value="{DynamicResource VermilionBrush}" />
+            <Setter Property="Foreground" Value="#FFFDF8" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ButtonSecondaryBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="6,4" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.mobile-nav-cache:pointerover">
+            <Setter Property="Background" Value="{DynamicResource VermilionHoverBrush}" />
+        </Style>
+        <Style Selector="Button.mobile-nav-cache:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource VermilionHoverBrush}" />
+            <Setter Property="Foreground" Value="#FFFDF8" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+
+        <!-- Stile pulsanti filtri rapidi a chip (pillole) -->
+        <Style Selector="Button.chip-active">
+            <Setter Property="Background" Value="{DynamicResource InkBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource CardBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource InkBrush}" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="CornerRadius" Value="11" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.chip-active:pointerover">
+            <Setter Property="Background" Value="{DynamicResource InkHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource InkHoverBrush}" />
+        </Style>
+        <Style Selector="Button.chip-active:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource InkHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource InkHoverBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource CardBrush}" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+
+        <Style Selector="Button.chip-inactive">
+            <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ButtonSecondaryBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="11" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.12" />
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.12" />
+                    <BrushTransition Property="Foreground" Duration="0:0:0.12" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.chip-inactive:pointerover">
+            <Setter Property="Background" Value="{DynamicResource SecondaryHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ButtonSecondaryHoverBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource VermilionBrush}" />
+        </Style>
+        <Style Selector="Button.chip-inactive:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SecondaryHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ButtonSecondaryHoverBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource VermilionBrush}" />
+        </Style>
+
+        <!-- Campi di testo stile ArtUro Paper/Card -->
+        <Style Selector="TextBox">
+            <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ButtonSecondaryBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="5" />
+            <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+            <Setter Property="Padding" Value="8,6" />
+        </Style>
+        <Style Selector="TextBox:focus">
+            <Setter Property="BorderBrush" Value="{DynamicResource InkBrush}" />
+            <Setter Property="BorderThickness" Value="1.5" />
+        </Style>
+
+        <!-- Stile pulsanti a icona parlante (Options, Folder, Queue) -->
+        <Style Selector="Button.icon-tool">
+            <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ButtonSecondaryBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Width" Value="32" />
+            <Setter Property="Height" Value="28" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.12" />
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.12" />
+                    <BrushTransition Property="Foreground" Duration="0:0:0.12" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.icon-tool:pointerover">
+            <Setter Property="Background" Value="{DynamicResource SecondaryHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ButtonSecondaryHoverBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource VermilionBrush}" />
+        </Style>
+        <Style Selector="Button.icon-tool:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SecondaryHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ButtonSecondaryHoverBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource VermilionBrush}" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+        <Style Selector="Button.icon-tool:pressed">
+            <Setter Property="Background" Value="{DynamicResource BorderSubtleBrush}" />
+        </Style>
+        <Style Selector="Button.icon-tool:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource BorderSubtleBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ButtonSecondaryBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource VermilionBrush}" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+        </Style>
+
+        <!-- Stile pulsanti a pillola della barra comandi (es. Fonti) -->
+        <Style Selector="Button.toolbar-pill">
+            <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ButtonSecondaryBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="6" />
+            <Setter Property="Height" Value="28" />
+            <Setter Property="Padding" Value="8,3" />
+            <Setter Property="FontSize" Value="11.5" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.12" />
+                    <BrushTransition Property="BorderBrush" Duration="0:0:0.12" />
+                    <BrushTransition Property="Foreground" Duration="0:0:0.12" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="Button.toolbar-pill:pointerover">
+            <Setter Property="Background" Value="{DynamicResource SecondaryHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ButtonSecondaryHoverBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource VermilionBrush}" />
+        </Style>
+        <Style Selector="Button.toolbar-pill:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource SecondaryHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ButtonSecondaryHoverBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource VermilionBrush}" />
+        </Style>
+        <Style Selector="Button.toolbar-pill:pressed">
+            <Setter Property="Background" Value="{DynamicResource BorderSubtleBrush}" />
+        </Style>
+        <Style Selector="Button.toolbar-pill:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource BorderSubtleBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ButtonSecondaryBorderBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource VermilionBrush}" />
+        </Style>
+
+        <!-- Stile FlyoutPresenter compatto moderno -->
+        <Style Selector="FlyoutPresenter.modern-flyout">
+            <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="8" />
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+        </Style>
+    </Application.Styles>
+
+    <Application.Resources>
+        <!-- Default: Avorio e borgogna -->
+        <SolidColorBrush x:Key="InkBrush" Color="#30282A" />
+        <SolidColorBrush x:Key="InkHoverBrush" Color="#43383B" />
+        <SolidColorBrush x:Key="PaperBrush" Color="#F6F2EC" />
+        <SolidColorBrush x:Key="CardBrush" Color="#FFFDF9" />
+        <SolidColorBrush x:Key="SageBrush" Color="#EDE1E5" />
+        <SolidColorBrush x:Key="VermilionBrush" Color="#8C3E52" />
+        <SolidColorBrush x:Key="VermilionHoverBrush" Color="#A34A60" />
+        <SolidColorBrush x:Key="BorderSubtleBrush" Color="#E5DDD4" />
+        <SolidColorBrush x:Key="TextMutedBrush" Color="#706265" />
+
+        <!-- Secondary & Interactive Controls -->
+        <SolidColorBrush x:Key="ControlHoverBrush" Color="#F6EFF2" />
+        <SolidColorBrush x:Key="SecondaryHoverBrush" Color="#F6EFF2" />
+        <SolidColorBrush x:Key="ButtonSecondaryBorderBrush" Color="#D8CAD0" />
+        <SolidColorBrush x:Key="ButtonSecondaryHoverBorderBrush" Color="#8C3E52" />
+
+        <!-- Header Brushes -->
+        <SolidColorBrush x:Key="HeaderBackgroundBrush" Color="#30282A" />
+        <SolidColorBrush x:Key="HeaderBorderBrush" Color="#221C1E" />
+        <SolidColorBrush x:Key="HeaderForegroundBrush" Color="#FFFDF9" />
+        <SolidColorBrush x:Key="HeaderSubtextBrush" Color="#EDE1E5" />
+
+        <SolidColorBrush x:Key="HeaderActionBrush" Color="#42373A" />
+        <SolidColorBrush x:Key="HeaderActionBorderBrush" Color="#5A4B50" />
+        <SolidColorBrush x:Key="HeaderActionHoverBrush" Color="#54464A" />
+        <SolidColorBrush x:Key="HeaderActionHoverBorderBrush" Color="#8C3E52" />
+
+        <SolidColorBrush x:Key="HeaderModeActiveBrush" Color="#8C3E52" />
+        <SolidColorBrush x:Key="HeaderModeActiveHoverBrush" Color="#A34A60" />
+        <SolidColorBrush x:Key="HeaderModeInactiveBrush" Color="#231D1E" />
+        <SolidColorBrush x:Key="HeaderModeInactiveTextBrush" Color="#EDE1E5" />
+        <SolidColorBrush x:Key="HeaderModeInactiveBorderBrush" Color="#42373A" />
+        <SolidColorBrush x:Key="HeaderModeInactiveHoverBrush" Color="#3D3235" />
+        <SolidColorBrush x:Key="HeaderModeInactiveHoverBorderBrush" Color="#8C3E52" />
+
+        <SolidColorBrush x:Key="HeaderDividerBrush" Color="#4A3C40" />
+    </Application.Resources>
+</Application>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleDevelopmentRegion</key><string>it</string>
+  <key>CFBundleDisplayName</key><string>ArtUro</string>
+  <key>CFBundleExecutable</key><string>ArtUro</string>
+  <key>CFBundleIdentifier</key><string>it.arturo.archive.macos</string>
+  <key>CFBundleInfoDictionaryVersion</key><string>6.0</string>
+  <key>CFBundleName</key><string>ArtUro</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleShortVersionString</key><string>2.8.0</string>
+  <key>CFBundleVersion</key><string>2801</string>
+  <key>CFBundleIconFile</key><string>ArtUro.ico</string>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>LSMultipleInstancesProhibited</key><true/>
+</dict>
+</plist>

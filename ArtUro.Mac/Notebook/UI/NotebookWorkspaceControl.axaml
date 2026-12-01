@@ -1,0 +1,124 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="AtelierIndexDesktop.Notebook.UI.NotebookWorkspaceControl" Background="{DynamicResource PaperBrush}" Foreground="{DynamicResource InkBrush}">
+  <UserControl.Styles>
+    <StyleInclude Source="/Controls/EditorialPanelStyles.axaml" />
+  </UserControl.Styles>
+  <Grid RowDefinitions="Auto,*">
+    <Border BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="18,17">
+      <Grid ColumnDefinitions="*,Auto">
+        <StackPanel Spacing="4">
+          <TextBlock Text="A R T U R O" FontSize="10" Foreground="{DynamicResource TextMutedBrush}" />
+          <TextBlock Text="Blocco Note" FontFamily="Georgia" FontSize="24" Foreground="{DynamicResource VermilionBrush}" />
+        </StackPanel>
+        <Button Grid.Column="1" x:Name="BtnNewNote" Classes="editorial-secondary" Click="OnNewNoteClicked" ToolTip.Tip="Crea una nuova nota" AutomationProperties.Name="Nuova nota" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <Path Classes="editorial-glyph" Data="M12,4 L12,20 M4,12 L20,12" />
+            <TextBlock Text="Nuova nota" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+      </Grid>
+    </Border>
+    <Grid Grid.Row="1" x:Name="NotebookColumns" ColumnDefinitions="220,*">
+      <Border x:Name="NotesListPane" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,1,0">
+        <Grid RowDefinitions="Auto,*">
+          <Border BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="12,14,12,10">
+            <StackPanel Spacing="8">
+              <TextBox x:Name="SearchTextBox" Classes="editorial-input" Watermark="Cerca nelle note…" TextChanged="OnSearchTextChanged" AutomationProperties.Name="Cerca nelle note" />
+              <Grid ColumnDefinitions="*,Auto">
+                <ComboBox x:Name="FilterNotesComboBox" SelectedIndex="0" HorizontalAlignment="Stretch" FontSize="12" MinHeight="30" SelectionChanged="OnFilterChanged" AutomationProperties.Name="Tipo di nota">
+                  <ComboBoxItem Content="Tutte le note" />
+                  <ComboBoxItem Content="Da opere" />
+                  <ComboBoxItem Content="Da saggi" />
+                  <ComboBoxItem Content="Libere" />
+                </ComboBox>
+                <Button Grid.Column="1" Classes="editorial-icon" Click="OnToggleSortClicked" ToolTip.Tip="Ordinamento note" AutomationProperties.Name="Ordinamento note">
+                  <Path Classes="editorial-glyph" Data="M4,3 L4,21 M1,18 L4,21 L7,18 M10,5 L21,5 M10,10 L18,10 M10,15 L15,15" />
+                </Button>
+              </Grid>
+              <StackPanel x:Name="SortNotesPanel" IsVisible="False" Spacing="4">
+                <TextBlock Classes="editorial-label" Text="Ordina per" />
+                <ComboBox x:Name="SortNotesComboBox" SelectedIndex="0" HorizontalAlignment="Stretch" FontSize="12" MinHeight="30" SelectionChanged="OnSortChanged">
+                  <ComboBoxItem Content="Ultima modifica" />
+                  <ComboBoxItem Content="Nome autore" />
+                  <ComboBoxItem Content="Nome opera" />
+                </ComboBox>
+              </StackPanel>
+              <TextBlock x:Name="NotesCountLabel" Text="0 note" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" />
+            </StackPanel>
+          </Border>
+          <ScrollViewer Grid.Row="1" x:Name="NotesScrollViewer" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel>
+              <Border x:Name="EmptyStateBorder" Padding="18,24" IsVisible="False">
+                <TextBlock x:Name="EmptyNotesText" Text="Nessuna nota. Scegli Nuova nota per iniziare." FontSize="13" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" />
+              </Border>
+              <StackPanel x:Name="NotesContainer" />
+            </StackPanel>
+          </ScrollViewer>
+        </Grid>
+      </Border>
+      <Border Grid.Column="1" x:Name="NotebookEditorHost" Background="{DynamicResource CardBrush}">
+        <Grid>
+          <TextBlock x:Name="ChooseNoteHint" Text="Scegli una nota o creane una nuova." TextWrapping="Wrap" FontFamily="Georgia" FontSize="18" Foreground="{DynamicResource TextMutedBrush}" Margin="24,50" HorizontalAlignment="Center" />
+          <Grid x:Name="EditorBorder" RowDefinitions="Auto,*,Auto" IsVisible="False">
+            <StackPanel Margin="18,10,18,0" Spacing="3">
+              <Button x:Name="BackToNotesButton" Classes="editorial-link" Click="OnBackToNotesClicked" Content="← Tutte le note" HorizontalAlignment="Left" />
+              <Grid ColumnDefinitions="*,Auto">
+                <TextBlock x:Name="EditorTitleLabel" Text="Nota libera" Classes="editorial-label" VerticalAlignment="Center" />
+                <Button Grid.Column="1" x:Name="NoteActionsButton" Classes="editorial-icon" ToolTip.Tip="Azioni della nota" AutomationProperties.Name="Azioni della nota">
+                    <Path Classes="editorial-glyph" Data="M5,12 A1,1 0 1 0 3,12 A1,1 0 1 0 5,12 M13,12 A1,1 0 1 0 11,12 A1,1 0 1 0 13,12 M21,12 A1,1 0 1 0 19,12 A1,1 0 1 0 21,12" />
+                  <Button.Flyout>
+                    <Flyout>
+                      <Button x:Name="DeleteNoteButton" Classes="editorial-secondary" Content="Elimina nota" Click="OnDeleteNoteClicked" />
+                    </Flyout>
+                  </Button.Flyout>
+                </Button>
+              </Grid>
+            </StackPanel>
+            <Grid Grid.Row="1" Margin="18,8,18,16" RowDefinitions="Auto,Auto,*,Auto">
+              <TextBox x:Name="EditTitleBox" Classes="editorial-input" Watermark="Titolo della nota" FontFamily="Georgia" FontSize="22" TextWrapping="Wrap" MinHeight="40" MaxHeight="80" Background="Transparent" BorderThickness="0,0,0,1" CornerRadius="0" Padding="0,4,0,12" TextChanged="OnEditorTextChanged" AutomationProperties.Name="Titolo della nota" />
+              <Button Grid.Row="1" x:Name="OpenNoteLinkButton" Classes="editorial-link" Click="OnOpenNoteLinkClicked" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Margin="0,12,0,8" IsVisible="False">
+                <Grid ColumnDefinitions="46,*,20">
+                  <Border x:Name="NoteLinkThumbnailBorder" Width="42" Height="42" CornerRadius="4" ClipToBounds="True" Background="{DynamicResource SageBrush}" VerticalAlignment="Center">
+                    <Image x:Name="NoteLinkThumbnail" Stretch="UniformToFill" />
+                  </Border>
+                  <StackPanel Grid.Column="1" Margin="9,0" Spacing="2">
+                    <TextBlock x:Name="NoteLinkKindText" Text="Opera nella Raccolta" Classes="editorial-label" FontSize="11" />
+                    <TextBlock x:Name="NoteLinkTitleText" FontSize="12" Foreground="{DynamicResource InkBrush}" TextWrapping="Wrap" MaxLines="2" TextTrimming="CharacterEllipsis" />
+                    <TextBlock x:Name="NoteLinkAuthorText" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis" />
+                  </StackPanel>
+                  <Path Grid.Column="2" Classes="editorial-glyph" Stroke="{DynamicResource VermilionBrush}" Data="M5,19 L19,5 M8,5 L19,5 L19,16" />
+                </Grid>
+              </Button>
+              <TextBox Grid.Row="2" x:Name="EditContentBox" Classes="editorial-input" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top" Watermark="Scrivi qui le tue osservazioni…" Background="Transparent" BorderThickness="0" Padding="0,10" FontSize="14" TextChanged="OnEditorTextChanged" AutomationProperties.Name="Testo della nota" />
+              <Expander Grid.Row="3" x:Name="NoteLinkExpander" Classes="editorial-expander" Header="Collegamento" FontSize="12" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Margin="0,10,0,0">
+                <StackPanel Spacing="8">
+                  <ComboBox x:Name="EditLinkTypeCombo" SelectedIndex="0" HorizontalAlignment="Stretch" FontSize="12" SelectionChanged="OnEditLinkTypeChanged">
+                    <ComboBoxItem Content="Nota libera" />
+                    <ComboBoxItem Content="Opera della Raccolta" />
+                    <ComboBoxItem Content="Saggio della Biblioteca" />
+                  </ComboBox>
+                  <StackPanel x:Name="ItemSelectorPanel" IsVisible="False" Spacing="4">
+                    <TextBlock Classes="editorial-label" Text="Opera" />
+                    <ComboBox x:Name="ItemSelectorCombo" HorizontalAlignment="Stretch" FontSize="12" SelectionChanged="OnLinkSelectionChanged" />
+                  </StackPanel>
+                  <StackPanel x:Name="EssaySelectorPanel" IsVisible="False" Spacing="4">
+                    <TextBlock Classes="editorial-label" Text="Saggio" />
+                    <ComboBox x:Name="EssaySelectorCombo" HorizontalAlignment="Stretch" FontSize="12" SelectionChanged="OnLinkSelectionChanged" />
+                  </StackPanel>
+                </StackPanel>
+              </Expander>
+            </Grid>
+            <Border Grid.Row="2" x:Name="NotebookSaveFooter" Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="18,10,18,14">
+              <StackPanel Spacing="9">
+                <TextBlock x:Name="EditorStatusText" Text="Tutte le modifiche salvate" Classes="editorial-label" TextWrapping="Wrap" AutomationProperties.LiveSetting="Polite" />
+                <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                  <Button x:Name="CancelNoteButton" Classes="editorial-secondary" Content="Annulla" Click="OnCancelEditClicked" />
+                  <Button x:Name="SaveNoteButton" Classes="editorial-primary" Content="✓ Salva nota" Click="OnSaveNoteClicked" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+          </Grid>
+        </Grid>
+      </Border>
+    </Grid>
+  </Grid>
+</UserControl>

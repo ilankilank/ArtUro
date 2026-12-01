@@ -1,0 +1,1825 @@
+{
+  "date": "2026-10-20",
+  "assets": [
+    "ArtUro.Mac/obj/project.assets.json",
+    "ArtUro.Android/obj/project.assets.json",
+    "ArtUro.Web/obj/project.assets.json",
+    "ArtUro.RegressionTests/obj/project.assets.json"
+  ],
+  "not_resolved": [
+    "ArtUro.iOS"
+  ],
+  "download_dependencies_not_available": [],
+  "packages": [
+    {
+      "package": "Avalonia.Android/11.3.23",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/upstream/Avalonia.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AvaloniaUI/Avalonia/",
+        "commit": "03bd7e694d8ae1247663b8a9a36f536f785c2bd3"
+      }
+    },
+    {
+      "package": "Avalonia.Angle.Windows.Natives/2.1.25547.20250602",
+      "license": "LICENSE",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/third-party/Avalonia.Angle.Windows.Natives-LICENSE"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AvaloniaUI/angle/",
+        "commit": "cb8b4e1307a9d8f5ff56b8c5973bea4158ffead8"
+      }
+    },
+    {
+      "package": "Avalonia.BuildServices/11.3.2",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.Android",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/upstream/Avalonia-BuildServices.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AvaloniaUI/Avalonia.BuildServices",
+        "commit": "777f975b0a0cecf0311273711d56697212c558c0"
+      }
+    },
+    {
+      "package": "Avalonia.Desktop/11.3.23",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/upstream/Avalonia.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AvaloniaUI/Avalonia/",
+        "commit": "03bd7e694d8ae1247663b8a9a36f536f785c2bd3"
+      }
+    },
+    {
+      "package": "Avalonia.Fonts.Inter/11.3.23",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.Android",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/upstream/Avalonia.txt",
+        "LICENSES/upstream/Inter-OFL.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AvaloniaUI/Avalonia/",
+        "commit": "03bd7e694d8ae1247663b8a9a36f536f785c2bd3"
+      }
+    },
+    {
+      "package": "Avalonia.FreeDesktop/11.3.23",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/upstream/Avalonia.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AvaloniaUI/Avalonia/",
+        "commit": "03bd7e694d8ae1247663b8a9a36f536f785c2bd3"
+      }
+    },
+    {
+      "package": "Avalonia.Headless/11.3.23",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/upstream/Avalonia.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AvaloniaUI/Avalonia/",
+        "commit": "03bd7e694d8ae1247663b8a9a36f536f785c2bd3"
+      }
+    },
+    {
+      "package": "Avalonia.Native/11.3.23",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/upstream/Avalonia.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AvaloniaUI/Avalonia/",
+        "commit": "03bd7e694d8ae1247663b8a9a36f536f785c2bd3"
+      }
+    },
+    {
+      "package": "Avalonia.Remote.Protocol/11.3.23",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.Android",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/upstream/Avalonia.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AvaloniaUI/Avalonia/",
+        "commit": "03bd7e694d8ae1247663b8a9a36f536f785c2bd3"
+      }
+    },
+    {
+      "package": "Avalonia.Skia/11.3.23",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.Android",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/upstream/Avalonia.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AvaloniaUI/Avalonia/",
+        "commit": "03bd7e694d8ae1247663b8a9a36f536f785c2bd3"
+      }
+    },
+    {
+      "package": "Avalonia.Themes.Fluent/11.3.23",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.Android",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/upstream/Avalonia.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AvaloniaUI/Avalonia/",
+        "commit": "03bd7e694d8ae1247663b8a9a36f536f785c2bd3"
+      }
+    },
+    {
+      "package": "Avalonia.Win32/11.3.23",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/upstream/Avalonia.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AvaloniaUI/Avalonia/",
+        "commit": "03bd7e694d8ae1247663b8a9a36f536f785c2bd3"
+      }
+    },
+    {
+      "package": "Avalonia.X11/11.3.23",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/upstream/Avalonia.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AvaloniaUI/Avalonia/",
+        "commit": "03bd7e694d8ae1247663b8a9a36f536f785c2bd3"
+      }
+    },
+    {
+      "package": "Avalonia/11.3.23",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.Android",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/upstream/Avalonia.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/AvaloniaUI/Avalonia/",
+        "commit": "03bd7e694d8ae1247663b8a9a36f536f785c2bd3"
+      }
+    },
+    {
+      "package": "HarfBuzzSharp.NativeAssets.Android/8.3.1.1",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/HarfBuzzSharp.NativeAssets.Android-LICENSE.txt",
+        "LICENSES/third-party/HarfBuzzSharp.NativeAssets.Android-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+        "branch": "release/3.119.0",
+        "commit": "64f24b1cddb68d30ec0ac6b661964178fc21d5ec"
+      }
+    },
+    {
+      "package": "HarfBuzzSharp.NativeAssets.Linux/8.3.1.1",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.Android",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/third-party/HarfBuzzSharp.NativeAssets.Android-LICENSE.txt",
+        "LICENSES/third-party/HarfBuzzSharp.NativeAssets.Android-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+        "branch": "release/3.119.0",
+        "commit": "64f24b1cddb68d30ec0ac6b661964178fc21d5ec"
+      }
+    },
+    {
+      "package": "HarfBuzzSharp.NativeAssets.macOS/8.3.1.1",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/third-party/HarfBuzzSharp.NativeAssets.Android-LICENSE.txt",
+        "LICENSES/third-party/HarfBuzzSharp.NativeAssets.Android-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+        "branch": "release/3.119.0",
+        "commit": "64f24b1cddb68d30ec0ac6b661964178fc21d5ec"
+      }
+    },
+    {
+      "package": "HarfBuzzSharp.NativeAssets.WebAssembly/8.3.1.1",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.Android",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/third-party/HarfBuzzSharp.NativeAssets.Android-LICENSE.txt",
+        "LICENSES/third-party/HarfBuzzSharp.NativeAssets.Android-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+        "branch": "release/3.119.0",
+        "commit": "64f24b1cddb68d30ec0ac6b661964178fc21d5ec"
+      }
+    },
+    {
+      "package": "HarfBuzzSharp.NativeAssets.Win32/8.3.1.1",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/third-party/HarfBuzzSharp.NativeAssets.Android-LICENSE.txt",
+        "LICENSES/third-party/HarfBuzzSharp.NativeAssets.Android-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+        "branch": "release/3.119.0",
+        "commit": "64f24b1cddb68d30ec0ac6b661964178fc21d5ec"
+      }
+    },
+    {
+      "package": "HarfBuzzSharp/8.3.1.1",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.Android",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/third-party/HarfBuzzSharp.NativeAssets.Android-LICENSE.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+        "branch": "release/3.119.0",
+        "commit": "64f24b1cddb68d30ec0ac6b661964178fc21d5ec"
+      }
+    },
+    {
+      "package": "Markdig/1.3.2",
+      "license": "BSD-2-Clause",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.Android",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/upstream/Markdig.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xoofx/markdig",
+        "commit": "fc705234fa211d179ee1d5e7656b51ab99f70ca9"
+      }
+    },
+    {
+      "package": "MicroCom.Runtime/0.11.0",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.Android",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/upstream/MicroCom.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/kekekeks/MicroCom"
+      }
+    },
+    {
+      "package": "Microsoft.AspNetCore.App.Runtime.linux-arm64/10.0.13",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac"
+      ],
+      "notices": [
+        "LICENSES/third-party/Microsoft.AspNetCore.App.Runtime.linux-arm64-10.0.13-LICENSE.txt",
+        "LICENSES/third-party/Microsoft.AspNetCore.App.Runtime.linux-arm64-10.0.13-THIRD-PARTY-NOTICES.TXT"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/dotnet",
+        "commit": "4099f83977f4d29604a9aeb971fb0a7bc1d5f699"
+      }
+    },
+    {
+      "package": "Microsoft.AspNetCore.App.Runtime.linux-x64/10.0.13",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac"
+      ],
+      "notices": [
+        "LICENSES/third-party/Microsoft.AspNetCore.App.Runtime.linux-arm64-10.0.13-LICENSE.txt",
+        "LICENSES/third-party/Microsoft.AspNetCore.App.Runtime.linux-arm64-10.0.13-THIRD-PARTY-NOTICES.TXT"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/dotnet",
+        "commit": "4099f83977f4d29604a9aeb971fb0a7bc1d5f699"
+      }
+    },
+    {
+      "package": "Microsoft.AspNetCore.App.Runtime.osx-arm64/10.0.13",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac"
+      ],
+      "notices": [
+        "LICENSES/third-party/Microsoft.AspNetCore.App.Runtime.linux-arm64-10.0.13-LICENSE.txt",
+        "LICENSES/third-party/Microsoft.AspNetCore.App.Runtime.linux-arm64-10.0.13-THIRD-PARTY-NOTICES.TXT"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/dotnet",
+        "commit": "4099f83977f4d29604a9aeb971fb0a7bc1d5f699"
+      }
+    },
+    {
+      "package": "Microsoft.AspNetCore.App.Runtime.osx-arm64/9.0.13",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Web"
+      ],
+      "notices": [
+        "LICENSES/third-party/Microsoft.AspNetCore.App.Runtime.linux-arm64-10.0.13-THIRD-PARTY-NOTICES.TXT"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/aspnetcore",
+        "commit": "087328de5f1e0067be48d87295ae8d92064a1535"
+      }
+    },
+    {
+      "package": "Microsoft.AspNetCore.App.Runtime.osx-x64/10.0.13",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac"
+      ],
+      "notices": [
+        "LICENSES/third-party/Microsoft.AspNetCore.App.Runtime.linux-arm64-10.0.13-LICENSE.txt",
+        "LICENSES/third-party/Microsoft.AspNetCore.App.Runtime.linux-arm64-10.0.13-THIRD-PARTY-NOTICES.TXT"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/dotnet",
+        "commit": "4099f83977f4d29604a9aeb971fb0a7bc1d5f699"
+      }
+    },
+    {
+      "package": "Microsoft.AspNetCore.App.Runtime.osx-x64/9.0.13",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Web"
+      ],
+      "notices": [
+        "LICENSES/third-party/Microsoft.AspNetCore.App.Runtime.linux-arm64-10.0.13-THIRD-PARTY-NOTICES.TXT"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/aspnetcore",
+        "commit": "087328de5f1e0067be48d87295ae8d92064a1535"
+      }
+    },
+    {
+      "package": "Microsoft.AspNetCore.App.Runtime.win-x64/10.0.13",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac"
+      ],
+      "notices": [
+        "LICENSES/third-party/Microsoft.NET.ILLink.Tasks-LICENSE.TXT",
+        "LICENSES/third-party/Microsoft.AspNetCore.App.Runtime.win-x64-10.0.13-THIRD-PARTY-NOTICES.TXT"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/dotnet",
+        "commit": "4099f83977f4d29604a9aeb971fb0a7bc1d5f699"
+      }
+    },
+    {
+      "package": "Microsoft.AspNetCore.App.Runtime.win-x64/9.0.13",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Web"
+      ],
+      "notices": [
+        "LICENSES/third-party/Microsoft.AspNetCore.App.Runtime.win-x64-10.0.13-THIRD-PARTY-NOTICES.TXT"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/aspnetcore",
+        "commit": "087328de5f1e0067be48d87295ae8d92064a1535"
+      }
+    },
+    {
+      "package": "Microsoft.Data.Sqlite.Core/10.0.11",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.Android",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/upstream/EFCore.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/dotnet",
+        "commit": "e2f47b0110ed922f21a1522da67279133ce28f32"
+      }
+    },
+    {
+      "package": "Microsoft.Data.Sqlite/10.0.11",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.Android",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/upstream/EFCore.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/dotnet",
+        "commit": "e2f47b0110ed922f21a1522da67279133ce28f32"
+      }
+    },
+    {
+      "package": "Microsoft.NET.ILLink.Tasks/10.0.13",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Microsoft.NETCore.App.Runtime.win-x64-10.0.13-THIRD-PARTY-NOTICES.TXT"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/dotnet",
+        "commit": "4099f83977f4d29604a9aeb971fb0a7bc1d5f699"
+      }
+    },
+    {
+      "package": "Microsoft.NET.ILLink.Tasks/9.0.13",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Web"
+      ],
+      "notices": [
+        "LICENSES/third-party/Microsoft.NET.ILLink.Tasks-LICENSE.TXT",
+        "LICENSES/third-party/Microsoft.NET.ILLink.Tasks-THIRD-PARTY-NOTICES.TXT"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/runtime",
+        "commit": "9ecbfd4f3f330dc9649bce49cb12570b19d48c87"
+      }
+    },
+    {
+      "package": "Microsoft.NETCore.App.Host.linux-arm64/10.0.13",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac"
+      ],
+      "notices": [
+        "LICENSES/third-party/Microsoft.AspNetCore.App.Runtime.linux-arm64-10.0.13-LICENSE.txt",
+        "LICENSES/third-party/Microsoft.NETCore.App.Host.linux-arm64-10.0.13-THIRD-PARTY-NOTICES.TXT"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/dotnet",
+        "commit": "4099f83977f4d29604a9aeb971fb0a7bc1d5f699"
+      }
+    },
+    {
+      "package": "Microsoft.NETCore.App.Host.linux-x64/10.0.13",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac"
+      ],
+      "notices": [
+        "LICENSES/third-party/Microsoft.AspNetCore.App.Runtime.linux-arm64-10.0.13-LICENSE.txt",
+        "LICENSES/third-party/Microsoft.NETCore.App.Host.linux-arm64-10.0.13-THIRD-PARTY-NOTICES.TXT"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/dotnet",
+        "commit": "4099f83977f4d29604a9aeb971fb0a7bc1d5f699"
+      }
+    },
+    {
+      "package": "Microsoft.NETCore.App.Host.osx-arm64/10.0.13",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac"
+      ],
+      "notices": [
+        "LICENSES/third-party/Microsoft.AspNetCore.App.Runtime.linux-arm64-10.0.13-LICENSE.txt",
+        "LICENSES/third-party/Microsoft.NETCore.App.Host.linux-arm64-10.0.13-THIRD-PARTY-NOTICES.TXT"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/dotnet",
+        "commit": "4099f83977f4d29604a9aeb971fb0a7bc1d5f699"
+      }
+    },
+    {
+      "package": "Microsoft.NETCore.App.Host.osx-arm64/9.0.13",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Web"
+      ],
+      "notices": [
+        "LICENSES/third-party/Microsoft.AspNetCore.App.Runtime.linux-arm64-10.0.13-LICENSE.txt",
+        "LICENSES/third-party/Microsoft.NETCore.App.Host.osx-arm64-9.0.13-THIRD-PARTY-NOTICES.TXT"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/runtime",
+        "commit": "9ecbfd4f3f330dc9649bce49cb12570b19d48c87"
+      }
+    },
+    {
+      "package": "Microsoft.NETCore.App.Host.osx-x64/10.0.13",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac"
+      ],
+      "notices": [
+        "LICENSES/third-party/Microsoft.AspNetCore.App.Runtime.linux-arm64-10.0.13-LICENSE.txt",
+        "LICENSES/third-party/Microsoft.NETCore.App.Host.linux-arm64-10.0.13-THIRD-PARTY-NOTICES.TXT"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/dotnet",
+        "commit": "4099f83977f4d29604a9aeb971fb0a7bc1d5f699"
+      }
+    },
+    {
+      "package": "Microsoft.NETCore.App.Host.osx-x64/9.0.13",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Web"
+      ],
+      "notices": [
+        "LICENSES/third-party/Microsoft.AspNetCore.App.Runtime.linux-arm64-10.0.13-LICENSE.txt",
+        "LICENSES/third-party/Microsoft.NETCore.App.Host.osx-arm64-9.0.13-THIRD-PARTY-NOTICES.TXT"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/runtime",
+        "commit": "9ecbfd4f3f330dc9649bce49cb12570b19d48c87"
+      }
+    },
+    {
+      "package": "Microsoft.NETCore.App.Runtime.linux-arm64/10.0.13",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac"
+      ],
+      "notices": [
+        "LICENSES/third-party/Microsoft.AspNetCore.App.Runtime.linux-arm64-10.0.13-LICENSE.txt",
+        "LICENSES/third-party/Microsoft.NETCore.App.Host.linux-arm64-10.0.13-THIRD-PARTY-NOTICES.TXT"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/dotnet",
+        "commit": "4099f83977f4d29604a9aeb971fb0a7bc1d5f699"
+      }
+    },
+    {
+      "package": "Microsoft.NETCore.App.Runtime.linux-x64/10.0.13",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac"
+      ],
+      "notices": [
+        "LICENSES/third-party/Microsoft.AspNetCore.App.Runtime.linux-arm64-10.0.13-LICENSE.txt",
+        "LICENSES/third-party/Microsoft.NETCore.App.Host.linux-arm64-10.0.13-THIRD-PARTY-NOTICES.TXT"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/dotnet",
+        "commit": "4099f83977f4d29604a9aeb971fb0a7bc1d5f699"
+      }
+    },
+    {
+      "package": "Microsoft.NETCore.App.Runtime.osx-arm64/10.0.13",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac"
+      ],
+      "notices": [
+        "LICENSES/third-party/Microsoft.AspNetCore.App.Runtime.linux-arm64-10.0.13-LICENSE.txt",
+        "LICENSES/third-party/Microsoft.NETCore.App.Host.linux-arm64-10.0.13-THIRD-PARTY-NOTICES.TXT"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/dotnet",
+        "commit": "4099f83977f4d29604a9aeb971fb0a7bc1d5f699"
+      }
+    },
+    {
+      "package": "Microsoft.NETCore.App.Runtime.osx-arm64/9.0.13",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Web"
+      ],
+      "notices": [
+        "LICENSES/third-party/Microsoft.AspNetCore.App.Runtime.linux-arm64-10.0.13-LICENSE.txt",
+        "LICENSES/third-party/Microsoft.NETCore.App.Host.osx-arm64-9.0.13-THIRD-PARTY-NOTICES.TXT"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/runtime",
+        "commit": "9ecbfd4f3f330dc9649bce49cb12570b19d48c87"
+      }
+    },
+    {
+      "package": "Microsoft.NETCore.App.Runtime.osx-x64/10.0.13",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac"
+      ],
+      "notices": [
+        "LICENSES/third-party/Microsoft.AspNetCore.App.Runtime.linux-arm64-10.0.13-LICENSE.txt",
+        "LICENSES/third-party/Microsoft.NETCore.App.Host.linux-arm64-10.0.13-THIRD-PARTY-NOTICES.TXT"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/dotnet",
+        "commit": "4099f83977f4d29604a9aeb971fb0a7bc1d5f699"
+      }
+    },
+    {
+      "package": "Microsoft.NETCore.App.Runtime.osx-x64/9.0.13",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Web"
+      ],
+      "notices": [
+        "LICENSES/third-party/Microsoft.AspNetCore.App.Runtime.linux-arm64-10.0.13-LICENSE.txt",
+        "LICENSES/third-party/Microsoft.NETCore.App.Host.osx-arm64-9.0.13-THIRD-PARTY-NOTICES.TXT"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/runtime",
+        "commit": "9ecbfd4f3f330dc9649bce49cb12570b19d48c87"
+      }
+    },
+    {
+      "package": "Microsoft.NETCore.App.Runtime.win-x64/10.0.13",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac"
+      ],
+      "notices": [
+        "LICENSES/third-party/Microsoft.NET.ILLink.Tasks-LICENSE.TXT",
+        "LICENSES/third-party/Microsoft.NETCore.App.Runtime.win-x64-10.0.13-THIRD-PARTY-NOTICES.TXT"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/dotnet",
+        "commit": "4099f83977f4d29604a9aeb971fb0a7bc1d5f699"
+      }
+    },
+    {
+      "package": "Microsoft.NETCore.App.Runtime.win-x64/9.0.13",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Web"
+      ],
+      "notices": [
+        "LICENSES/third-party/Microsoft.NET.ILLink.Tasks-LICENSE.TXT",
+        "LICENSES/third-party/Microsoft.NET.ILLink.Tasks-THIRD-PARTY-NOTICES.TXT"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/runtime",
+        "commit": "9ecbfd4f3f330dc9649bce49cb12570b19d48c87"
+      }
+    },
+    {
+      "package": "Microsoft.WindowsDesktop.App.Runtime.win-x64/10.0.13",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac"
+      ],
+      "notices": [
+        "LICENSES/third-party/Microsoft.WindowsDesktop.App.Runtime.win-x64-10.0.13-LICENSE"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/dotnet",
+        "commit": "4099f83977f4d29604a9aeb971fb0a7bc1d5f699"
+      }
+    },
+    {
+      "package": "Microsoft.WindowsDesktop.App.Runtime.win-x64/9.0.13",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Web"
+      ],
+      "notices": [
+        "LICENSES/third-party/Microsoft.WindowsDesktop.App.Runtime.win-x64-10.0.13-LICENSE"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/dotnet/windowsdesktop",
+        "commit": "73b82230e8d1e2714898e93e46a0b1b24b66a51c"
+      }
+    },
+    {
+      "package": "SkiaSharp.HarfBuzz/3.119.0",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.Android",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/third-party/HarfBuzzSharp.NativeAssets.Android-LICENSE.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+        "branch": "release/3.119.0",
+        "commit": "64f24b1cddb68d30ec0ac6b661964178fc21d5ec"
+      }
+    },
+    {
+      "package": "SkiaSharp.NativeAssets.Android/3.119.0",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/HarfBuzzSharp.NativeAssets.Android-LICENSE.txt",
+        "LICENSES/third-party/HarfBuzzSharp.NativeAssets.Android-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+        "branch": "release/3.119.0",
+        "commit": "64f24b1cddb68d30ec0ac6b661964178fc21d5ec"
+      }
+    },
+    {
+      "package": "SkiaSharp.NativeAssets.Linux/2.88.9",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/HarfBuzzSharp.NativeAssets.Android-LICENSE.txt",
+        "LICENSES/third-party/HarfBuzzSharp.NativeAssets.Android-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/mono/SkiaSharp",
+        "branch": "release/2.88.9",
+        "commit": "9699cdf046a989423a5e5eca68e7fd813486d81c"
+      }
+    },
+    {
+      "package": "SkiaSharp.NativeAssets.Linux/3.119.0",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/third-party/HarfBuzzSharp.NativeAssets.Android-LICENSE.txt",
+        "LICENSES/third-party/HarfBuzzSharp.NativeAssets.Android-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+        "branch": "release/3.119.0",
+        "commit": "64f24b1cddb68d30ec0ac6b661964178fc21d5ec"
+      }
+    },
+    {
+      "package": "SkiaSharp.NativeAssets.macOS/3.119.0",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/third-party/HarfBuzzSharp.NativeAssets.Android-LICENSE.txt",
+        "LICENSES/third-party/HarfBuzzSharp.NativeAssets.Android-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+        "branch": "release/3.119.0",
+        "commit": "64f24b1cddb68d30ec0ac6b661964178fc21d5ec"
+      }
+    },
+    {
+      "package": "SkiaSharp.NativeAssets.WebAssembly/2.88.9",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.Android",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/third-party/HarfBuzzSharp.NativeAssets.Android-LICENSE.txt",
+        "LICENSES/third-party/HarfBuzzSharp.NativeAssets.Android-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/mono/SkiaSharp",
+        "branch": "release/2.88.9",
+        "commit": "9699cdf046a989423a5e5eca68e7fd813486d81c"
+      }
+    },
+    {
+      "package": "SkiaSharp.NativeAssets.Win32/3.119.0",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/third-party/HarfBuzzSharp.NativeAssets.Android-LICENSE.txt",
+        "LICENSES/third-party/HarfBuzzSharp.NativeAssets.Android-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+        "branch": "release/3.119.0",
+        "commit": "64f24b1cddb68d30ec0ac6b661964178fc21d5ec"
+      }
+    },
+    {
+      "package": "SkiaSharp/3.119.0",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.Android",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/third-party/HarfBuzzSharp.NativeAssets.Android-LICENSE.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://go.microsoft.com/fwlink/?linkid=868515",
+        "branch": "release/3.119.0",
+        "commit": "64f24b1cddb68d30ec0ac6b661964178fc21d5ec"
+      }
+    },
+    {
+      "package": "SQLitePCLRaw.bundle_e_sqlite3/2.1.12",
+      "license": "Apache-2.0",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.Android",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/upstream/SQLitePCLRaw.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/ericsink/SQLitePCL.raw"
+      }
+    },
+    {
+      "package": "SQLitePCLRaw.core/2.1.12",
+      "license": "Apache-2.0",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.Android",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/upstream/SQLitePCLRaw.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/ericsink/SQLitePCL.raw"
+      }
+    },
+    {
+      "package": "SQLitePCLRaw.lib.e_sqlite3.android/2.1.12",
+      "license": "Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/upstream/SQLitePCLRaw.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/ericsink/SQLitePCL.raw"
+      }
+    },
+    {
+      "package": "SQLitePCLRaw.lib.e_sqlite3/2.1.12",
+      "license": "Apache-2.0",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/upstream/SQLitePCLRaw.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/ericsink/SQLitePCL.raw"
+      }
+    },
+    {
+      "package": "SQLitePCLRaw.provider.e_sqlite3/2.1.12",
+      "license": "Apache-2.0",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.Android",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/upstream/SQLitePCLRaw.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/ericsink/SQLitePCL.raw"
+      }
+    },
+    {
+      "package": "Tmds.DBus.Protocol/0.21.3",
+      "license": "MIT",
+      "projects": [
+        "ArtUro.Mac",
+        "ArtUro.RegressionTests"
+      ],
+      "notices": [
+        "LICENSES/upstream/Tmds-DBus.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/tmds/Tmds.DBus.git",
+        "branch": "refs/heads/release/0.21",
+        "commit": "8cb04f66c330b64244e996ff68f685f27f7381a0"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.Activity/1.8.0.1",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.Annotation.Experimental/1.3.1.3",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.Annotation.Jvm/1.7.0.2",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.Annotation/1.7.0.2",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.AppCompat.AppCompatResources/1.6.1.6",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.AppCompat/1.6.1.5",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.Arch.Core.Common/2.2.0.5",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.Arch.Core.Runtime/2.2.0.5",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.Collection.Jvm/1.3.0.1",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.Collection/1.3.0.1",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.Concurrent.Futures/1.1.0.16",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.Core.Core.Ktx/1.12.0.2",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.Core/1.12.0.2",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.CursorAdapter/1.0.0.21",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.CustomView/1.1.0.20",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.DrawerLayout/1.2.0.5",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.Emoji2.ViewsHelper/1.4.0.2",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.Emoji2/1.4.0.2",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.Fragment/1.6.1.2",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.Interpolator/1.0.0.21",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.Lifecycle.Common/2.6.2.2",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.Lifecycle.LiveData.Core/2.6.2.2",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.Lifecycle.Process/2.6.2.2",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.Lifecycle.Runtime/2.6.2.2",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.Lifecycle.ViewModel/2.6.2.2",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.Lifecycle.ViewModelSavedState/2.6.2.2",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.Loader/1.1.0.21",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.ProfileInstaller.ProfileInstaller/1.3.1.4",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.ResourceInspection.Annotation/1.0.1.9",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.SavedState/1.2.1.5",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.Startup.StartupRuntime/1.1.1.9",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.Tracing.Tracing/1.1.0.8",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.VectorDrawable.Animated/1.1.0.21",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.VectorDrawable/1.1.0.21",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.VersionedParcelable/1.1.1.21",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.AndroidX.ViewPager/1.0.0.21",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-LICENSE.md",
+        "LICENSES/third-party/Xamarin.AndroidX.Activity-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.Google.Guava.ListenableFuture/1.0.0.16",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.Google.Guava.ListenableFuture-License.md",
+        "LICENSES/third-party/Xamarin.Google.Guava.ListenableFuture-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.Jetbrains.Annotations/24.0.1.5",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.Jetbrains.Annotations-LICENSE.md",
+        "LICENSES/third-party/Xamarin.Jetbrains.Annotations-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.Kotlin.StdLib.Common/1.9.10.2",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.Jetbrains.Annotations-LICENSE.md",
+        "LICENSES/third-party/Xamarin.Jetbrains.Annotations-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.Kotlin.StdLib.Jdk7/1.9.10.2",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.Jetbrains.Annotations-LICENSE.md",
+        "LICENSES/third-party/Xamarin.Jetbrains.Annotations-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.Kotlin.StdLib.Jdk8/1.9.10.2",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.Jetbrains.Annotations-LICENSE.md",
+        "LICENSES/third-party/Xamarin.Jetbrains.Annotations-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.Kotlin.StdLib/1.9.10.2",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.Jetbrains.Annotations-LICENSE.md",
+        "LICENSES/third-party/Xamarin.Jetbrains.Annotations-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.KotlinX.Coroutines.Android/1.7.3.2",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.KotlinX.Coroutines.Android-LICENSE.md",
+        "LICENSES/third-party/Xamarin.KotlinX.Coroutines.Android-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    },
+    {
+      "package": "Xamarin.KotlinX.Coroutines.Core.Jvm/1.7.3.2",
+      "license": "MIT AND Apache-2.0",
+      "projects": [
+        "ArtUro.Android"
+      ],
+      "notices": [
+        "LICENSES/third-party/Xamarin.KotlinX.Coroutines.Android-LICENSE.md",
+        "LICENSES/third-party/Xamarin.KotlinX.Coroutines.Android-THIRD-PARTY-NOTICES.txt"
+      ],
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/xamarin/AndroidX.git",
+        "branch": "refs/tags/20231016-alignment-bumps",
+        "commit": "bf08825d2026e8cce2c0a4b65d7fc34e8f4c1860"
+      }
+    }
+  ],
+  "upstream_sources": {
+    "Avalonia.txt": "https://raw.githubusercontent.com/AvaloniaUI/Avalonia/03bd7e694d8ae1247663b8a9a36f536f785c2bd3/licence.md",
+    "Avalonia-BuildServices.txt": "https://raw.githubusercontent.com/AvaloniaUI/Avalonia.BuildServices/777f975b0a0cecf0311273711d56697212c558c0/LICENSE",
+    "Markdig.txt": "https://raw.githubusercontent.com/xoofx/markdig/fc705234fa211d179ee1d5e7656b51ab99f70ca9/license.txt",
+    "MicroCom.txt": "https://raw.githubusercontent.com/kekekeks/MicroCom/master/LICENSE",
+    "SQLitePCLRaw.txt": "https://raw.githubusercontent.com/ericsink/SQLitePCL.raw/v2.1.12/LICENSE.TXT",
+    "Tmds-DBus.txt": "https://raw.githubusercontent.com/tmds/Tmds.DBus/8cb04f66c330b64244e996ff68f685f27f7381a0/COPYING",
+    "EFCore.txt": "https://raw.githubusercontent.com/dotnet/efcore/v10.0.11/LICENSE.txt",
+    "Inter-OFL.txt": "https://raw.githubusercontent.com/rsms/inter/master/LICENSE.txt"
+  }
+}

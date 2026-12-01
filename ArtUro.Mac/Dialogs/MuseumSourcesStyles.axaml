@@ -1,0 +1,61 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Style Selector="Button.editorial-link:disabled"><Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" /><Setter Property="Opacity" Value="0.6" /></Style>
+    <Style Selector="Button.editorial-link:disabled /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="Transparent" /><Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}" /></Style>
+    <Style Selector="ComboBox.museum-category-picker /template/ ContentPresenter"><Setter Property="TextElement.Foreground" Value="{DynamicResource InkBrush}" /></Style>
+    <Style Selector="ComboBox.museum-category-picker /template/ PathIcon#DropDownGlyph"><Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" /></Style>
+    <Style Selector="ComboBox.museum-category-picker /template/ Border#PopupBorder"><Setter Property="Background" Value="{DynamicResource CardBrush}" /><Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" /></Style>
+    <Style Selector="ComboBox.museum-category-picker:pointerover /template/ Border#Background"><Setter Property="Background" Value="{DynamicResource SecondaryHoverBrush}" /><Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" /></Style>
+    <Style Selector="ComboBox.museum-category-picker:focus /template/ Border#Background, ComboBox.museum-category-picker:dropdownopen /template/ Border#Background"><Setter Property="BorderBrush" Value="{DynamicResource VermilionBrush}" /></Style>
+    <Style Selector="ComboBoxItem">
+        <Setter Property="Foreground" Value="{DynamicResource InkBrush}" /><Setter Property="Background" Value="{DynamicResource CardBrush}" /><Setter Property="Padding" Value="10,7" />
+        <Setter Property="Template"><ControlTemplate><Border x:Name="PART_CategoryOption" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}"><ContentPresenter x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" TextElement.Foreground="{TemplateBinding Foreground}" VerticalAlignment="Center" /></Border></ControlTemplate></Setter>
+    </Style>
+    <Style Selector="ComboBoxItem:pointerover"><Setter Property="Background" Value="{DynamicResource SecondaryHoverBrush}" /></Style>
+    <Style Selector="ComboBoxItem:selected"><Setter Property="Background" Value="{DynamicResource SageBrush}" /><Setter Property="Foreground" Value="{DynamicResource VermilionBrush}" /></Style>
+    <Style Selector="Button.museum-category">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Padding" Value="8,9" />
+        <Setter Property="MinHeight" Value="38" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="PART_CategoryRow" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="2,0,0,0" CornerRadius="0,4,4,0" Padding="{TemplateBinding Padding}">
+                    <ContentPresenter x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Background="Transparent" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center" TextElement.Foreground="{TemplateBinding Foreground}" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="Button.museum-category:pointerover /template/ Border#PART_CategoryRow"><Setter Property="Background" Value="{DynamicResource SecondaryHoverBrush}" /></Style>
+    <Style Selector="Button.museum-category.selected"><Setter Property="Background" Value="{DynamicResource SageBrush}" /><Setter Property="BorderBrush" Value="{DynamicResource VermilionBrush}" /><Setter Property="Foreground" Value="{DynamicResource VermilionBrush}" /></Style>
+    <Style Selector="Button.museum-category:focus-visible /template/ Border#PART_CategoryRow"><Setter Property="BorderBrush" Value="{DynamicResource VermilionBrush}" /></Style>
+    <Style Selector="Button.museum-category:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.museum-category:pressed /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="Transparent" /><Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}" /></Style>
+    <Style Selector="CheckBox.museum-source">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+        <Setter Property="HorizontalAlignment" Value="Stretch" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="Padding" Value="4,10" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border x:Name="PART_SourceRow" Background="{TemplateBinding Background}" Padding="{TemplateBinding Padding}" BorderBrush="Transparent" BorderThickness="1" CornerRadius="4">
+                    <Grid ColumnDefinitions="16,*">
+                        <Border x:Name="SourceCheckBoxMark" Width="14" Height="14" BorderThickness="1" BorderBrush="{DynamicResource TextMutedBrush}" CornerRadius="2" VerticalAlignment="Top" Margin="0,3,0,0">
+                            <Path x:Name="SourceCheckMark" Data="M2,6 L5,9 L11,2" Stroke="{DynamicResource HeaderForegroundBrush}" StrokeThickness="1.6" StrokeLineCap="Round" StrokeJoin="Round" Stretch="Uniform" Margin="2" IsVisible="False" />
+                        </Border>
+                        <ContentPresenter Grid.Column="1" x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Background="Transparent" Margin="9,0,0,0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center" TextElement.Foreground="{TemplateBinding Foreground}" />
+                    </Grid>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+    <Style Selector="CheckBox.museum-source:checked"><Setter Property="Background" Value="{DynamicResource SageBrush}" /></Style>
+    <Style Selector="CheckBox.museum-source:checked /template/ Border#SourceCheckBoxMark"><Setter Property="Background" Value="{DynamicResource VermilionBrush}" /><Setter Property="BorderBrush" Value="{DynamicResource VermilionBrush}" /></Style>
+    <Style Selector="CheckBox.museum-source:checked /template/ Path#SourceCheckMark"><Setter Property="IsVisible" Value="True" /></Style>
+    <Style Selector="CheckBox.museum-source:pointerover /template/ Border#PART_SourceRow"><Setter Property="Background" Value="{DynamicResource SecondaryHoverBrush}" /></Style>
+    <Style Selector="CheckBox.museum-source:focus-visible /template/ Border#PART_SourceRow"><Setter Property="BorderBrush" Value="{DynamicResource VermilionBrush}" /></Style>
+    <Style Selector="CheckBox.museum-source:disabled"><Setter Property="Opacity" Value="0.75" /></Style>
+    <Style Selector="CheckBox.museum-source:checked /template/ ContentPresenter#PART_ContentPresenter, CheckBox.museum-source:pointerover /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="Transparent" /><Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}" /></Style>
+</Styles>

@@ -1,0 +1,124 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Style Selector="Button.editorial-icon, Button.editorial-link, Button.editorial-secondary, Button.editorial-primary, Button.editorial-note-row">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+    <Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="5" />
+    <Setter Property="Padding" Value="8,6" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="MinHeight" Value="32" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border x:Name="PART_EditorialBorder" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="{TemplateBinding BorderThickness}" CornerRadius="{TemplateBinding CornerRadius}" Padding="{TemplateBinding Padding}">
+          <ContentPresenter x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" Background="Transparent" TextElement.Foreground="{TemplateBinding Foreground}" HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalContentAlignment="Center" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Button.editorial-icon:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.editorial-link:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.editorial-secondary:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.editorial-primary:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.editorial-note-row:pointerover /template/ ContentPresenter#PART_ContentPresenter, Button.editorial-icon:pressed /template/ ContentPresenter#PART_ContentPresenter, Button.editorial-link:pressed /template/ ContentPresenter#PART_ContentPresenter, Button.editorial-secondary:pressed /template/ ContentPresenter#PART_ContentPresenter, Button.editorial-primary:pressed /template/ ContentPresenter#PART_ContentPresenter, Button.editorial-note-row:pressed /template/ ContentPresenter#PART_ContentPresenter">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}" />
+  </Style>
+  <Style Selector="Button.editorial-icon:pointerover /template/ Border#PART_EditorialBorder, Button.editorial-link:pointerover /template/ Border#PART_EditorialBorder, Button.editorial-secondary:pointerover /template/ Border#PART_EditorialBorder, Button.editorial-note-row:pointerover /template/ Border#PART_EditorialBorder">
+    <Setter Property="Background" Value="{DynamicResource SecondaryHoverBrush}" />
+  </Style>
+  <Style Selector="Button.editorial-icon:focus-visible /template/ Border#PART_EditorialBorder, Button.editorial-link:focus-visible /template/ Border#PART_EditorialBorder, Button.editorial-secondary:focus-visible /template/ Border#PART_EditorialBorder, Button.editorial-primary:focus-visible /template/ Border#PART_EditorialBorder, Button.editorial-note-row:focus-visible /template/ Border#PART_EditorialBorder">
+    <Setter Property="BorderBrush" Value="{DynamicResource VermilionBrush}" />
+  </Style>
+  <Style Selector="Button.editorial-icon">
+    <Setter Property="Width" Value="32" />
+    <Setter Property="Height" Value="32" />
+    <Setter Property="Padding" Value="7" />
+    <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+  </Style>
+  <Style Selector="Button.editorial-link">
+    <Setter Property="Foreground" Value="{DynamicResource VermilionBrush}" />
+    <Setter Property="Padding" Value="0,4" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+  </Style>
+  <Style Selector="Button.editorial-secondary">
+    <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="MinHeight" Value="36" />
+    <Setter Property="Padding" Value="10,6" />
+  </Style>
+  <Style Selector="Button.editorial-primary">
+    <Setter Property="Background" Value="{DynamicResource VermilionBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource HeaderForegroundBrush}" />
+    <Setter Property="MinHeight" Value="38" />
+    <Setter Property="Padding" Value="12,7" />
+  </Style>
+  <Style Selector="Button.editorial-primary:pointerover /template/ Border#PART_EditorialBorder">
+    <Setter Property="Opacity" Value="0.9" />
+  </Style>
+  <Style Selector="Button.editorial-primary:disabled, Button.editorial-secondary:disabled">
+    <Setter Property="Opacity" Value="0.55" />
+  </Style>
+  <Style Selector="Button.editorial-note-row">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="BorderThickness" Value="2,0,0,1" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="CornerRadius" Value="0" />
+    <Setter Property="Padding" Value="12,14" />
+  </Style>
+  <Style Selector="Button.editorial-note-row.selected">
+    <Setter Property="Background" Value="{DynamicResource SageBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource VermilionBrush}" />
+  </Style>
+  <Style Selector="Path.editorial-glyph">
+    <Setter Property="Width" Value="16" />
+    <Setter Property="Height" Value="16" />
+    <Setter Property="Stroke" Value="{DynamicResource TextMutedBrush}" />
+    <Setter Property="StrokeThickness" Value="1.6" />
+    <Setter Property="StrokeLineCap" Value="Round" />
+    <Setter Property="StrokeJoin" Value="Round" />
+    <Setter Property="Stretch" Value="Uniform" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="TextBlock.editorial-label">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+  </Style>
+  <Style Selector="TextBox.editorial-input">
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="MinHeight" Value="32" />
+    <Setter Property="Padding" Value="8,6" />
+    <Setter Property="Background" Value="{DynamicResource CardBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+    <Setter Property="CornerRadius" Value="5" />
+  </Style>
+  <Style Selector="Expander.editorial-expander">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <StackPanel>
+          <ToggleButton Classes="editorial-expander-toggle" IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" Padding="0" MinHeight="34">
+            <ToggleButton.Template>
+              <ControlTemplate><Border x:Name="PART_ExpanderHeader" BorderThickness="1" BorderBrush="Transparent" CornerRadius="4" Padding="0,4"><ContentPresenter Content="{TemplateBinding Content}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center" Background="Transparent" /></Border></ControlTemplate>
+            </ToggleButton.Template>
+            <Grid ColumnDefinitions="*,18">
+              <ContentPresenter Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" VerticalAlignment="Center" />
+              <Path Grid.Column="1" x:Name="EditorialExpanderChevron" Classes="editorial-glyph" Width="12" Height="12" Data="M5,8 L12,15 L19,8" />
+            </Grid>
+          </ToggleButton>
+          <ContentPresenter Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" IsVisible="{TemplateBinding IsExpanded}" Margin="0,8,0,4" HorizontalContentAlignment="Stretch" />
+        </StackPanel>
+      </ControlTemplate>
+    </Setter>
+  </Style>
+  <Style Selector="Expander.editorial-expander:expanded /template/ Path#EditorialExpanderChevron"><Setter Property="Data" Value="M5,15 L12,8 L19,15" /></Style>
+  <Style Selector="ToggleButton.editorial-expander-toggle:pointerover /template/ Border#PART_ExpanderHeader"><Setter Property="Background" Value="{DynamicResource SecondaryHoverBrush}" /></Style>
+  <Style Selector="ToggleButton.editorial-expander-toggle:focus-visible /template/ Border#PART_ExpanderHeader"><Setter Property="BorderBrush" Value="{DynamicResource VermilionBrush}" /></Style>
+  <Style Selector="Button.editorial-primary:disabled /template/ ContentPresenter#PART_ContentPresenter, Button.editorial-secondary:disabled /template/ ContentPresenter#PART_ContentPresenter"><Setter Property="Background" Value="Transparent" /><Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource TemplatedParent}}" /></Style>
+  <Style Selector="Button.editorial-primary:disabled"><Setter Property="Foreground" Value="{DynamicResource HeaderForegroundBrush}" /></Style>
+  <Style Selector="FlyoutPresenter"><Setter Property="Background" Value="{DynamicResource CardBrush}" /><Setter Property="Foreground" Value="{DynamicResource InkBrush}" /><Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" /><Setter Property="CornerRadius" Value="6" /></Style>
+</Styles>

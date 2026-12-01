@@ -1,0 +1,80 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="AtelierIndexDesktop.Controls.LibraryPanelControl" Background="{DynamicResource PaperBrush}" Foreground="{DynamicResource InkBrush}">
+  <UserControl.Resources>
+    <StreamGeometry x:Key="LibraryPanelIcon">M3,3 L21,3 L21,21 L3,21 Z M9,3 L9,21</StreamGeometry>
+    <StreamGeometry x:Key="LibraryBookIcon">M3,4 L10,4 L12,6 L14,4 L21,4 L21,20 L14,20 L12,22 L10,20 L3,20 Z M12,6 L12,22</StreamGeometry>
+    <StreamGeometry x:Key="LibrarySearchIcon">M16,9 A7,7 0 1 1 2,9 A7,7 0 1 1 16,9 M14,14 L21,21</StreamGeometry>
+    <StreamGeometry x:Key="LibraryNextIcon">M12,3 L12,20 M5,13 L12,20 L19,13</StreamGeometry>
+    <StreamGeometry x:Key="LibraryCloseIcon">M5,5 L19,19 M19,5 L5,19</StreamGeometry>
+    <StreamGeometry x:Key="LibraryChevronIcon">M6,9 L12,15 L18,9</StreamGeometry>
+    <StreamGeometry x:Key="LibraryMoreIcon">M4,11.9 L4,12.1 M12,11.9 L12,12.1 M20,11.9 L20,12.1</StreamGeometry>
+  </UserControl.Resources>
+  <UserControl.Styles><StyleInclude Source="/Controls/EditorialPanelStyles.axaml" /><StyleInclude Source="/Controls/LibraryEditorialStyles.axaml" /></UserControl.Styles>
+  <Grid x:Name="MainContentGrid" ColumnDefinitions="216,4,*">
+    <Border x:Name="ExplorerHost" Background="{DynamicResource PaperBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,1,0">
+      <Grid RowDefinitions="Auto,Auto,Auto,*">
+        <Grid x:Name="LibraryHeaderGrid" ColumnDefinitions="*,Auto" Margin="14,12,10,10">
+          <StackPanel Spacing="4"><TextBlock x:Name="LibraryTitleText" Text="Biblioteca" FontFamily="{DynamicResource EditorialSerif}" FontSize="20" Foreground="{DynamicResource VermilionBrush}" /><TextBlock x:Name="LibraryDocumentCountText" Text="0 documenti" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" /></StackPanel>
+          <Button Grid.Column="1" x:Name="CloseExplorerButton" Classes="editorial-icon" Click="OnToggleExplorerClicked" VerticalAlignment="Center" ToolTip.Tip="Chiudi indice e torna al testo" AutomationProperties.Name="Chiudi indice e torna al testo"><Path Classes="editorial-glyph" Data="{StaticResource LibraryPanelIcon}" /></Button>
+        </Grid>
+        <Border Grid.Row="1" Margin="10,0,10,8" Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="5">
+          <Grid ColumnDefinitions="Auto,*"><Path Classes="editorial-glyph" Data="{StaticResource LibrarySearchIcon}" Width="14" Height="14" Margin="9,0,0,0" /><TextBox Grid.Column="1" x:Name="SearchBox" Classes="editorial-input" Watermark="Cerca nella Biblioteca…" MinHeight="34" Padding="7,7" FontSize="12" BorderThickness="0" Background="Transparent" AutomationProperties.Name="Cerca in tutti i documenti della Biblioteca" /></Grid>
+        </Border>
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="12,0,10,8"><TextBlock x:Name="ListHeaderLabel" Text="Esplora la Biblioteca" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" TextWrapping="Wrap" /><Button Grid.Column="1" x:Name="CollapseAllButton" Classes="editorial-link" Content="Comprimi" FontSize="11" Margin="6,0,0,0" Click="OnToggleTreeCollapseClicked" ToolTip.Tip="Espandi o comprimi tutte le cartelle" /></Grid>
+        <TreeView Grid.Row="3" x:Name="DocumentTreeView" Classes="library-tree" Background="Transparent" SelectionMode="Single" Focusable="True" Padding="8,0,8,16" ScrollViewer.HorizontalScrollBarVisibility="Disabled" KeyDown="OnDocumentIndexKeyDown">
+          <TreeView.ItemTemplate><TreeDataTemplate ItemsSource="{Binding Children}">
+            <Border Padding="4,6" Background="Transparent" HorizontalAlignment="Stretch" Tapped="OnTreeItemTapped" ToolTip.Tip="{Binding FullTitle}">
+              <Grid ColumnDefinitions="*,Auto"><TextBlock Classes="library-tree-title" Text="{Binding DisplayTitle}" FontFamily="{Binding FontFam}" FontWeight="{Binding FontW}" FontSize="12.5" Foreground="{Binding $parent[TreeViewItem].Foreground}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" /><TextBlock Grid.Column="1" Text="{Binding BadgeCount}" IsVisible="{Binding IsFolder}" Margin="8,0,4,0" FontSize="11" VerticalAlignment="Center" Foreground="{DynamicResource TextMutedBrush}" /></Grid>
+            </Border>
+          </TreeDataTemplate></TreeView.ItemTemplate>
+        </TreeView>
+        <ListBox Grid.Row="3" x:Name="DocumentListBox" Classes="library-results" Background="Transparent" SelectionMode="Single" Focusable="True" Padding="8,0,8,16" IsVisible="False" ScrollViewer.HorizontalScrollBarVisibility="Disabled" KeyDown="OnDocumentIndexKeyDown">
+          <ListBox.ItemTemplate><DataTemplate><Border Padding="9,8" Background="Transparent" HorizontalAlignment="Stretch" Tapped="OnListItemTapped" ToolTip.Tip="{Binding FullTitle}"><StackPanel Spacing="3"><TextBlock Text="{Binding DisplayTitle}" FontFamily="{DynamicResource EditorialSerif}" FontSize="13" Foreground="{Binding $parent[ListBoxItem].Foreground}" TextTrimming="CharacterEllipsis" /><TextBlock Text="{Binding Location}" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis" /></StackPanel></Border></DataTemplate></ListBox.ItemTemplate>
+        </ListBox>
+        <TextBlock Grid.Row="3" x:Name="EmptyLibrarySearchText" Text="Nessun documento corrispondente" Margin="18,18" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" IsVisible="False" />
+      </Grid>
+    </Border>
+    <GridSplitter Grid.Column="1" x:Name="ExplorerSplitter" Width="4" Background="Transparent" ResizeDirection="Columns"><GridSplitter.Template><ControlTemplate><Border Background="Transparent"><Border Width="1" HorizontalAlignment="Center" Background="{DynamicResource BorderSubtleBrush}" /></Border></ControlTemplate></GridSplitter.Template></GridSplitter>
+    <Grid Grid.Column="2" x:Name="ReaderPane" RowDefinitions="Auto,Auto,*" Background="{DynamicResource CardBrush}">
+      <Border x:Name="ReaderToolbar" Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="7,5">
+        <Grid x:Name="ReaderToolbarGrid" ColumnDefinitions="Auto,Auto,*,Auto,Auto,Auto">
+          <Button x:Name="ToggleExplorerButton" Classes="editorial-secondary library-index-toggle" BorderThickness="0" Background="Transparent" Padding="6,4" MinHeight="32" Click="OnToggleExplorerClicked" AutomationProperties.Name="Mostra o nascondi indice della Biblioteca"><StackPanel Orientation="Horizontal" Spacing="6"><Path x:Name="ExplorerToggleIcon" Classes="editorial-glyph" Data="{StaticResource LibraryPanelIcon}" /><TextBlock x:Name="ExplorerToggleText" Text="Indice" VerticalAlignment="Center" /></StackPanel></Button>
+          <Button Grid.Column="1" x:Name="OutlineButton" Classes="editorial-secondary" BorderThickness="0" Background="Transparent" Padding="6,4" MinHeight="32" IsEnabled="False" AutomationProperties.Name="Sommario del documento"><StackPanel Orientation="Horizontal" Spacing="6"><TextBlock Text="Sommario" /><Path Classes="editorial-glyph" Data="{StaticResource LibraryChevronIcon}" Width="10" Height="10" /></StackPanel>
+            <Button.Flyout><Flyout Placement="BottomEdgeAlignedLeft"><ListBox x:Name="OutlineListBox" Classes="library-results" Width="300" MaxHeight="360" Background="Transparent" SelectionMode="Single" Tapped="OnOutlineTapped" KeyDown="OnOutlineKeyDown" ScrollViewer.HorizontalScrollBarVisibility="Disabled" AutomationProperties.Name="Sezioni del documento"><ListBox.ItemTemplate><DataTemplate><TextBlock Text="{Binding}" FontSize="12" Foreground="{Binding $parent[ListBoxItem].Foreground}" TextWrapping="Wrap" Margin="8,7" /></DataTemplate></ListBox.ItemTemplate></ListBox></Flyout></Button.Flyout>
+          </Button>
+          <Button Grid.Column="3" x:Name="ReaderAppearanceButton" Classes="editorial-icon" Content="Aa" FontSize="15" ToolTip.Tip="Aspetto del testo" AutomationProperties.Name="Aspetto del testo e stile di lettura">
+            <Button.Flyout><Flyout Placement="BottomEdgeAlignedRight"><StackPanel x:Name="ReaderAppearancePanel" Width="250" Spacing="14">
+              <TextBlock Text="Stile di lettura" FontSize="13" Foreground="{DynamicResource TextMutedBrush}" />
+              <Grid ColumnDefinitions="*,*" ColumnSpacing="6">
+                <ToggleButton x:Name="EssentialReaderStyleButton" Classes="library-style-option" Content="Essenziale" MinHeight="44" IsChecked="True" Click="OnReaderStyleClicked" AutomationProperties.Name="Stile Essenziale" />
+                <ToggleButton Grid.Column="1" x:Name="PageReaderStyleButton" Classes="library-style-option" Content="Pagina" MinHeight="44" Click="OnReaderStyleClicked" AutomationProperties.Name="Stile Pagina" />
+              </Grid>
+              <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Dimensione" FontSize="13" Foreground="{DynamicResource InkBrush}" /><TextBlock Grid.Column="1" x:Name="ReaderFontSizeValue" Text="17 px" FontSize="13" Foreground="{DynamicResource TextMutedBrush}" /></Grid>
+              <Slider x:Name="ReaderFontSizeSlider" Minimum="16" Maximum="22" Value="17" TickFrequency="1" IsSnapToTickEnabled="True" MinHeight="36" Foreground="{DynamicResource ReaderHeadingBrush}" Background="{DynamicResource BorderSubtleBrush}" ValueChanged="OnReaderFontSizeChanged" AutomationProperties.Name="Dimensione del testo" />
+              <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Interlinea" FontSize="13" Foreground="{DynamicResource InkBrush}" /><TextBlock Grid.Column="1" x:Name="ReaderLineSpacingValue" Text="1,7" FontSize="13" Foreground="{DynamicResource TextMutedBrush}" /></Grid>
+              <Slider x:Name="ReaderLineSpacingSlider" Minimum="1.5" Maximum="1.9" Value="1.7" TickFrequency="0.05" IsSnapToTickEnabled="True" MinHeight="36" Foreground="{DynamicResource ReaderHeadingBrush}" Background="{DynamicResource BorderSubtleBrush}" ValueChanged="OnReaderLineSpacingChanged" AutomationProperties.Name="Interlinea del testo" />
+              <TextBlock Text="Larghezza del testo" FontSize="13" Foreground="{DynamicResource InkBrush}" />
+              <ComboBox x:Name="ReaderLineLengthBox" HorizontalAlignment="Stretch" SelectedIndex="1" MinHeight="44" FontSize="16" SelectionChanged="OnReaderLineLengthChanged" AutomationProperties.Name="Larghezza del testo"><ComboBoxItem Content="Raccolta" /><ComboBoxItem Content="Equilibrata" /><ComboBoxItem Content="Ampia" /></ComboBox>
+            </StackPanel></Flyout></Button.Flyout>
+          </Button>
+          <Button Grid.Column="4" x:Name="ToggleFindButton" Classes="editorial-icon" Click="OnToggleFindClicked" IsEnabled="False" ToolTip.Tip="Trova nel testo (Ctrl+F)" AutomationProperties.Name="Trova nel testo"><Path Classes="editorial-glyph" Data="{StaticResource LibrarySearchIcon}" /></Button>
+          <Button Grid.Column="5" x:Name="DocumentMenuButton" Classes="editorial-icon" IsEnabled="False" ToolTip.Tip="Azioni e informazioni sul documento" AutomationProperties.Name="Azioni e informazioni sul documento"><Path Classes="editorial-glyph" Data="{StaticResource LibraryMoreIcon}" StrokeThickness="3" />
+            <Button.Flyout><Flyout Placement="BottomEdgeAlignedRight"><StackPanel x:Name="DocumentActionsPanel" Width="260" Spacing="6">
+              <TextBlock Text="DOCUMENTO" FontSize="10" LetterSpacing="1.3" Foreground="{DynamicResource TextMutedBrush}" />
+              <TextBlock x:Name="ReaderDocTitleText" FontFamily="{DynamicResource EditorialSerif}" FontSize="15" Foreground="{DynamicResource InkBrush}" TextWrapping="Wrap" />
+              <TextBlock x:Name="ReaderBreadcrumbText" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,0,0,6" />
+              <Button x:Name="OpenExternalButton" Classes="editorial-link" Content="Apri esternamente ↗" Click="OnOpenExternalClicked" HorizontalAlignment="Stretch" AutomationProperties.Name="Apri documento nell'applicazione esterna" />
+              <Button x:Name="TransferButton" Classes="editorial-link" Content="Cerca l’autore ↗" IsVisible="False" Click="OnTransferClicked" HorizontalAlignment="Stretch" AutomationProperties.Name="Cerca opere dell'autore" />
+              <Button x:Name="CollectionArtistButton" Classes="editorial-link" Content="Nella Raccolta" IsVisible="False" Click="OnCollectionArtistClicked" HorizontalAlignment="Stretch" ToolTip.Tip="Visualizza le opere dell'autore nella Raccolta locale" />
+            </StackPanel></Flyout></Button.Flyout>
+          </Button>
+        </Grid>
+      </Border>
+      <Border Grid.Row="1" x:Name="LibraryFindBar" IsVisible="False" Background="{DynamicResource PaperBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="10,7">
+        <Grid ColumnDefinitions="*,Auto,Auto,Auto"><TextBox x:Name="FindTextBox" Classes="editorial-input" Watermark="Trova nel testo…" FontSize="12" MinHeight="32" Padding="7,5" KeyDown="OnFindKeyDown" AutomationProperties.Name="Parola da trovare nel documento" /><TextBlock Grid.Column="1" x:Name="FindMatchStatusText" Margin="8,0,4,0" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" ToolTip.Tip="Passaggi trovati nel documento" /><Button Grid.Column="2" x:Name="FindNextButton" Classes="editorial-icon" Click="OnFindNextClicked" ToolTip.Tip="Passaggio successivo (Invio)" AutomationProperties.Name="Passaggio successivo"><Path Classes="editorial-glyph" Data="{StaticResource LibraryNextIcon}" /></Button><Button Grid.Column="3" x:Name="CloseFindButton" Classes="editorial-icon" Click="OnCloseFindClicked" ToolTip.Tip="Chiudi ricerca nel testo (Esc)" AutomationProperties.Name="Chiudi ricerca nel testo"><Path Classes="editorial-glyph" Data="{StaticResource LibraryCloseIcon}" /></Button></Grid>
+      </Border>
+      <ScrollViewer Grid.Row="2" x:Name="ReaderScrollViewer" Background="{DynamicResource CardBrush}" HorizontalScrollBarVisibility="Disabled">
+        <Border x:Name="ReaderPage" Padding="22,8,26,24" HorizontalAlignment="Stretch"><StackPanel x:Name="ReaderContent" MaxWidth="850" HorizontalAlignment="Stretch" Spacing="6"><Border x:Name="PlaceholderBorder" Margin="0,48,0,0"><StackPanel Spacing="12" HorizontalAlignment="Center"><Path Classes="editorial-glyph" Width="28" Height="28" Data="{StaticResource LibraryBookIcon}" HorizontalAlignment="Center" /><TextBlock Text="La tua Biblioteca d’arte" FontFamily="{DynamicResource EditorialSerif}" FontSize="20" Foreground="{DynamicResource InkBrush}" TextAlignment="Center" /><TextBlock Text="Scegli un saggio, una monografia o una guida dall’indice." FontSize="12" MaxWidth="320" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" TextAlignment="Center" /></StackPanel></Border></StackPanel></Border>
+      </ScrollViewer>
+    </Grid>
+  </Grid>
+</UserControl>

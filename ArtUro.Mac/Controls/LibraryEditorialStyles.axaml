@@ -1,0 +1,37 @@
+<Styles xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <Style Selector="TreeView.library-tree TreeViewItem"><Setter Property="MinHeight" Value="34" />
+    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" /><Setter Property="Background" Value="Transparent" /><Setter Property="BorderBrush" Value="Transparent" />
+    <Setter Property="Template"><ControlTemplate><StackPanel>
+      <Border x:Name="PART_LayoutRoot" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="2,0,0,0" CornerRadius="0,4,4,0" MinHeight="{TemplateBinding MinHeight}"><Grid ColumnDefinitions="Auto,*">
+        <ToggleButton x:Name="PART_Expander" Classes="library-expander" IsVisible="{Binding IsFolder}" IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Focusable="False" AutomationProperties.Name="Espandi o comprimi cartella"><ToggleButton.Template><ControlTemplate><Border Background="Transparent"><Path x:Name="LibraryFolderChevron" Data="M8,5 L15,12 L8,19" Stroke="{DynamicResource TextMutedBrush}" StrokeThickness="1.6" StrokeLineCap="Round" StrokeJoin="Round" Stretch="Uniform" Width="7" Height="10" VerticalAlignment="Center" HorizontalAlignment="Center" /></Border></ControlTemplate></ToggleButton.Template></ToggleButton>
+        <ContentPresenter Grid.Column="1" x:Name="PART_HeaderPresenter" Content="{TemplateBinding Header}" ContentTemplate="{TemplateBinding HeaderTemplate}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center" />
+      </Grid></Border>
+      <ItemsPresenter x:Name="PART_ItemsPresenter" ItemsPanel="{TemplateBinding ItemsPanel}" IsVisible="{TemplateBinding IsExpanded}" Margin="12,0,0,0" />
+    </StackPanel></ControlTemplate></Setter>
+  </Style>
+  <Style Selector="ToggleButton.library-expander"><Setter Property="Width" Value="18" /><Setter Property="MinHeight" Value="30" /></Style><Style Selector=":is(UserControl).library-mobile ToggleButton.library-expander"><Setter Property="Width" Value="48" /><Setter Property="MinHeight" Value="48" /></Style><Style Selector=":is(UserControl).library-mobile TreeView.library-tree TreeViewItem"><Setter Property="MinHeight" Value="48" /></Style><Style Selector="ToggleButton.library-expander:checked /template/ Path#LibraryFolderChevron"><Setter Property="Data" Value="M5,8 L12,15 L19,8" /><Setter Property="Width" Value="10" /><Setter Property="Height" Value="7" /></Style>
+  <Style Selector="TreeView.library-tree TreeViewItem:pointerover /template/ Border#PART_LayoutRoot"><Setter Property="Background" Value="{DynamicResource SecondaryHoverBrush}" /></Style>
+  <Style Selector="TreeView.library-tree TreeViewItem:selected"><Setter Property="Foreground" Value="{DynamicResource VermilionBrush}" /></Style>
+  <Style Selector="TreeView.library-tree TreeViewItem:selected /template/ Border#PART_LayoutRoot"><Setter Property="Background" Value="{DynamicResource SageBrush}" /><Setter Property="BorderBrush" Value="{DynamicResource VermilionBrush}" /></Style>
+  <Style Selector="TreeView.library-tree TreeViewItem:focus-visible /template/ Border#PART_LayoutRoot"><Setter Property="BorderBrush" Value="{DynamicResource VermilionBrush}" /></Style>
+  <Style Selector="ListBox.library-results ListBoxItem">
+    <Setter Property="Foreground" Value="{DynamicResource InkBrush}" /><Setter Property="Background" Value="Transparent" /><Setter Property="BorderBrush" Value="Transparent" /><Setter Property="HorizontalContentAlignment" Value="Stretch" />
+    <Setter Property="Template"><ControlTemplate><Border x:Name="PART_ResultRow" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="2,0,0,0" CornerRadius="0,4,4,0"><ContentPresenter x:Name="PART_ContentPresenter" Content="{TemplateBinding Content}" ContentTemplate="{TemplateBinding ContentTemplate}" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Center" /></Border></ControlTemplate></Setter>
+  </Style>
+  <Style Selector="ListBox.library-results ListBoxItem:pointerover"><Setter Property="Background" Value="{DynamicResource SecondaryHoverBrush}" /></Style>
+  <Style Selector="ListBox.library-results ListBoxItem:selected"><Setter Property="Background" Value="{DynamicResource SageBrush}" /><Setter Property="BorderBrush" Value="{DynamicResource VermilionBrush}" /><Setter Property="Foreground" Value="{DynamicResource VermilionBrush}" /></Style>
+  <Style Selector="ListBox.library-results ListBoxItem:focus-visible"><Setter Property="BorderBrush" Value="{DynamicResource VermilionBrush}" /></Style>
+  <Style Selector="SelectableTextBlock.library-find-current"><Setter Property="Background" Value="{DynamicResource SageBrush}" /></Style>
+  <Style Selector="Slider /template/ Thumb"><Setter Property="Template"><ControlTemplate><Border x:Name="ReaderSliderThumb" Background="{DynamicResource ReaderHeadingBrush}" BorderBrush="{DynamicResource CardBrush}" BorderThickness="2" CornerRadius="20" /></ControlTemplate></Setter></Style>
+  <Style Selector="Slider:focus-visible /template/ Thumb /template/ Border#ReaderSliderThumb"><Setter Property="BorderBrush" Value="{DynamicResource ReaderEmphasisBrush}" /></Style>
+  <Style Selector="ToggleButton.library-style-option">
+    <Setter Property="FontSize" Value="13" /><Setter Property="Padding" Value="10,8" /><Setter Property="HorizontalAlignment" Value="Stretch" /><Setter Property="HorizontalContentAlignment" Value="Center" /><Setter Property="VerticalContentAlignment" Value="Center" />
+    <Setter Property="Template"><ControlTemplate><Border x:Name="ReaderStyleSurface" CornerRadius="5" BorderThickness="1" BorderBrush="{DynamicResource BorderSubtleBrush}" Background="{DynamicResource CardBrush}" Padding="{TemplateBinding Padding}"><ContentPresenter Content="{TemplateBinding Content}" HorizontalAlignment="Center" VerticalAlignment="Center" Foreground="{DynamicResource InkBrush}" /></Border></ControlTemplate></Setter>
+  </Style>
+  <Style Selector="ToggleButton.library-style-option:pointerover /template/ Border#ReaderStyleSurface"><Setter Property="Background" Value="{DynamicResource SecondaryHoverBrush}" /></Style>
+  <Style Selector="ToggleButton.library-style-option:checked /template/ Border#ReaderStyleSurface"><Setter Property="Background" Value="{DynamicResource SageBrush}" /><Setter Property="BorderBrush" Value="{DynamicResource ReaderHeadingBrush}" /></Style>
+  <Style Selector="ToggleButton.library-style-option:checked /template/ ContentPresenter"><Setter Property="Foreground" Value="{DynamicResource ReaderHeadingBrush}" /><Setter Property="FontWeight" Value="SemiBold" /></Style>
+  <Style Selector="ToggleButton.library-style-option:focus-visible /template/ Border#ReaderStyleSurface"><Setter Property="BorderBrush" Value="{DynamicResource ReaderHeadingBrush}" /><Setter Property="BorderThickness" Value="2" /></Style>
+  <Style Selector=":is(UserControl).library-mobile TreeView.library-tree TreeViewItem /template/ Border#PART_LayoutRoot"><Setter Property="MinHeight" Value="48" /></Style>
+  <Style Selector=":is(UserControl).library-mobile ListBox.library-results ListBoxItem /template/ Border#PART_ResultRow"><Setter Property="MinHeight" Value="48" /></Style>
+</Styles>

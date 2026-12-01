@@ -1,0 +1,10 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:AtelierIndexDesktop.Controls"
+        x:Class="AtelierIndexDesktop.Dialogs.AboutDialog"
+        Title="ArtUro — Guida rapida, informazioni e crediti"
+        Width="780" Height="710" MinWidth="540" MinHeight="400"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource PaperBrush}" Foreground="{DynamicResource InkBrush}">
+    <controls:AboutGuideControl x:Name="Guide" />
+</Window>

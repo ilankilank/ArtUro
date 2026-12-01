@@ -1,0 +1,22 @@
+<Project>
+  <ItemGroup>
+    <_ArtUroLegalDocument Include="$(ArtUroRepositoryRoot)LICENSE;$(ArtUroRepositoryRoot)LICENSING.md;$(ArtUroRepositoryRoot)TRADEMARKS.md;$(ArtUroRepositoryRoot)THIRD_PARTY_NOTICES.md;$(ArtUroRepositoryRoot)CONTRIBUTING.md">
+      <Link>Legal/%(Filename)%(Extension)</Link>
+    </_ArtUroLegalDocument>
+    <_ArtUroLegalDocument Include="$(ArtUroRepositoryRoot)BIBLIOTECA_LICENSE.md;$(ArtUroRepositoryRoot)PRIVACY.md;$(ArtUroRepositoryRoot)SECURITY.md">
+      <Link>Legal/%(Filename)%(Extension)</Link>
+    </_ArtUroLegalDocument>
+    <_ArtUroLegalDocument Include="$(ArtUroRepositoryRoot)LICENSES/**/*">
+      <Link>Legal/LICENSES/%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </_ArtUroLegalDocument>
+    <Content Include="@(_ArtUroLegalDocument)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" Condition="'$(TargetPlatformIdentifier)' != 'android' and '$(TargetPlatformIdentifier)' != 'ios'" />
+    <EmbeddedResource Include="$(ArtUroRepositoryRoot)LICENSE" LogicalName="ArtUro.Legal.GPLv3" />
+    <EmbeddedResource Include="$(ArtUroRepositoryRoot)PRIVACY.md" LogicalName="ArtUro.Legal.Privacy" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetPlatformIdentifier)' == 'android'">
+    <AndroidAsset Include="@(_ArtUroLegalDocument)" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TargetPlatformIdentifier)' == 'ios'">
+    <BundleResource Include="@(_ArtUroLegalDocument)" />
+  </ItemGroup>
+</Project>

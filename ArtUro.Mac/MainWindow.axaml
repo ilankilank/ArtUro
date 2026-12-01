@@ -1,0 +1,714 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:AtelierIndexDesktop.Controls"
+        xmlns:collection="clr-namespace:AtelierIndexDesktop.Collection.UI"
+        xmlns:notebook="clr-namespace:AtelierIndexDesktop.Notebook.UI"
+        xmlns:app="clr-namespace:AtelierIndexDesktop"
+        x:Class="AtelierIndexDesktop.MainWindow"
+        Icon="{DynamicResource ApplicationIcon}"
+        Title="{x:Static app:ProductInfo.DesktopTitle}"
+        Width="1180" Height="680"
+        MinWidth="760" MinHeight="480"
+        WindowStartupLocation="CenterScreen"
+        Background="{DynamicResource PaperBrush}"
+        Foreground="{DynamicResource InkBrush}"
+        UseLayoutRounding="True">
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- 1. Header dell'applicazione con Branding nobile di ArtUro -->
+        <Border Grid.Row="0" Background="{DynamicResource HeaderBackgroundBrush}" BorderBrush="{DynamicResource HeaderBorderBrush}" BorderThickness="0,0,0,1" Padding="14,7">
+            <Grid ColumnDefinitions="1*,Auto,1*">
+                <!-- Brand, Logo, Sottotitolo e Blocco Note Sinistro -->
+                <Grid Grid.Column="0" ColumnDefinitions="*,Auto" VerticalAlignment="Center">
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="10" HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <Grid Width="44" Height="44" VerticalAlignment="Center">
+                            <Border x:Name="HeaderLogoGlow" Classes="welcome-glow" Width="60" Height="60" Margin="-8"
+                                    HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" IsVisible="False">
+                                <Border.Background>
+                                    <RadialGradientBrush RadiusX="50%" RadiusY="50%">
+                                        <GradientStop Offset="0" Color="{DynamicResource GuideGlowColor}" />
+                                        <GradientStop Offset="0.3" Color="{DynamicResource GuideGlowColor}" />
+                                        <GradientStop Offset="1" Color="Transparent" />
+                                    </RadialGradientBrush>
+                                </Border.Background>
+                            </Border>
+                            <Button x:Name="AboutButton" Classes="brand-info" Width="44" Height="44" Padding="0" BorderThickness="0"
+                                    Background="Transparent" Cursor="Hand" HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                    AutomationProperties.Name="Guida rapida, informazioni e crediti di ArtUro" Click="OnAboutClicked">
+                                <controls:BrandLogoImage x:Name="HeaderLogoImage" Width="44" Height="44" />
+                            </Button>
+                        </Grid>
+                        <StackPanel Spacing="1" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+                                <!-- Titolo e Versione cliccabili per Informazioni su ArtUro -->
+                                <Border Background="Transparent" Cursor="Hand"
+                                        ToolTip.Tip="Guida rapida, informazioni e crediti (clicca per aprire)"
+                                        PointerPressed="OnBrandClicked">
+                                    <StackPanel Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+                                        <TextBlock Text="ArtUro" FontFamily="Georgia" FontSize="19" FontWeight="Bold" Foreground="{DynamicResource HeaderForegroundBrush}" VerticalAlignment="Center" />
+                                        <Border Background="{DynamicResource VermilionBrush}" CornerRadius="4" Padding="5,1" VerticalAlignment="Center">
+                                            <TextBlock x:Name="HeaderVersionText" Text="{x:Static app:ProductInfo.VersionBadge}" FontSize="9" FontWeight="Bold" Foreground="White" />
+                                        </Border>
+                                    </StackPanel>
+                                </Border>
+
+                                <!-- Pallino identificativo Wikimedia: verde 👍 o rossa 👎 indipendente -->
+                                <Border x:Name="IdentityBadgeBorder" Background="{DynamicResource VermilionBrush}" CornerRadius="10" Width="20" Height="20"
+                                        VerticalAlignment="Center" Cursor="Hand" Margin="2,0,0,0"
+                                        PointerPressed="OnIdentityBadgeClicked">
+                                    <TextBlock x:Name="IdentityBadgeText" Text="👎" FontSize="10.5"
+                                               HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Border>
+                            </StackPanel>
+
+                            <!-- Sottotitolo cliccabile per Informazioni su ArtUro -->
+                            <Border Background="Transparent" Cursor="Hand"
+                                    ToolTip.Tip="Guida rapida, informazioni e crediti (clicca per aprire)"
+                                    PointerPressed="OnBrandClicked">
+                                <TextBlock Text="archivio visivo  ·  atlante  ·  percorsi formativi"
+                                           FontSize="10" Foreground="{DynamicResource HeaderSubtextBrush}" />
+                            </Border>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <!-- Pulsante Blocco Note Sinistro (separato dai controlli centrali) -->
+                    <Button Grid.Column="1" x:Name="LeftNotebookButton" Classes="header-mode-inactive"
+                            Width="32" Height="28" Padding="0" Margin="0,0,16,0"
+                            HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                            Click="OnLeftNotebookClicked"
+                            ToolTip.Tip="Blocco Note &amp; Appunti (apri / chiudi nel pannello di sinistra)">
+                        <TextBlock Classes="icon-glyph" Text="📝" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Button>
+                </Grid>
+
+                <!-- Barra Viste e Pannelli a 3 sezioni (Pannello Sinistro | Viste Layout | Pannello Destro) -->
+                <Border Grid.Column="1" Background="{DynamicResource HeaderModeInactiveBrush}" CornerRadius="7" Padding="3"
+                        HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <StackPanel Orientation="Horizontal" Spacing="2">
+                        <!-- SEZIONE 1 (Sinistra): Scelta contenuto pannello sinistro (Ricerca vs Raccolta) -->
+                        <Button x:Name="LeftSearchButton" Classes="header-mode-active"
+                                Width="32" Height="28" Padding="0"
+                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                Click="OnLeftSearchClicked"
+                                ToolTip.Tip="Pannello sinistro: Ricerca opere online">
+                            <TextBlock Classes="icon-glyph" Text="🔍" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Button>
+                        <Button x:Name="LeftCollectionButton" Classes="header-mode-inactive"
+                                Width="32" Height="28" Padding="0"
+                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                Click="OnLeftCollectionClicked"
+                                ToolTip.Tip="Pannello sinistro: Raccolta personale e archivi locali">
+                            <TextBlock Classes="icon-glyph" Text="🖼️" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Button>
+
+                        <!-- Divisore 1 -->
+                        <Border Width="1" Height="16" Background="{DynamicResource HeaderDividerBrush}" Margin="3,0" VerticalAlignment="Center" />
+
+                        <!-- SEZIONE 2 (Centro): Scelta layout (Sinistra intera | Divisa | Destra intera) -->
+                        <Button x:Name="ViewLeftOnlyButton" Classes="header-mode-inactive"
+                                Width="32" Height="28" Padding="0"
+                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                Click="OnViewLeftOnlyClicked"
+                                ToolTip.Tip="Pannello di sinistra a tutto schermo">
+                            <TextBlock Classes="icon-glyph" Text="◧" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Button>
+                        <Button x:Name="ViewSplitButton" Classes="header-mode-active"
+                                Width="32" Height="28" Padding="0"
+                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                Click="OnViewSplitClicked"
+                                ToolTip.Tip="Vista affiancata (pannello sinistro e destro divisi)">
+                            <TextBlock Classes="icon-glyph" Text="◫" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Button>
+                        <Button x:Name="ViewRightOnlyButton" Classes="header-mode-inactive"
+                                Width="32" Height="28" Padding="0"
+                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                Click="OnViewRightOnlyClicked"
+                                ToolTip.Tip="Pannello di destra a tutto schermo">
+                            <TextBlock Classes="icon-glyph" Text="◨" FontSize="14" FontWeight="Bold" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Button>
+
+                        <!-- Divisore 2 -->
+                        <Border Width="1" Height="16" Background="{DynamicResource HeaderDividerBrush}" Margin="3,0" VerticalAlignment="Center" />
+
+                        <!-- SEZIONE 3 (Destra): Scelta contenuto pannello destro (Percorsi vs Biblioteca) -->
+                        <Button x:Name="RightPathsButton" Classes="header-mode-active"
+                                Width="32" Height="28" Padding="0"
+                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                Click="OnRightPathsClicked"
+                                ToolTip.Tip="Pannello destro: Percorsi tematici dell'atlante">
+                            <TextBlock Classes="icon-glyph" Text="🧭" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Button>
+                        <Button x:Name="RightLibraryButton" Classes="header-mode-inactive"
+                                Width="32" Height="28" Padding="0"
+                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                Click="OnRightLibraryClicked"
+                                ToolTip.Tip="Pannello destro: Biblioteca e saggi monografici">
+                            <TextBlock Classes="icon-glyph" Text="📚" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        </Button>
+                    </StackPanel>
+                </Border>
+
+                <!-- Colonna Destra: Blocco Note Destro + Selettore Temi Circolare + Menu Impostazioni -->
+                <Grid Grid.Column="2" ColumnDefinitions="Auto,*" VerticalAlignment="Center">
+                    <!-- Pulsante Blocco Note Destro (separato dai controlli centrali) -->
+                    <Button Grid.Column="0" x:Name="RightNotebookButton" Classes="header-mode-inactive"
+                            Width="32" Height="28" Padding="0" Margin="16,0,0,0"
+                            HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                            Click="OnRightNotebookClicked"
+                            ToolTip.Tip="Blocco Note &amp; Appunti (apri / chiudi nel pannello di destra)">
+                        <TextBlock Classes="icon-glyph" Text="📝" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    </Button>
+
+                    <!-- Pulsanti Azioni Rapide: Selettore Temi Circolare + Menu Impostazioni -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Right" VerticalAlignment="Center">
+                    <!-- Tre bottoncini rotondi per switch temi: Avorio e borgogna, Pietra e petrolio, Stili personalizzati -->
+                    <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center" Margin="0,0,8,0">
+                        <!-- Pallino Avorio e borgogna (#8C3E52) - Default -->
+                        <Button x:Name="ThemeAmarantoButton"
+                                Classes="theme-dot"
+                                Width="24" Height="24"
+                                Padding="0"
+                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                CornerRadius="12"
+                                Cursor="Hand"
+                                ToolTip.Tip="Tema: Avorio e borgogna"
+                                AutomationProperties.Name="Avorio e borgogna"
+                                Click="OnThemeAmarantoClicked">
+                            <Border x:Name="ThemeAmarantoIndicator"
+                                    Width="20" Height="20"
+                                    CornerRadius="10"
+                                    Background="#8C3E52"
+                                    BorderBrush="White"
+                                    BorderThickness="2" />
+                        </Button>
+
+                        <!-- Pallino Pietra e petrolio (#176B72) -->
+                        <Button x:Name="ThemeOttanioButton"
+                                Classes="theme-dot"
+                                Width="24" Height="24"
+                                Padding="0"
+                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                CornerRadius="12"
+                                Cursor="Hand"
+                                ToolTip.Tip="Tema: Pietra e petrolio"
+                                AutomationProperties.Name="Pietra e petrolio"
+                                Click="OnThemeOttanioClicked">
+                            <Border x:Name="ThemeOttanioIndicator"
+                                    Width="20" Height="20"
+                                    CornerRadius="10"
+                                    Background="#176B72"
+                                    BorderBrush="Transparent"
+                                    BorderThickness="2" />
+                        </Button>
+
+                        <!-- Terzo pallino: Stili personalizzati ricavati dalle opere -->
+                        <Button x:Name="ThemeCustomButton"
+                                Classes="theme-dot"
+                                Width="24" Height="24"
+                                Padding="0"
+                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                CornerRadius="12"
+                                Cursor="Hand"
+                                ToolTip.Tip="Stili personalizzati (clicca per visualizzare gli stili ricavati dalle opere)"
+                                AutomationProperties.Name="Stili personalizzati"
+                                Click="OnThemeCustomClicked">
+                            <Border x:Name="ThemeCustomIndicator"
+                                    Width="20" Height="20"
+                                    CornerRadius="10"
+                                    Background="#5C4D7D"
+                                    BorderBrush="Transparent"
+                                    BorderThickness="2">
+                                <TextBlock Classes="icon-glyph" Text="🎨" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                            </Border>
+                        </Button>
+                    </StackPanel>
+
+                    <Button x:Name="SettingsFlyoutButton" Classes="header-icon-action"
+                            Width="32" Height="28" Padding="0"
+                            HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                            ToolTip.Tip="Impostazioni, chiavi API, diagnostica ed esportazione">
+                        <TextBlock Classes="icon-glyph" Text="⚙️" FontSize="13" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <Button.Flyout>
+                            <Flyout Placement="BottomEdgeAlignedRight">
+                                <Border Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource ButtonSecondaryBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="14,12" Width="320">
+                                    <StackPanel Spacing="10">
+                                        <!-- Intestazione del Flyout -->
+                                        <StackPanel Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+                                            <TextBlock Text="⚙️" FontSize="14" VerticalAlignment="Center" />
+                                            <TextBlock Text="Impostazioni &amp; Strumenti" FontFamily="Georgia" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource InkBrush}" VerticalAlignment="Center" />
+                                        </StackPanel>
+                                        <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" />
+
+                                        <!-- Sezione 1: Chiavi API e Credenziali -->
+                                        <Border Background="{DynamicResource PaperBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="10,8">
+                                            <StackPanel Spacing="5">
+                                                <TextBlock Text="🔑 CHIAVI API E IDENTIFICAZIONE" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" />
+                                                <TextBlock Text="Email di contatto Wikimedia, credenziali Flickr Pro e cataloghi museali." FontSize="9.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" />
+                                                <Button Classes="secondary" Content="Configura chiavi e credenziali…" Height="26" FontSize="10.5" Padding="8,2"
+                                                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="OnSettingsClicked" />
+                                            </StackPanel>
+                                        </Border>
+
+                                        <!-- Sezione 2: Diagnostica -->
+                                        <Border Background="{DynamicResource PaperBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="10,8">
+                                            <StackPanel Spacing="5">
+                                                <TextBlock Text="🩺 DIAGNOSTICA E PRESTAZIONI" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" />
+                                                <TextBlock Text="Tempi di risposta, latenze server, statistiche sorgenti e stato connessioni." FontSize="9.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" />
+                                                <Button Classes="secondary" Content="Apri pannello diagnostica…" Height="26" FontSize="10.5" Padding="8,2"
+                                                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="OnDiagnosticsClicked" />
+                                            </StackPanel>
+                                        </Border>
+
+                                        <!-- Sezione 3: Esportazione Dati -->
+                                        <Border Background="{DynamicResource PaperBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="6" Padding="10,8">
+                                            <StackPanel Spacing="5">
+                                                <TextBlock Text="📦 ESPORTAZIONE RISULTATI" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" />
+                                                <TextBlock Text="Esporta le opere trovate nell'attuale ricerca in formato tabellare CSV o JSON." FontSize="9.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" />
+                                                <Button Classes="secondary" Content="Esporta opere trovate…" Height="26" FontSize="10.5" Padding="8,2"
+                                                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Click="OnExportClicked" />
+                                            </StackPanel>
+                                        </Border>
+                                    </StackPanel>
+                                </Border>
+                            </Flyout>
+                        </Button.Flyout>
+                    </Button>
+                </StackPanel>
+                </Grid>
+            </Grid>
+        </Border>
+
+        <!-- 2. Area Principale Contenuti (Switch tra Ricerca, Affiancata con Percorsi/Biblioteca, e Biblioteca intera) -->
+        <Grid Grid.Row="1" x:Name="WorkspaceGrid" ClipToBounds="True">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="7*" MinWidth="260" />
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="3*" MinWidth="260" />
+            </Grid.ColumnDefinitions>
+
+            <!-- VISTA RICERCA (Colonna Sinistra: Modulo Ricerca + Intestazione Risultati + Galleria Opere) -->
+            <Grid Grid.Column="0" x:Name="SearchResultsView" RowDefinitions="Auto,Auto,Auto,*" Background="{DynamicResource PaperBrush}" ClipToBounds="True">
+                <!-- Modulo di Ricerca Moderno Minimal: 2 sole righe compatte (~68px) -->
+                <Border Grid.Row="0" x:Name="SearchPanelHost" Background="{DynamicResource PaperBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="10,6">
+                    <StackPanel Spacing="5">
+                        <!-- RIGA 1: Campi di input Autore e Opera integrati in un'unica barra elegante -->
+                        <Border Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="7" Padding="4,2">
+                            <Grid ColumnDefinitions="*,Auto,*">
+                                <!-- Artista -->
+                                <Grid Grid.Column="0" ColumnDefinitions="Auto,*">
+                                    <TextBlock Grid.Column="0" Text="👤" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Margin="6,0,4,0" />
+                                    <TextBox Grid.Column="1" x:Name="ArtistTextBox" Watermark="Artista o autore (es. Odilon Redon, Turner, Monet…)"
+                                             BorderThickness="0" Background="Transparent" Height="28" FontSize="12" Padding="4,4"
+                                             KeyDown="OnSearchTextBoxKeyDown" />
+                                </Grid>
+
+                                <!-- Divisore verticale discreto -->
+                                <Border Grid.Column="1" Width="1" Height="18" Background="{DynamicResource BorderSubtleBrush}" Margin="4,0" VerticalAlignment="Center" />
+
+                                <!-- Titolo opera -->
+                                <Grid Grid.Column="2" ColumnDefinitions="Auto,*">
+                                    <TextBlock Grid.Column="0" Text="🎨" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Margin="4,0,4,0" />
+                                    <TextBox Grid.Column="1" x:Name="WorkTextBox" Watermark="Titolo o serie opzionale (es. Il silenzio, Notturno…)"
+                                             BorderThickness="0" Background="Transparent" Height="28" FontSize="12" Padding="4,4"
+                                             KeyDown="OnSearchTextBoxKeyDown" />
+                                </Grid>
+                            </Grid>
+                        </Border>
+
+                        <!-- RIGA 2: Barra Comandi Compatta (Pulsanti snelli + Icone parlanti Fonti, Opzioni, Cartella, Coda) -->
+                        <Grid ColumnDefinitions="Auto,Auto,*,Auto,Auto,Auto,Auto" VerticalAlignment="Center">
+                            <!-- 1. Tasto Cerca compatto vermilion -->
+                            <Button Grid.Column="0" x:Name="SearchButton" Classes="vermilion"
+                                    Height="28" FontSize="11.5" Padding="12,3" Margin="0,0,5,0"
+                                    VerticalAlignment="Center"
+                                    ToolTip.Tip="Cerca opere dell'autore (o premi Invio)"
+                                    Click="OnSearchClicked">
+                                <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                    <TextBlock Text="🔍" FontSize="11" VerticalAlignment="Center" />
+                                    <TextBlock Text="Cerca" FontWeight="SemiBold" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+
+                            <!-- 2. Tasto Download Completo compatto secondario -->
+                            <Button Grid.Column="1" x:Name="InventoryButton" Classes="secondary"
+                                    Height="28" FontSize="11.5" Padding="10,3" Margin="0,0,8,0"
+                                    VerticalAlignment="Center"
+                                    ToolTip.Tip="Scarica e sincronizza in background tutte le opere dell'autore nella cartella locale, aggiorna la Raccolta e crea il Catalogo Monografico"
+                                    Click="OnInventoryClicked">
+                                <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                    <TextBlock Text="📥" FontSize="11" VerticalAlignment="Center" />
+                                    <TextBlock Text="Download Completo" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+
+                            <!-- Spazio centrale elastico -->
+                            <Border Grid.Column="2" />
+
+                            <!-- 3. Icona Parlante Fonti («🏛️ Fonti (5) ▾») con Flyout contestuale -->
+                            <Button Grid.Column="3" x:Name="SourcesFlyoutButton" Classes="toolbar-pill"
+                                    Height="28" Margin="0,0,5,0" VerticalAlignment="Center"
+                                    ToolTip.Tip="Fonti e banche dati online attive (clicca per personalizzare)">
+                                <StackPanel Orientation="Horizontal" Spacing="4" VerticalAlignment="Center">
+                                    <TextBlock Text="🏛️" FontSize="11" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="SourcesButtonLabel" Text="Fonti (5)" FontSize="11" VerticalAlignment="Center" />
+                                    <TextBlock Text="▾" FontSize="8.5" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                                </StackPanel>
+                                <Button.Flyout>
+                                    <Flyout Placement="BottomEdgeAlignedRight">
+                                        <Border Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource ButtonSecondaryBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="14,12" Width="360">
+                                            <StackPanel Spacing="9">
+                                                <!-- Intestazione del Flyout con tasti rapidi -->
+                                                <Grid ColumnDefinitions="*,Auto,Auto">
+                                                    <StackPanel Grid.Column="0" Spacing="1">
+                                                        <TextBlock Text="🏛️ Fonti &amp; Archivi d'Arte" FontFamily="Georgia" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource InkBrush}" />
+                                                        <TextBlock Text="Seleziona le banche dati da consultare" FontSize="9.5" Foreground="{DynamicResource TextMutedBrush}" />
+                                                    </StackPanel>
+                                                    <Button Grid.Column="1" Content="Tutte" Classes="secondary" FontSize="9.5" Padding="6,2" Height="22" Margin="0,0,4,0" Click="OnSelectAllSourcesClicked" />
+                                                    <Button Grid.Column="2" Content="Reset" Classes="secondary" FontSize="9.5" Padding="6,2" Height="22" Click="OnResetDefaultSourcesClicked" />
+                                                </Grid>
+
+                                                <!-- Divisore -->
+                                                <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" Margin="0,2" />
+
+                                                <!-- Lista Fonti -->
+                                                <StackPanel Spacing="6">
+                                                    <!-- Wikimedia -->
+                                                    <CheckBox x:Name="WikimediaCheck" IsChecked="True" FontSize="11" Click="OnSourceCheckChanged">
+                                                        <StackPanel Spacing="1">
+                                                            <TextBlock Text="Wikimedia Commons" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" FontSize="11.5" />
+                                                            <TextBlock Text="Milioni di opere d'arte aperta (file originali ad alta risoluzione)" FontSize="9.5" Foreground="{DynamicResource TextMutedBrush}" />
+                                                        </StackPanel>
+                                                    </CheckBox>
+
+                                                    <!-- Musei -->
+                                                    <StackPanel Spacing="3">
+                                                        <CheckBox x:Name="MuseumsCheck" IsChecked="True" FontSize="11" Click="OnSourceCheckChanged">
+                                                            <StackPanel Spacing="1">
+                                                                <TextBlock Text="Collezioni Museali Internazionali" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" FontSize="11.5" />
+                                                                <TextBlock Text="Rijksmuseum, Met, Cleveland, Berlino, Chicago, MoMA…" FontSize="9.5" Foreground="{DynamicResource TextMutedBrush}" />
+                                                            </StackPanel>
+                                                        </CheckBox>
+                                                        <!-- Sottotasto selezione musei specifici -->
+                                                        <Button x:Name="MuseumSourcesButton" Classes="secondary"
+                                                                HorizontalAlignment="Left" Margin="24,0,0,2"
+                                                                FontSize="10" Padding="8,2" Height="22"
+                                                                Click="OnMuseumSourcesClicked">
+                                                            <StackPanel Orientation="Horizontal" Spacing="4">
+                                                                <TextBlock Text="Personalizza singoli musei (13)" FontSize="10" />
+                                                                <TextBlock Text="→" FontSize="9.5" />
+                                                            </StackPanel>
+                                                        </Button>
+                                                    </StackPanel>
+
+                                                    <!-- Openverse -->
+                                                    <CheckBox x:Name="FlickrCommonsCheck" IsChecked="True" FontSize="11" Click="OnSourceCheckChanged">
+                                                        <StackPanel Spacing="1">
+                                                            <TextBlock Text="Openverse" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" FontSize="11.5" />
+                                                            <TextBlock Text="Immagini a licenza aperta indicizzate da Openverse" FontSize="9.5" Foreground="{DynamicResource TextMutedBrush}" />
+                                                        </StackPanel>
+                                                    </CheckBox>
+
+                                                    <!-- Aste -->
+                                                    <CheckBox x:Name="AuctionsCheck" IsVisible="{x:Static app:AuctionClient.IsEnabled}"
+                                                              IsChecked="{x:Static app:AuctionClient.IsEnabled}" FontSize="11" Click="OnSourceCheckChanged">
+                                                        <StackPanel Spacing="1">
+                                                            <TextBlock Text="Case d'Asta storiche" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" FontSize="11.5" />
+                                                            <TextBlock Text="Cataloghi d'asta Invaluable con autore strutturato" FontSize="9.5" Foreground="{DynamicResource TextMutedBrush}" />
+                                                        </StackPanel>
+                                                    </CheckBox>
+
+                                                    <!-- Flickr Pro -->
+                                                    <CheckBox x:Name="FlickrPublicCheck" IsChecked="False" FontSize="11" Click="OnSourceCheckChanged">
+                                                        <StackPanel Spacing="1">
+                                                            <TextBlock Text="Flickr Pro (ricerca API diretta)" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" FontSize="11.5" />
+                                                            <TextBlock Text="Richiede chiave API inserita nelle Impostazioni" FontSize="9.5" Foreground="{DynamicResource TextMutedBrush}" />
+                                                        </StackPanel>
+                                                    </CheckBox>
+
+                                                    <!-- Alias Wikidata -->
+                                                    <CheckBox x:Name="ExtendedCheck" IsChecked="True" FontSize="11" Click="OnSourceCheckChanged">
+                                                        <StackPanel Spacing="1">
+                                                            <TextBlock Text="Alias Wikidata e varianti multilingua" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" FontSize="11.5" />
+                                                            <TextBlock Text="Includi forme tradotte, pseudonimi e titoli alternativi dell'opera" FontSize="9.5" Foreground="{DynamicResource TextMutedBrush}" />
+                                                        </StackPanel>
+                                                    </CheckBox>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+                                    </Flyout>
+                                </Button.Flyout>
+                            </Button>
+
+                            <!-- 4. Icona Parlante Opzioni e Filtri con Flyout -->
+                            <Button Grid.Column="4" x:Name="OptionsFlyoutButton" Classes="icon-tool"
+                                    Width="32" Height="28" Padding="0"
+                                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                    Margin="0,0,5,0" VerticalAlignment="Center"
+                                    ToolTip.Tip="Opzioni e filtri di ricerca: ordinamento, tipo di accesso e risoluzione">
+                                <PathIcon Data="M2,3 L18,3 L11.5,10.5 L11.5,17 L8.5,15 L8.5,10.5 Z" Width="14" Height="14" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <Button.Flyout>
+                                    <Flyout Placement="BottomEdgeAlignedRight">
+                                        <Border Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource ButtonSecondaryBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="14,12" Width="290">
+                                            <StackPanel Spacing="9">
+                                                <StackPanel Orientation="Horizontal" Spacing="7">
+                                                    <PathIcon Data="M2,3 L18,3 L11.5,10.5 L11.5,17 L8.5,15 L8.5,10.5 Z" Width="13" Height="13" Foreground="{DynamicResource InkBrush}" VerticalAlignment="Center" />
+                                                    <TextBlock Text="Opzioni e Filtri" FontFamily="Georgia" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource InkBrush}" VerticalAlignment="Center" />
+                                                </StackPanel>
+                                                <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" />
+
+                                                <!-- Ordinamento -->
+                                                <StackPanel Spacing="3">
+                                                    <TextBlock Text="ORDINAMENTO RISULTATI:" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" />
+                                                    <ComboBox x:Name="SortBox" SelectedIndex="0" HorizontalAlignment="Stretch" Height="28" FontSize="11">
+                                                        <ComboBoxItem Content="Più grandi (risoluzione decrescente)" />
+                                                        <ComboBoxItem Content="Attribuzione (certezza fonte)" />
+                                                        <ComboBoxItem Content="Titolo A–Z" />
+                                                    </ComboBox>
+                                                </StackPanel>
+
+                                                <!-- Accesso opere -->
+                                                <StackPanel Spacing="3">
+                                                    <TextBlock Text="ACCESSO OPERE:" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" />
+                                                    <ComboBox x:Name="AccessBox" SelectedIndex="0" HorizontalAlignment="Stretch" Height="28" FontSize="11">
+                                                        <ComboBoxItem Content="Tutte le opere" />
+                                                        <ComboBoxItem Content="Solo scaricabili" />
+                                                        <ComboBoxItem Content="Solo schede consultabili" />
+                                                    </ComboBox>
+                                                </StackPanel>
+
+                                                <!-- Risoluzione minima opzionale -->
+                                                <StackPanel Spacing="3">
+                                                    <TextBlock Text="RISOLUZIONE MINIMA:" FontSize="9" FontWeight="Bold" Foreground="{DynamicResource TextMutedBrush}" />
+                                                    <ComboBox x:Name="MinimumBox" SelectedIndex="0" HorizontalAlignment="Stretch" Height="28" FontSize="11">
+                                                        <ComboBoxItem Content="Tutte le dimensioni" />
+                                                        <ComboBoxItem Content="> 2.000 px · Stampabile" />
+                                                        <ComboBoxItem Content="1.000–2.000 px · Piccolo" />
+                                                        <ComboBoxItem Content="&lt; 1.000 px · Catalogazione" />
+                                                        <ComboBoxItem Content="≥ 4.000 px · Archivio HD" />
+                                                    </ComboBox>
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Border>
+                                    </Flyout>
+                                </Button.Flyout>
+                            </Button>
+
+                            <!-- 5. Icona Parlante Cartella Download (sola icona: «📁») con Flyout -->
+                            <Button Grid.Column="5" x:Name="FolderFlyoutButton" Classes="icon-tool"
+                                    Width="32" Height="28" Padding="0"
+                                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                    Margin="0,0,5,0" VerticalAlignment="Center"
+                                    ToolTip.Tip="Cartella di salvataggio download (clicca per impostare o aprire)">
+                                <TextBlock Classes="icon-glyph" Text="📁" FontSize="12" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                <Button.Flyout>
+                                    <Flyout Placement="BottomEdgeAlignedRight">
+                                        <Border Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource ButtonSecondaryBorderBrush}" BorderThickness="1" CornerRadius="8" Padding="14,12" Width="330">
+                                            <StackPanel Spacing="9">
+                                                <TextBlock Text="📁 Cartella di Download" FontFamily="Georgia" FontSize="13" FontWeight="Bold" Foreground="{DynamicResource InkBrush}" />
+                                                <TextBlock Text="Percorso di salvataggio delle opere ad alta risoluzione" FontSize="9.5" Foreground="{DynamicResource TextMutedBrush}" />
+                                                <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" />
+
+                                                <TextBox x:Name="FolderTextBox" FontSize="11" Height="28" Padding="6,3"
+                                                         LostFocus="OnFolderTextBoxLostFocus" />
+
+                                                <Grid ColumnDefinitions="*,6,*">
+                                                    <Button Grid.Column="0" x:Name="BrowseFolderButton" Classes="secondary"
+                                                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                                            Content="📁 Sfoglia…" Height="28" FontSize="11" Click="OnBrowseFolderClicked" />
+                                                    <Button Grid.Column="2" x:Name="OpenFolderButton" Classes="secondary"
+                                                            HorizontalAlignment="Stretch" HorizontalContentAlignment="Center"
+                                                            Content="↗ Apri cartella" Height="28" FontSize="11" Click="OnOpenFolderClicked" />
+                                                </Grid>
+                                            </StackPanel>
+                                        </Border>
+                                    </Flyout>
+                                </Button.Flyout>
+                            </Button>
+
+                            <!-- 6. Icona Parlante Coda Download (sola icona «📥» + conteggio elementi) -->
+                            <Button Grid.Column="6" x:Name="QueueButton" Classes="icon-tool"
+                                    Width="NaN" MinWidth="34" Height="28" Padding="6,0"
+                                    HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    ToolTip.Tip="Coda download (clicca per visualizzare o gestire)"
+                                    Click="OnQueueClicked">
+                                <StackPanel Orientation="Horizontal" Spacing="3" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                    <TextBlock Classes="icon-glyph" Text="📥" FontSize="11" VerticalAlignment="Center" />
+                                    <TextBlock x:Name="QueueCountText" Text="0" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource InkBrush}" VerticalAlignment="Center" />
+                                </StackPanel>
+                            </Button>
+                        </Grid>
+                    </StackPanel>
+                </Border>
+
+                <!-- BANNER REPERTORIO COMPLETO & SINCRONIZZAZIONE (Row 1) -->
+                <Border Grid.Row="1" x:Name="RepertorySyncBanner"
+                        Background="{DynamicResource CardBrush}"
+                        BorderBrush="{DynamicResource BorderSubtleBrush}"
+                        BorderThickness="0,0,0,1"
+                        Padding="12,8"
+                        IsVisible="False">
+                    <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto">
+                        <!-- Intestazione e testo di stato -->
+                        <StackPanel Grid.Row="0" Grid.Column="0" Spacing="2" VerticalAlignment="Center">
+                            <StackPanel Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                                <TextBlock x:Name="RepertoryBannerTitle"
+                                           Text="📥 Download Completo"
+                                           FontFamily="Georgia" FontSize="12.5" FontWeight="Bold"
+                                           Foreground="{DynamicResource InkBrush}" />
+                                <TextBlock x:Name="RepertoryBannerBadge"
+                                           Text="Sincronizzazione in corso"
+                                           FontSize="10" FontWeight="SemiBold"
+                                           Foreground="{DynamicResource VermilionBrush}"
+                                           VerticalAlignment="Center" />
+                            </StackPanel>
+                            <TextBlock x:Name="RepertoryBannerStatus"
+                                       Text="Fase 1/2: Scansione fonti in corso…"
+                                       FontSize="11" Foreground="{DynamicResource TextMutedBrush}"
+                                       TextTrimming="CharacterEllipsis" />
+                        </StackPanel>
+
+                        <!-- Controlli azione banner (destra) -->
+                        <StackPanel Grid.Row="0" Grid.Column="1" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                            <!-- Tasto Pausa / Riprendi -->
+                            <Button x:Name="RepertoryPauseButton" Classes="secondary"
+                                    Height="26" FontSize="11" Padding="8,2"
+                                    Content="⏸️ Pausa"
+                                    ToolTip.Tip="Mette in pausa o riprende il download massivo del repertorio"
+                                    Click="OnRepertoryPauseClicked" IsVisible="False" />
+
+                            <!-- Tasto Annulla -->
+                            <Button x:Name="RepertoryCancelButton" Classes="secondary"
+                                    Height="26" FontSize="11" Padding="8,2"
+                                    Content="⏹️ Annulla"
+                                    ToolTip.Tip="Interrompe la sincronizzazione del repertorio"
+                                    Click="OnRepertoryCancelClicked" IsVisible="False" />
+
+                            <!-- Tasto Apri Cartella Autore -->
+                            <Button x:Name="RepertoryOpenFolderButton" Classes="secondary"
+                                    Height="26" FontSize="11" Padding="8,2"
+                                    Content="📁 Apri cartella"
+                                    ToolTip.Tip="Apri la sottocartella dedicata all'autore sul disco"
+                                    Click="OnRepertoryOpenFolderClicked" IsVisible="False" />
+
+                            <!-- Tasto Leggi Catalogo Monografico -->
+                            <Button x:Name="RepertoryCatalogButton" Classes="vermilion"
+                                    Height="26" FontSize="11" Padding="10,2"
+                                    Content="📖 Leggi Catalogo"
+                                    ToolTip.Tip="Apri il catalogo monografico generato nella Biblioteca"
+                                    Click="OnRepertoryCatalogClicked" IsVisible="False" />
+
+                            <!-- Tasto Chiudi Banner -->
+                            <Button x:Name="RepertoryCloseBannerButton" Classes="icon-tool"
+                                    Width="24" Height="24" Padding="0"
+                                    Content="✕" FontSize="10.5"
+                                    ToolTip.Tip="Chiudi notifica repertorio"
+                                    Click="OnRepertoryCloseBannerClicked" />
+                        </StackPanel>
+
+                        <!-- Barra di avanzamento sincronizzazione (Row 1) -->
+                        <ProgressBar Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                                     x:Name="RepertoryProgressBar"
+                                     Height="4" Margin="0,6,0,0"
+                                     Minimum="0" Maximum="100" Value="0"
+                                     CornerRadius="2"
+                                     Foreground="{DynamicResource VermilionBrush}"
+                                     Background="{DynamicResource SageBrush}" />
+                    </Grid>
+                </Border>
+
+                <!-- Barra conteggio risultati (visibile solo dopo aver effettuato una ricerca) -->
+                <Border Grid.Row="2" x:Name="ResultsHeaderBorder" Background="{DynamicResource SageBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="12,5" IsVisible="False">
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock x:Name="ResultsHeaderLabel" Text=""
+                                   FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" VerticalAlignment="Center" />
+                        <TextBlock x:Name="ResultsStatsLabel" Text=""
+                                   FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" Grid.Column="1" />
+                    </Grid>
+                </Border>
+
+                <!-- Risultati in griglia fluida WrapPanel -->
+                <ScrollViewer Grid.Row="3" x:Name="ResultsScrollViewer" Padding="10,10,10,36"
+                              ClipToBounds="True" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel Spacing="14" HorizontalAlignment="Stretch">
+                        <!-- Messaggio introduttivo o vuoto -->
+                        <Border x:Name="EmptyStateBorder" Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1"
+                                CornerRadius="8" Padding="28" HorizontalAlignment="Center" Margin="0,30,0,0" MaxWidth="600">
+                            <StackPanel Spacing="8" HorizontalAlignment="Center">
+                                <TextBlock Text="🎨 Ricerca Opere d'Arte" FontFamily="Georgia" FontSize="17"
+                                           FontWeight="Bold" Foreground="{DynamicResource InkBrush}" HorizontalAlignment="Center" />
+                                <TextBlock Text="Inserisci il nome di un artista nel campo superiore per cercare miniature, metadati e file ad altissima risoluzione da Wikimedia, Flickr, Rijksmuseum, Met, Chicago, MoMA, Gallica e altri archivi internazionali."
+                                           FontSize="12.5" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" TextAlignment="Center" />
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Contenitore schede opere -->
+                        <WrapPanel x:Name="CardsWrapPanel" Orientation="Horizontal" HorizontalAlignment="Center" />
+
+                        <!-- Pulsanti Carica Altri Risultati e Ricerca Online Continua -->
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12" Margin="0,24,0,16">
+                            <Button x:Name="PrevOnlineButton" Classes="secondary"
+                                    Padding="16,10" Content="← Pagina precedente online"
+                                    IsVisible="False" Click="OnPrevOnlineClicked"
+                                    ToolTip.Tip="Torna alle opere trovate nella pagina online precedente" />
+                            <Button x:Name="LoadMoreButton" Classes="secondary"
+                                    Padding="18,10" Content="Mostra altre opere già trovate ↓"
+                                    IsVisible="False" Click="OnLoadMoreClicked"
+                                    ToolTip.Tip="Visualizza altre opere già caricate in memoria per questa pagina" />
+                            <Button x:Name="LoadOnlineButton" Classes="vermilion"
+                                    Padding="18,10" Content="✦ Pagina successiva online (cerca nuove opere) →"
+                                    IsVisible="False" Click="OnLoadOnlineClicked"
+                                    ToolTip.Tip="Interroga le fonti online per recuperare e mostrare le nuove opere della pagina successiva" />
+                        </StackPanel>
+
+                        <!-- Spazio di respiro inferiore per garantire visibilità totale oltre la barra di stato -->
+                        <Border Height="90" Background="Transparent" />
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+
+            <!-- Divisore ridimensionabile tra Ricerca e Pannello Laterale (nella vista affiancata) -->
+            <GridSplitter Grid.Column="1" x:Name="SplitDivider" Width="6" Background="{DynamicResource BorderSubtleBrush}" ResizeDirection="Columns" IsVisible="False" />
+
+            <!-- Contenitore Pannello Laterale (Percorsi / Affini / Biblioteca) — ESPANSO IN ALTO FINO ALLA BARRA VERDE -->
+            <ContentControl Grid.Column="2" x:Name="SidebarHost"
+                            HorizontalAlignment="Stretch" VerticalAlignment="Stretch" IsVisible="False" />
+
+            <!-- Vista Integrata Mobile Swipe (Ricerca, Percorsi, Biblioteca a scorrimento orizzontale) -->
+            <controls:MobileContainerControl Grid.Column="0" Grid.ColumnSpan="3" x:Name="MobileWorkspaceContainer" IsVisible="False" />
+
+            <!-- Vista Raccolta Locale (Archivio, Tag, Collezioni, Duplicati) nel pannello sinistro -->
+            <collection:CollectionWorkspaceControl Grid.Column="0" x:Name="CollectionWorkspaceHost" IsVisible="False" />
+
+            <!-- Vista Blocco Note & Appunti nel pannello sinistro -->
+            <notebook:NotebookWorkspaceControl Grid.Column="0" x:Name="LeftNotebookHost" IsVisible="False" />
+
+            <!-- Vista Blocco Note & Appunti nel pannello destro -->
+            <notebook:NotebookWorkspaceControl Grid.Column="2" x:Name="RightNotebookHost" IsVisible="False" />
+        </Grid>
+
+        <!-- 3. Barra di Stato Inferiore (sempre visibile sopra la barra di sistema) -->
+        <Border Grid.Row="2" x:Name="BottomStatusBar" Background="{DynamicResource HeaderBackgroundBrush}" BorderBrush="{DynamicResource HeaderBorderBrush}" BorderThickness="0,1,0,0"
+                Padding="14,8" MinHeight="32" ZIndex="10" ClipToBounds="True">
+            <Grid ColumnDefinitions="*,Auto,Auto,Auto">
+                <!-- Messaggio di stato -->
+                <TextBlock Grid.Column="0" x:Name="StatusLabel" Text="Pronto."
+                           FontSize="11" Foreground="{DynamicResource HeaderSubtextBrush}" VerticalAlignment="Center" />
+
+                <!-- Barra progresso ricerca -->
+                <ProgressBar Grid.Column="1" x:Name="SearchProgressBar" Width="120" Height="4"
+                             Margin="10,0" VerticalAlignment="Center" IsIndeterminate="True" IsVisible="False" />
+
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" Margin="8,0">
+                    <Button x:Name="RefreshSearchOrderButton" Classes="secondary" Content="Aggiorna ordine" IsVisible="False" Click="OnRefreshSearchOrderClicked" />
+                    <Button x:Name="PrepareSearchIndexesButton" Classes="secondary" Content="Prepara indici locali" IsVisible="False"
+                            ToolTip.Tip="Scarica gli indici delle fonti selezionate: MoMA circa 73 MB, NGA circa 220 MB"
+                            Click="OnPrepareSearchIndexesClicked" />
+                </StackPanel>
+
+                <!-- Nota licenze -->
+                <TextBlock Grid.Column="3" x:Name="DesktopVersionText" Text="{x:Static app:ProductInfo.DesktopCaption}"
+                           FontSize="10" Foreground="{DynamicResource HeaderSubtextBrush}" VerticalAlignment="Center" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

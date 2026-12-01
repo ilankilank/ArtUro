@@ -1,0 +1,88 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AtelierIndexDesktop.Controls.ComicReaderDialog"
+        Background="#141414"
+        Foreground="#EEEEEE">
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- 1. Barra Superiore Controlli Lettore -->
+        <Border Grid.Row="0" Background="#1E1E1E" BorderBrush="#2D2D2D" BorderThickness="0,0,0,1" Padding="12,8">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <!-- Chiudi -->
+                <Button Grid.Column="0" x:Name="CloseButton" Classes="secondary"
+                        Content="✕ Chiudi" FontSize="11" Padding="10,5"
+                        Background="#2A2A2A" Foreground="#E0E0E0" BorderThickness="0"
+                        Click="OnCloseClicked" />
+
+                <!-- Titolo e Pagina Corrente -->
+                <StackPanel Grid.Column="1" HorizontalAlignment="Center" VerticalAlignment="Center" Spacing="2">
+                    <TextBlock x:Name="AlbumTitleText" Text="Titolo Albo"
+                               FontFamily="Georgia" FontSize="13" FontWeight="Bold"
+                               Foreground="#FFFFFF" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" MaxWidth="500" />
+                    <TextBlock x:Name="PageIndicatorText" Text="Pagina 1 di 48"
+                               FontSize="11" Foreground="#AAAAAA" HorizontalAlignment="Center" />
+                </StackPanel>
+
+                <!-- Azioni esterne -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                    <Button x:Name="OpenArchiveButton" Classes="secondary"
+                            Content="Archive.org ↗" FontSize="10.5" Padding="8,4"
+                            Background="#2A2A2A" Foreground="#E0E0E0" BorderThickness="0"
+                            Click="OnOpenArchiveClicked" ToolTip.Tip="Apri il visualizzatore originale su Internet Archive" />
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- 2. Area Pagina con Swipe Orizzontale -->
+        <Grid Grid.Row="1" x:Name="PageContainer" Background="#141414" ClipToBounds="True">
+            <!-- Immagine Pagina centrata con Scroll/Pan -->
+            <ScrollViewer x:Name="ImageScrollViewer" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                <Grid HorizontalAlignment="Center" VerticalAlignment="Center">
+                    <Image x:Name="PageImage" Stretch="Uniform"
+                           RenderOptions.BitmapInterpolationMode="HighQuality"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+                    <ProgressBar x:Name="LoadingProgressBar" Width="160" Height="6"
+                                 IsIndeterminate="True" VerticalAlignment="Center" HorizontalAlignment="Center"
+                                 IsVisible="False" />
+                </Grid>
+            </ScrollViewer>
+
+            <!-- Frecce Touch Laterali di Navigazione Sovrapposte -->
+            <Button x:Name="PrevPageOverlayButton"
+                    HorizontalAlignment="Left" VerticalAlignment="Stretch" Width="60"
+                    Background="#00000000" Opacity="0.6" BorderThickness="0"
+                    Click="OnPrevPageClicked" ToolTip.Tip="Pagina precedente (oppure swipe a destra)">
+                <TextBlock Text="◀" FontSize="26" Foreground="#FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Button>
+
+            <Button x:Name="NextPageOverlayButton"
+                    HorizontalAlignment="Right" VerticalAlignment="Stretch" Width="60"
+                    Background="#00000000" Opacity="0.6" BorderThickness="0"
+                    Click="OnNextPageClicked" ToolTip.Tip="Pagina successiva (oppure swipe a sinistra)">
+                <TextBlock Text="▶" FontSize="26" Foreground="#FFFFFF" HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Button>
+        </Grid>
+
+        <!-- 3. Barra Inferiore Scrubber Pagine -->
+        <Border Grid.Row="2" Background="#1E1E1E" BorderBrush="#2D2D2D" BorderThickness="0,1,0,0" Padding="14,8">
+            <Grid ColumnDefinitions="Auto,*,Auto">
+                <!-- Precedente -->
+                <Button Grid.Column="0" x:Name="BottomPrevButton" Classes="secondary"
+                        Content="◀ Precedente" FontSize="11" Padding="12,6"
+                        Background="#2A2A2A" Foreground="#E0E0E0" BorderThickness="0"
+                        Click="OnPrevPageClicked" />
+
+                <!-- Scrubber Slider -->
+                <Slider Grid.Column="1" x:Name="PageSlider" Margin="16,0"
+                        Minimum="0" Maximum="47" Value="0"
+                        SmallChange="1" LargeChange="5" IsSnapToTickEnabled="True"
+                        ValueChanged="OnPageSliderValueChanged" VerticalAlignment="Center" />
+
+                <!-- Successiva -->
+                <Button Grid.Column="2" x:Name="BottomNextButton" Classes="secondary"
+                        Content="Successiva ▶" FontSize="11" Padding="12,6"
+                        Background="#2A2A2A" Foreground="#E0E0E0" BorderThickness="0"
+                        Click="OnNextPageClicked" />
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

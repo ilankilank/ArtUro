@@ -1,0 +1,393 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:AtelierIndexDesktop.Collection.UI"
+             x:Class="AtelierIndexDesktop.Collection.UI.CollectionWorkspaceControl"
+             Background="{DynamicResource PaperBrush}" Foreground="{DynamicResource InkBrush}">
+    <UserControl.Resources>
+        <StreamGeometry x:Key="SidebarImagesIcon">M3,3 L18,3 L18,18 L3,18 Z M6,13 L9,10 L12,13 L15,8 L18,12 M7,7 L7.1,7 M6,21 L21,21 L21,6</StreamGeometry>
+        <StreamGeometry x:Key="SidebarCopyIcon">M8,8 L21,8 L21,21 L8,21 Z M16,8 L16,3 L3,3 L3,16 L8,16</StreamGeometry>
+        <StreamGeometry x:Key="SidebarTrashIcon">M3,6 L21,6 M9,6 L9,3 L15,3 L15,6 M5,6 L6,21 L18,21 L19,6 M10,10 L10,17 M14,10 L14,17</StreamGeometry>
+        <StreamGeometry x:Key="SidebarFolderIcon">M3,5 L9,5 L11,8 L21,8 L21,20 L3,20 Z</StreamGeometry>
+        <StreamGeometry x:Key="SidebarCollectionIcon">M3,6 L12,2 L21,6 L12,10 Z M3,11 L12,15 L21,11 M3,16 L12,20 L21,16</StreamGeometry>
+        <StreamGeometry x:Key="SidebarSearchIcon">M16,9 A7,7 0 1 1 2,9 A7,7 0 1 1 16,9 M14,14 L21,21</StreamGeometry>
+        <StreamGeometry x:Key="SidebarPlusIcon">M12,4 L12,20 M4,12 L20,12</StreamGeometry>
+        <StreamGeometry x:Key="SidebarRefreshIcon">M20,8 A9,9 0 1 0 20,16 M20,3 L20,8 L15,8</StreamGeometry>
+        <StreamGeometry x:Key="SidebarMoreIcon">M5,12 A1,1 0 1 0 3,12 A1,1 0 1 0 5,12 M13,12 A1,1 0 1 0 11,12 A1,1 0 1 0 13,12 M21,12 A1,1 0 1 0 19,12 A1,1 0 1 0 21,12</StreamGeometry>
+        <StreamGeometry x:Key="SidebarChevronDownIcon">M5,8 L12,15 L19,8</StreamGeometry>
+        <StreamGeometry x:Key="SidebarChevronRightIcon">M8,5 L15,12 L8,19</StreamGeometry>
+        <StreamGeometry x:Key="SidebarChevronLeftIcon">M16,5 L9,12 L16,19</StreamGeometry>
+        <StreamGeometry x:Key="SidebarCloseIcon">M5,5 L19,19 M19,5 L5,19</StreamGeometry>
+        <StreamGeometry x:Key="SidebarTagIcon">M3,3 L12,3 L21,12 L12,21 L3,12 Z M8,8 L8.1,8</StreamGeometry>
+    </UserControl.Resources>
+    <UserControl.Styles>
+        <StyleInclude Source="/Collection/UI/CollectionSidebarStyles.axaml" />
+        <StyleInclude Source="/Controls/EditorialPanelStyles.axaml" />
+        <Style Selector="Border.gallery-card">
+            <Setter Property="BorderBrush" Value="{DynamicResource BorderSubtleBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+        </Style>
+        <Style Selector="Border.gallery-card.highlighted">
+            <Setter Property="BorderBrush" Value="{DynamicResource VermilionBrush}" />
+            <Setter Property="BorderThickness" Value="2" />
+        </Style>
+        <Style Selector="Border.gallery-card:focus">
+            <Setter Property="BorderBrush" Value="{DynamicResource InkBrush}" />
+            <Setter Property="BorderThickness" Value="4" />
+        </Style>
+    </UserControl.Styles>
+
+    <Grid>
+      <Grid x:Name="CollectionBrowser">
+        <Grid x:Name="CollectionColumns" ColumnDefinitions="320,4,*,Auto">
+        <!-- Navigatore editoriale: viste fisse, sezioni scorrevoli e selezione sempre raggiungibile. -->
+        <Border Grid.Column="0" x:Name="CollectionSidebar" Background="{DynamicResource PaperBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,1,0">
+            <Grid RowDefinitions="Auto,Auto,*,Auto">
+                <Border BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="20,18,16,16">
+                    <StackPanel Spacing="4">
+                        <TextBlock Text="A R T U R O" FontSize="10" Foreground="{DynamicResource TextMutedBrush}" />
+                        <TextBlock x:Name="CollectionSidebarTitle" Text="Raccolta" FontFamily="Georgia" FontSize="24" Foreground="{DynamicResource VermilionBrush}" />
+                    </StackPanel>
+                </Border>
+
+                <Border Grid.Row="1" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Margin="16,0" Padding="0,12">
+                    <StackPanel Spacing="2">
+                        <Button x:Name="BtnAllItems" Classes="collection-row" Click="OnAllItemsClicked" ToolTip.Tip="Tutte le schede del catalogo, incluse quelle con file non disponibili">
+                            <Grid ColumnDefinitions="20,*,Auto"><Path Classes="collection-glyph" Data="{StaticResource SidebarImagesIcon}" /><TextBlock Grid.Column="1" Text="Tutte le opere" Margin="10,0,0,0" VerticalAlignment="Center" /><TextBlock x:Name="AllItemsCountBadge" Grid.Column="2" Classes="collection-count" Text="0" /></Grid>
+                        </Button>
+                        <Button x:Name="BtnDuplicates" Classes="collection-row" Click="OnDuplicatesClicked">
+                            <Grid ColumnDefinitions="20,*,Auto"><Path Classes="collection-glyph" Data="{StaticResource SidebarCopyIcon}" /><TextBlock Grid.Column="1" Text="Duplicati" Margin="10,0,0,0" VerticalAlignment="Center" /><Border x:Name="DuplicatesBadgeBorder" Grid.Column="2" IsVisible="False"><TextBlock x:Name="DuplicatesCountBadge" Classes="collection-count" Text="0" /></Border></Grid>
+                        </Button>
+                        <Button x:Name="BtnTrash" Classes="collection-row" Click="OnTrashClicked">
+                            <Grid ColumnDefinitions="20,*,Auto"><Path Classes="collection-glyph" Data="{StaticResource SidebarTrashIcon}" /><TextBlock Grid.Column="1" Text="Cestino" Margin="10,0,0,0" VerticalAlignment="Center" /><TextBlock x:Name="TrashCountBadge" Grid.Column="2" Classes="collection-count" Text="0" /></Grid>
+                        </Button>
+                    </StackPanel>
+                </Border>
+
+                <ScrollViewer x:Name="SidebarScrollViewer" Grid.Row="2" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel x:Name="SidebarScrollContent" Spacing="10" HorizontalAlignment="Left" Margin="16,8,16,18">
+                        <Border BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="0,0,0,10">
+                            <StackPanel Spacing="3">
+                                <Grid ColumnDefinitions="*,Auto,Auto">
+                                    <ToggleButton x:Name="ArchivesSectionToggle" Classes="collection-section-toggle" IsChecked="True" Click="OnToggleArchiveSectionClicked" AutomationProperties.Name="Espandi o comprimi Archivi">
+                                        <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Archivi" VerticalAlignment="Center" /><Path x:Name="ArchivesSectionChevron" Grid.Column="1" Classes="collection-glyph" Data="{StaticResource SidebarChevronDownIcon}" Width="12" Height="12" /></Grid>
+                                    </ToggleButton>
+                                    <Button x:Name="AddArchiveButton" Grid.Column="1" Classes="collection-icon" Click="OnAddArchiveClicked" ToolTip.Tip="Aggiungi una cartella alla Raccolta" AutomationProperties.Name="Aggiungi archivio"><Path Classes="collection-glyph" Data="{StaticResource SidebarPlusIcon}" /></Button>
+                                    <Button x:Name="ScanAllArchivesButton" Grid.Column="2" Classes="collection-icon" Click="OnScanAllClicked" ToolTip.Tip="Scansiona tutti gli archivi" AutomationProperties.Name="Scansiona tutti gli archivi"><Path Classes="collection-glyph" Data="{StaticResource SidebarRefreshIcon}" /></Button>
+                                </Grid>
+                                <StackPanel x:Name="ArchivesContainer" Spacing="3" />
+                            </StackPanel>
+                        </Border>
+                        <Border BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="0,0,0,10">
+                            <StackPanel Spacing="3">
+                                <Grid ColumnDefinitions="*,Auto">
+                                    <ToggleButton x:Name="CollectionsSectionToggle" Classes="collection-section-toggle" IsChecked="False" Click="OnToggleCollectionSectionClicked" AutomationProperties.Name="Espandi o comprimi Collezioni">
+                                        <Grid ColumnDefinitions="*,Auto"><TextBlock Text="Collezioni" VerticalAlignment="Center" /><Path x:Name="CollectionsSectionChevron" Grid.Column="1" Classes="collection-glyph" Data="{StaticResource SidebarChevronRightIcon}" Width="12" Height="12" /></Grid>
+                                    </ToggleButton>
+                                    <Button x:Name="NewCollectionButton" Grid.Column="1" Classes="collection-icon" Click="OnNewCollectionClicked" ToolTip.Tip="Crea una collezione" AutomationProperties.Name="Crea una collezione"><Path Classes="collection-glyph" Data="{StaticResource SidebarPlusIcon}" /></Button>
+                                </Grid>
+                                <StackPanel x:Name="CollectionSectionBody" IsVisible="False">
+                                    <StackPanel x:Name="CollectionsContainer" Spacing="3" />
+                                    <TextBlock x:Name="EmptyCollectionsText" Text="Nessuna collezione" FontSize="12" Margin="8,8" Foreground="{DynamicResource TextMutedBrush}" />
+                                </StackPanel>
+                            </StackPanel>
+                        </Border>
+                        <StackPanel x:Name="SidebarTagsSection" Spacing="8">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <StackPanel Margin="8,0,0,0" VerticalAlignment="Center" Spacing="2"><TextBlock Text="Tag" FontSize="12" FontWeight="SemiBold" /><TextBlock Text="Selezione multipla" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" /></StackPanel>
+                                <Button Grid.Column="1" x:Name="FillDownloadTagsButton" Classes="collection-icon" Click="OnFillDownloadTagsClicked" ToolTip.Tip="Assegna i tag autore mancanti nella cartella download e nelle sottocartelle" AutomationProperties.Name="Assegna tag autore mancanti"><Path Classes="collection-glyph" Data="{StaticResource SidebarTagIcon}" /></Button>
+                            </Grid>
+                            <TextBlock x:Name="TagFolderScopeText" Text="Tutta la raccolta" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" Margin="8,0" TextTrimming="CharacterEllipsis" />
+                            <StackPanel x:Name="TagFolderOptions" IsVisible="False">
+                                <CheckBox x:Name="IncludeSubfoldersCheckBox" Classes="collection-tag collection-folder-option" IsChecked="True" Click="OnIncludeSubfoldersClicked" ToolTip.Tip="Mostra i tag e le immagini della cartella selezionata e delle sue sottocartelle">
+                                    <TextBlock Text="Includi sottocartelle" FontSize="12" TextWrapping="Wrap" VerticalAlignment="Center" />
+                                </CheckBox>
+                            </StackPanel>
+                            <Border Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="5">
+                                <Grid ColumnDefinitions="Auto,*,Auto"><Path Classes="collection-glyph" Data="{StaticResource SidebarSearchIcon}" Width="14" Height="14" Margin="10,0,0,0" /><TextBox x:Name="TagSearchBox" Grid.Column="1" Watermark="Cerca nei tag…" FontSize="12" MinHeight="34" Padding="8,7" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource InkBrush}" TextChanged="OnSidebarTagSearchChanged" AutomationProperties.Name="Cerca nei tag" /><Button x:Name="ClearTagSearchButton" Grid.Column="2" Classes="collection-icon" Width="28" IsVisible="False" Click="OnClearTagSearchClicked" ToolTip.Tip="Cancella ricerca tag" AutomationProperties.Name="Cancella ricerca tag"><Path Classes="collection-glyph" Data="{StaticResource SidebarCloseIcon}" Width="12" Height="12" /></Button></Grid>
+                            </Border>
+                            <StackPanel x:Name="TagsContainer" Spacing="3" />
+                            <TextBlock x:Name="EmptyTagsText" Text="Nessun tag corrispondente" FontSize="12" Margin="8,6" Foreground="{DynamicResource TextMutedBrush}" IsVisible="False" TextWrapping="Wrap" />
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <Border x:Name="TagActionFooter" Grid.Row="3" Padding="16,12,16,14" Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" IsVisible="False">
+                    <StackPanel Spacing="8">
+                        <Grid x:Name="TagSelectionStatus" ColumnDefinitions="*,Auto" IsVisible="False">
+                            <StackPanel Spacing="2" VerticalAlignment="Center"><TextBlock x:Name="SelectedTagCountText" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" /><TextBlock x:Name="SelectedTagImagesText" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" /></StackPanel>
+                            <Button x:Name="ClearSelectedTagsButton" Grid.Column="1" Classes="collection-icon collection-clear" Content="Azzera" Click="OnClearSelectedTagsClicked" />
+                        </Grid>
+                        <Button x:Name="OrganizeTagFolderButton" Classes="vermilion" Content="Riunisci in cartella…" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" FontSize="12.5" MinHeight="36" Padding="10,8" IsVisible="False" Click="OnOrganizeTagFolderClicked" ToolTip.Tip="Crea una sottocartella nell'archivio con le immagini di almeno uno dei tag selezionati" />
+                        <TextBlock Text="Immagini con almeno uno dei tag scelti" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" TextAlignment="Center" />
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- Divisore Ridimensionabile (GridSplitter) -->
+        <GridSplitter Grid.Column="1" x:Name="SidebarDivider" Width="4" Background="Transparent"
+                      ResizeDirection="Columns" Cursor="SizeWestEast" HorizontalAlignment="Center">
+            <GridSplitter.Template>
+                <ControlTemplate>
+                    <Border Background="Transparent" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+                        <Border Width="1" Background="{DynamicResource BorderSubtleBrush}" HorizontalAlignment="Center" />
+                    </Border>
+                </ControlTemplate>
+            </GridSplitter.Template>
+        </GridSplitter>
+
+        <!-- 2. COLONNA CENTRALE: Toolbar + Galleria Opere / Duplicati / Cestino -->
+        <Grid Grid.Column="2" x:Name="CollectionGalleryPanel" MinWidth="260" RowDefinitions="Auto,Auto,Auto,*,Auto">
+            <Button x:Name="SidebarDrawerTabButton" Classes="collection-icon collection-drawer-tab" Grid.Row="0" Grid.RowSpan="5" HorizontalAlignment="Left" VerticalAlignment="Center" ZIndex="50" Click="OnToggleSidebarClicked" ToolTip.Tip="Nascondi pannello laterale (Ctrl+B)" AutomationProperties.Name="Apri o chiudi pannello laterale">
+                <Path x:Name="SidebarDrawerArrow" Classes="collection-glyph" Width="8" Height="12" Data="{StaticResource SidebarChevronLeftIcon}" />
+            </Button>
+            <!-- 2.1 Toolbar Superiore Ricerca, Menu Ordinamento, Dimensione, Filtri Smart e Selezione -->
+            <Border Grid.Row="0" Background="{DynamicResource SageBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="12,7">
+                <Grid x:Name="GalleryToolbarGrid" ColumnDefinitions="*,Auto,Auto">
+                    <!-- Ricerca testuale -->
+                    <TextBox Grid.Column="0" x:Name="SearchBox" Watermark="Cerca per titolo, artista o note nella raccolta…"
+                             Height="28" FontSize="11" Padding="6,4" Margin="0,0,10,0" KeyUp="OnSearchBoxKeyUp" />
+
+                    <!-- Controlli Compatti: Ordinamento, Dimensione, Smart Filter -->
+                    <WrapPanel x:Name="GalleryDisplayOptions" Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,8,0">
+                        <!-- Ordinamento (menu compatto) -->
+                        <ComboBox x:Name="SortComboBox" SelectedIndex="0" Width="120" Height="26" FontSize="10.5" Margin="0,0,6,0"
+                                  ToolTip.Tip="Ordinamento: modifica l'ordine delle opere (data, titolo, autore, risoluzione, peso)">
+                            <ComboBoxItem Content="Più recenti" />
+                            <ComboBoxItem Content="Titolo A–Z" />
+                            <ComboBoxItem Content="Autore A–Z" />
+                            <ComboBoxItem Content="Più grandi" />
+                            <ComboBoxItem Content="Meno recenti" />
+                            <ComboBoxItem Content="Titolo Z–A" />
+                            <ComboBoxItem Content="Autore Z–A" />
+                            <ComboBoxItem Content="Più piccole" />
+                            <ComboBoxItem Content="File più pesanti" />
+                            <ComboBoxItem Content="File più leggeri" />
+                        </ComboBox>
+
+                        <!-- Dimensione Miniature -->
+                        <ComboBox x:Name="CardSizeComboBox" SelectedIndex="1" Width="80" Height="26" FontSize="10.5" Margin="0,0,6,0"
+                                  ToolTip.Tip="Dimensione miniature: compatta, media o grande">
+                            <ComboBoxItem Content="Compatta" />
+                            <ComboBoxItem Content="Media" />
+                            <ComboBoxItem Content="Grande" />
+                        </ComboBox>
+
+                        <!-- Menu Filtri Smart (minimale ma parlante) -->
+                        <ComboBox x:Name="SmartFilterComboBox" SelectedIndex="0" Width="150" Height="26" FontSize="10.5"
+                                  ToolTip.Tip="Filtro intelligente: seleziona un filtro smart per la galleria">
+                            <ComboBoxItem Content="⚡ Tutte le opere" />
+                            <ComboBoxItem Content="⭐ Senza autore" />
+                            <ComboBoxItem Content="🖨️ Altissima def." />
+                            <ComboBoxItem Content="📅 Recenti (30 gg)" />
+                            <ComboBoxItem Content="💾 File pesanti" />
+                            <ComboBoxItem Content="⚠️ Da vagliare (foto/schizzi)" />
+                            <ComboBoxItem Content="🎨 Solo opere maestre" />
+                        </ComboBox>
+                    </WrapPanel>
+
+                    <!-- Azioni contestuali e Selezione Multipla -->
+                    <StackPanel x:Name="GallerySelectionActions" Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <Button x:Name="ToggleMultiSelectButton" Classes="secondary" Content="☑️ Seleziona" FontSize="10.5" Height="26" Padding="8,2"
+                                Click="OnToggleMultiSelectClicked" ToolTip.Tip="Attiva o disattiva la selezione multipla per azioni di gruppo" />
+                        <Button x:Name="EmptyTrashButton" Classes="vermilion" Content="Rimuovi schede cestinate" FontSize="10.5" Height="26" Padding="8,2"
+                                IsVisible="False" Click="OnEmptyTrashClicked" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- 2.1b Barra Azioni Massive / Batch (compatta, visibile in modalità selezione) -->
+            <Border Grid.Row="1" x:Name="BatchActionBar" Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="12,5" IsVisible="False">
+                <Grid ColumnDefinitions="Auto,Auto,*,Auto">
+                    <!-- Conteggio selezione -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <TextBlock x:Name="BatchCountText" Text="0 opere selezionate" FontSize="10.5" FontWeight="Bold" Foreground="{DynamicResource InkBrush}" VerticalAlignment="Center" />
+                        <Button x:Name="BtnBatchSelectAll" Classes="secondary" Content="Seleziona tutte" FontSize="9.5" Padding="6,2" Height="22" Click="OnBatchSelectAllClicked" />
+                        <Button x:Name="BtnBatchDeselectAll" Classes="secondary" Content="Deseleziona" FontSize="9.5" Padding="6,2" Height="22" Click="OnBatchDeselectAllClicked" />
+                    </StackPanel>
+
+                    <!-- Divisore -->
+                    <Border Grid.Column="1" Width="1" Height="14" Background="{DynamicResource BorderSubtleBrush}" Margin="8,0" VerticalAlignment="Center" />
+
+                    <!-- Azioni di gruppo -->
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+                        <Button x:Name="BtnBatchTag" Classes="secondary" Content="🏷️ Tag…" FontSize="9.5" Padding="7,2" Height="22" Click="OnBatchTagClicked" ToolTip.Tip="Aggiungi o rimuovi un tag a tutte le opere selezionate" />
+                        <Button x:Name="BtnBatchCollection" Classes="secondary" Content="📁 Collezione…" FontSize="9.5" Padding="7,2" Height="22" Click="OnBatchCollectionClicked" ToolTip.Tip="Aggiungi le opere selezionate a una collezione" />
+                        <Button x:Name="BtnBatchTrash" Classes="secondary" Content="🗑️ Nel Cestino" FontSize="9.5" Padding="7,2" Height="22" Click="OnBatchTrashClicked" ToolTip.Tip="Sposta le opere selezionate nel cestino" />
+                        <Button x:Name="BtnBatchRestore" Classes="secondary" Content="♻️ Ripristina" FontSize="9.5" Padding="7,2" Height="22" Click="OnBatchRestoreClicked" IsVisible="False" ToolTip.Tip="Ripristina le opere selezionate dal cestino" />
+                        <Button x:Name="BtnBatchDeletePerm" Classes="vermilion" Content="❌ Elimina definitivamente" FontSize="9.5" Padding="7,2" Height="22" Click="OnBatchDeletePermClicked" IsVisible="False" ToolTip.Tip="Elimina definitivamente le opere selezionate dal catalogo e dal disco" />
+                    </StackPanel>
+
+                    <!-- Chiusura modalità selezione -->
+                    <Button Grid.Column="3" Classes="secondary" Content="✕ Chiudi" FontSize="9.5" Padding="7,2" Height="22" Click="OnCloseBatchBarClicked" VerticalAlignment="Center" />
+                </Grid>
+            </Border>
+
+            <!-- 2.2 Striscia Filtri Rapidi Dimensione e Statistiche -->
+            <Border Grid.Row="2" Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="12,5">
+                <Grid ColumnDefinitions="*,Auto,Auto">
+                    <!-- Tasto Filtro Dimensione a Imbuto -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Spacing="6">
+                        <Button x:Name="BtnSizeFilter" Classes="secondary" Height="22" Padding="7,1" ToolTip.Tip="Filtra le opere per risoluzione in pixel">
+                            <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                <PathIcon Data="M2,3 L18,3 L11.5,10.5 L11.5,17 L8.5,15 L8.5,10.5 Z" Width="11" Height="11" VerticalAlignment="Center" Foreground="{DynamicResource InkBrush}" />
+                                <TextBlock x:Name="SizeFilterLabel" Text="Dimensioni: Tutte" FontSize="9.5" VerticalAlignment="Center" />
+                                <TextBlock Text="▾" FontSize="8.5" VerticalAlignment="Center" Foreground="{DynamicResource TextMutedBrush}" Margin="2,0,0,0" />
+                            </StackPanel>
+                            <Button.Flyout>
+                                <MenuFlyout Placement="BottomEdgeAlignedLeft">
+                                    <MenuItem x:Name="FilterSizeAll" Header="✓ Tutte le dimensioni" Click="OnSizeMenuItemClicked" />
+                                    <MenuItem x:Name="FilterSizeLarge" Header="   🖨️ Grandi (> 2.000 px)" Click="OnSizeMenuItemClicked" />
+                                    <MenuItem x:Name="FilterSizeMedium" Header="   🖼️ Medie (1.000–2.000 px)" Click="OnSizeMenuItemClicked" />
+                                    <MenuItem x:Name="FilterSizeSmall" Header="   📋 Piccole (&lt; 1.000 px)" Click="OnSizeMenuItemClicked" />
+                                </MenuFlyout>
+                            </Button.Flyout>
+                        </Button>
+                        <Button x:Name="BtnClearSizeFilter" Classes="secondary" Content="✕" Width="20" Height="22" Padding="0" FontSize="9" Click="OnClearSizeFilterClicked" IsVisible="False" ToolTip.Tip="Azzera filtro dimensione" VerticalAlignment="Center" />
+                    </StackPanel>
+
+                    <!-- Paginatore compatto superiore -->
+                    <StackPanel Grid.Column="1" x:Name="TopPaginationPanel" Orientation="Horizontal" Spacing="4" VerticalAlignment="Center" Margin="0,0,12,0" IsVisible="False">
+                        <Button x:Name="BtnTopPrevPage" Classes="secondary" Content="◀" FontSize="10" Padding="6,2" Height="22" Click="OnPrevPageClicked" ToolTip.Tip="Pagina precedente" />
+                        <TextBlock x:Name="TopPaginationText" Text="1 / 1" FontSize="10.5" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" VerticalAlignment="Center" Margin="4,0" />
+                        <Button x:Name="BtnTopNextPage" Classes="secondary" Content="▶" FontSize="10" Padding="6,2" Height="22" Click="OnNextPageClicked" ToolTip.Tip="Pagina successiva" />
+                    </StackPanel>
+
+                    <!-- Conteggio e filtro attivo -->
+                    <TextBlock Grid.Column="2" x:Name="ResultsHeaderLabel" Text="0 opere" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" VerticalAlignment="Center" MaxWidth="360" TextTrimming="CharacterEllipsis" />
+                </Grid>
+            </Border>
+
+            <!-- 2.3 Contenitore Principale Risultati -->
+            <ScrollViewer Grid.Row="3" x:Name="ContentScrollViewer" Padding="12,12,12,24" ClipToBounds="True" HorizontalScrollBarVisibility="Disabled">
+                <StackPanel Spacing="12">
+                    <TextBlock x:Name="StatusMessage" Foreground="{DynamicResource VermilionBrush}" TextWrapping="Wrap" />
+                    <!-- Barra progresso scansione attiva -->
+                    <Border x:Name="ScanProgressBorder" Background="{DynamicResource SageBrush}" BorderBrush="{DynamicResource TextMutedBrush}" BorderThickness="1" CornerRadius="6" Padding="10,6" IsVisible="False">
+                        <StackPanel Spacing="4">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <TextBlock x:Name="ScanStatusText" Text="Scansione archivi in corso…" FontSize="11" Foreground="{DynamicResource InkBrush}" />
+                                <TextBlock x:Name="ScanCountText" Grid.Column="1" Text="" FontSize="11" FontWeight="Bold" Foreground="{DynamicResource VermilionBrush}" />
+                            </Grid>
+                            <ProgressBar x:Name="ScanProgressBar" Height="4" Foreground="{DynamicResource VermilionBrush}" Background="{DynamicResource BorderSubtleBrush}" CornerRadius="2" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Stato Vuoto (Empty State) -->
+                    <Border x:Name="EmptyStateBorder" Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1"
+                            CornerRadius="8" Padding="28" HorizontalAlignment="Center" Margin="0,40,0,0" MaxWidth="540" IsVisible="False">
+                        <StackPanel Spacing="8" HorizontalAlignment="Center">
+                            <TextBlock x:Name="EmptyStateTitle" Text="🖼️ Nessuna opera nella Raccolta" FontFamily="Georgia" FontSize="16" FontWeight="Bold" Foreground="{DynamicResource InkBrush}" HorizontalAlignment="Center" />
+                            <TextBlock x:Name="EmptyStateDescription" Text="I file scaricati da ArtUro compariranno qui automaticamente. Puoi anche aggiungere cartelle locali premendo «+ Cartella» nella barra laterale."
+                                       FontSize="12" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" TextAlignment="Center" />
+                        </StackPanel>
+                    </Border>
+
+                    <!-- Griglia Galleria Opere (WrapPanel fluido) -->
+                    <WrapPanel x:Name="CardsContainer" Orientation="Horizontal" HorizontalAlignment="Center" />
+
+                    <!-- Contenitore Duplicati (Schede di confronto a coppie) -->
+                    <StackPanel x:Name="DuplicatesContainer" Spacing="10" IsVisible="False" />
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- 2.4 Barra Paginazione Fissa Inferiore -->
+            <Border Grid.Row="4" x:Name="PaginationBottomBar" Background="{DynamicResource SageBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="14,6" IsVisible="False">
+                <Grid ColumnDefinitions="1*,Auto,1*">
+                    <!-- Info conteggio pagina corrente -->
+                    <TextBlock Grid.Column="0" x:Name="PaginationSummaryText" Text="Visualizzate 1–48 di 3.027 opere" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+
+                    <!-- Pulsanti di navigazione centrali con icone e pagina modificabile -->
+                    <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="6" HorizontalAlignment="Center" VerticalAlignment="Center">
+                        <Button x:Name="BtnFirstPage" Classes="secondary" Content="⏮" FontSize="11" Width="28" Height="26" Padding="0"
+                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                Click="OnFirstPageClicked" ToolTip.Tip="Prima pagina" />
+                        <Button x:Name="BtnPrevPage" Classes="secondary" Content="◀" FontSize="10" Width="28" Height="26" Padding="0"
+                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                Click="OnPrevPageClicked" ToolTip.Tip="Pagina precedente" />
+
+                        <!-- Indicatore ed editazione pagina centrale -->
+                        <Border Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" CornerRadius="4" Padding="8,2" VerticalAlignment="Center" Height="26">
+                            <StackPanel Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+                                <TextBlock Text="Pagina" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" VerticalAlignment="Center" />
+                                <TextBox x:Name="CurrentPageBox" Text="1" Width="38" Height="20" MinHeight="20" FontSize="11" FontWeight="SemiBold"
+                                         TextAlignment="Center" Padding="2,0" VerticalContentAlignment="Center" HorizontalContentAlignment="Center"
+                                         Background="{DynamicResource SageBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}"
+                                         BorderThickness="1" CornerRadius="3"
+                                         KeyDown="OnCurrentPageKeyDown" LostFocus="OnCurrentPageLostFocus" GotFocus="OnCurrentPageGotFocus"
+                                         ToolTip.Tip="Digita il numero di pagina e premi Invio" />
+                                <TextBlock x:Name="TotalPagesIndicator" Text="di 64" FontSize="11" FontWeight="SemiBold" Foreground="{DynamicResource InkBrush}" VerticalAlignment="Center" />
+                                <TextBlock x:Name="PaginationPageIndicator" Text="Pagina 1 di 64" IsVisible="False" />
+                            </StackPanel>
+                        </Border>
+
+                        <Button x:Name="BtnNextPage" Classes="secondary" Content="▶" FontSize="10" Width="28" Height="26" Padding="0"
+                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                Click="OnNextPageClicked" ToolTip.Tip="Pagina successiva" />
+                        <Button x:Name="BtnLastPage" Classes="secondary" Content="⏭" FontSize="11" Width="28" Height="26" Padding="0"
+                                HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                Click="OnLastPageClicked" ToolTip.Tip="Ultima pagina" />
+                    </StackPanel>
+
+                    <!-- Colonna destra vuota di bilanciamento per centratura esatta -->
+                    <Border Grid.Column="2" />
+                </Grid>
+            </Border>
+        </Grid>
+
+        <!-- Scheda Editoriale: contenuto scorrevole, salvataggio sempre raggiungibile. -->
+        <Border Grid.Column="3" x:Name="DetailDrawer" Background="{DynamicResource PaperBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1,0,0,0" Width="340" IsVisible="False">
+            <Grid RowDefinitions="Auto,*,Auto">
+                <Border BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,0,0,1" Padding="18,17,12,14">
+                    <Grid ColumnDefinitions="*,Auto,Auto">
+                        <StackPanel Spacing="4"><TextBlock Text="A R T U R O · R A C C O L T A" FontSize="10" Foreground="{DynamicResource TextMutedBrush}" /><TextBlock Text="Opera" FontFamily="Georgia" FontSize="24" Foreground="{DynamicResource VermilionBrush}" /></StackPanel>
+                        <Button Grid.Column="1" x:Name="DetailActionsButton" Classes="editorial-icon" ToolTip.Tip="Azioni dell’opera" AutomationProperties.Name="Azioni dell’opera" VerticalAlignment="Center">
+                            <Path Classes="editorial-glyph" Data="{StaticResource SidebarMoreIcon}" />
+                            <Button.Flyout><Flyout><StackPanel Spacing="4" MinWidth="200">
+                                <Button Classes="editorial-link" Content="Mostra in cartella" Click="OnOpenFolderClicked" HorizontalAlignment="Stretch" />
+                                <Button Classes="editorial-link" Content="Apri file" Click="OnOpenFileClicked" HorizontalAlignment="Stretch" />
+                                <Button x:Name="SaveAsThemeButton" Classes="editorial-link" Content="Salva come stile" Click="OnSaveAsThemeClicked" HorizontalAlignment="Stretch" />
+                                <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" />
+                                <Button x:Name="TrashItemButton" Classes="editorial-link" Content="Sposta nel Cestino" Click="OnTrashItemClicked" HorizontalAlignment="Stretch" />
+                                <Button x:Name="DeletePermanentlyButton" Classes="editorial-link" Content="Elimina definitivamente" Click="OnDeletePermanentlyClicked" IsVisible="False" HorizontalAlignment="Stretch" />
+                            </StackPanel></Flyout></Button.Flyout>
+                        </Button>
+                        <Button Grid.Column="2" Classes="editorial-icon" Click="OnCloseDetailClicked" ToolTip.Tip="Chiudi scheda" AutomationProperties.Name="Chiudi scheda"><Path Classes="editorial-glyph" Data="{StaticResource SidebarCloseIcon}" /></Button>
+                    </Grid>
+                </Border>
+                <ScrollViewer Grid.Row="1" x:Name="DetailScrollViewer" HorizontalScrollBarVisibility="Disabled">
+                    <StackPanel x:Name="DetailScrollContent" Margin="18,14,18,14" Spacing="12">
+                        <Border Background="{DynamicResource BorderSubtleBrush}" CornerRadius="5" Height="116" ClipToBounds="True">
+                            <Grid><Image x:Name="DetailImage" Stretch="Uniform" /><Button x:Name="ExpandDetailImageButton" Classes="editorial-secondary" Width="32" MinHeight="30" Height="30" Padding="6" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="7" Click="OnExpandDetailImageClicked" ToolTip.Tip="Ingrandisci immagine" AutomationProperties.Name="Ingrandisci immagine"><Path Classes="editorial-glyph" Data="M3,9 L3,3 L9,3 M15,3 L21,3 L21,9 M21,15 L21,21 L15,21 M9,21 L3,21 L3,15" /></Button></Grid>
+                        </Border>
+                        <StackPanel Spacing="5"><TextBlock Text="Titolo" Classes="editorial-label" /><TextBox x:Name="DetailTitleBox" Classes="editorial-input" FontFamily="Georgia" FontSize="17" TextChanged="OnDetailTextChanged" ToolTip.Tip="{Binding Text, ElementName=DetailTitleBox}" /></StackPanel>
+                        <StackPanel Spacing="5"><TextBlock Text="Autore" Classes="editorial-label" /><TextBox x:Name="DetailArtistBox" Classes="editorial-input" TextChanged="OnDetailTextChanged" /><Button x:Name="BtnOpenMonograph" Classes="editorial-link" Content="Monografia in Biblioteca ↗" IsVisible="False" Click="OnOpenMonographClicked" HorizontalAlignment="Stretch" /></StackPanel>
+                        <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" />
+                        <StackPanel Spacing="6">
+                            <TextBlock Text="Tag e collezioni" FontSize="13" />
+                            <WrapPanel x:Name="DetailTagsPanel" Orientation="Horizontal" />
+                            <Button Classes="editorial-link" Content="+ Aggiungi tag" Click="OnToggleDetailTagInputClicked" HorizontalAlignment="Left" />
+                            <Grid x:Name="DetailTagInputRow" ColumnDefinitions="*,Auto" IsVisible="False"><TextBox x:Name="NewTagBox" Classes="editorial-input" Watermark="Nome del tag" KeyDown="OnNewTagKeyDown" /><Button Grid.Column="1" Classes="editorial-secondary" Width="34" Padding="7" Margin="6,0,0,0" Click="OnAddTagClicked" ToolTip.Tip="Aggiungi il tag" AutomationProperties.Name="Aggiungi il tag"><Path Classes="editorial-glyph" Data="M4,12 L9,17 L20,6" /></Button></Grid>
+                            <Expander x:Name="DetailCollectionsExpander" Classes="editorial-expander" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+                                <Expander.Header><StackPanel Spacing="3"><TextBlock Text="Collezioni" FontSize="12" /><TextBlock x:Name="DetailCollectionsSummaryText" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" TextTrimming="CharacterEllipsis" /></StackPanel></Expander.Header>
+                                <StackPanel x:Name="DetailCollectionsPanel" Spacing="2" />
+                            </Expander>
+                        </StackPanel>
+                        <Border Height="1" Background="{DynamicResource BorderSubtleBrush}" />
+                        <StackPanel Spacing="6"><Grid ColumnDefinitions="*,Auto"><TextBlock Text="Note personali" FontSize="13" VerticalAlignment="Center" /><Button Grid.Column="1" x:Name="DetailNotebookButton" Classes="editorial-link" Content="Blocco Note ↗" Click="OnOpenDetailNotebookClicked" ToolTip.Tip="Continua questi appunti nel Blocco Note" /></Grid><TextBox x:Name="DetailNotesBox" Classes="editorial-input" Height="100" AcceptsReturn="True" TextWrapping="Wrap" TextChanged="OnDetailTextChanged" /></StackPanel>
+                        <Expander x:Name="DetailFileExpander" Classes="editorial-expander" Header="File e provenienza" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch" FontSize="12">
+                            <StackPanel Spacing="7"><TextBlock x:Name="DetailResolutionText" FontSize="12" TextWrapping="Wrap" /><TextBlock x:Name="DetailSizeText" FontSize="12" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" /><TextBlock x:Name="DetailSourceText" FontSize="12" TextWrapping="Wrap" /><TextBlock x:Name="DetailPathText" FontSize="11" Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" /><Button x:Name="BtnCopyDetailPath" Classes="editorial-link" Content="Copia percorso" Click="OnCopyDetailPathClicked" /></StackPanel>
+                        </Expander>
+                    </StackPanel>
+                </ScrollViewer>
+                <Border Grid.Row="2" x:Name="DetailSaveFooter" Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="18,10,18,14">
+                    <StackPanel Spacing="9"><Grid><TextBlock x:Name="DetailSaveStateText" Classes="editorial-label" Text="Tutte le modifiche salvate" AutomationProperties.LiveSetting="Polite" /><Border x:Name="SaveSuccessBadge" Background="{DynamicResource CardBrush}" IsVisible="False"><TextBlock x:Name="SaveSuccessText" Classes="editorial-label" Text="Modifiche salvate" /></Border></Grid><Button x:Name="BtnSaveDetail" Classes="editorial-primary" Content="✓ Salva modifiche" Click="OnSaveDetailClicked" HorizontalAlignment="Stretch" /></StackPanel>
+                </Border>
+                <Border x:Name="DetailResizeHandle" Grid.RowSpan="3" Width="4" HorizontalAlignment="Left" Background="Transparent" Cursor="SizeWestEast" PointerPressed="OnDetailResizePressed" PointerMoved="OnDetailResizeMoved" PointerReleased="OnDetailResizeReleased" ToolTip.Tip="Trascina per ridimensionare la scheda" />
+            </Grid>
+        </Border>
+        </Grid>
+      </Grid>
+      <local:CollectionImageViewer x:Name="ImageViewer" IsVisible="False" />
+    </Grid>
+</UserControl>

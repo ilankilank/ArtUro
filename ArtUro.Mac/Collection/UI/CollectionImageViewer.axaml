@@ -1,0 +1,99 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:AtelierIndexDesktop.Collection.UI"
+             x:Class="AtelierIndexDesktop.Collection.UI.CollectionImageViewer"
+             Background="{DynamicResource HeaderBackgroundBrush}">
+    <UserControl.Styles>
+        <Style Selector="Button.viewer-action">
+            <Setter Property="Height" Value="28" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="MinWidth" Value="28" />
+            <Setter Property="Padding" Value="6,0" />
+            <Setter Property="FontSize" Value="11" />
+            <Setter Property="CornerRadius" Value="4" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="Foreground" Value="{DynamicResource HeaderForegroundBrush}" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+        <Style Selector="Button.viewer-action:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource HeaderActionHoverBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource HeaderForegroundBrush}" />
+        </Style>
+        <Style Selector="Button.viewer-action:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="Background" Value="{DynamicResource HeaderActionBrush}" />
+        </Style>
+        <Style Selector="Button.viewer-action:disabled">
+            <Setter Property="Opacity" Value="0.35" />
+        </Style>
+        <Style Selector="Button.viewer-note">
+            <Setter Property="Background" Value="{DynamicResource HeaderActionBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource HeaderActionBorderBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="Padding" Value="10,0" />
+        </Style>
+    </UserControl.Styles>
+    <Grid x:Name="ViewerLayout" RowDefinitions="38,*">
+        <Border x:Name="ViewerToolbar" Padding="6,2" BorderBrush="{DynamicResource HeaderActionBorderBrush}" BorderThickness="0,0,0,1">
+            <Grid ColumnDefinitions="Auto,*,Auto" RowDefinitions="Auto,Auto">
+                <StackPanel Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                    <ContentControl x:Name="ViewerGuideSlot" IsVisible="False" VerticalAlignment="Center" />
+                    <Button x:Name="CloseViewerButton" Content="←" Classes="viewer-action" Click="OnCloseClicked"
+                            AutomationProperties.Name="Torna alla Raccolta" ToolTip.Tip="Torna alla Raccolta (Esc)" />
+                    <Button x:Name="BtnPrevImage" Content="‹" Classes="viewer-action" MinWidth="40" Height="32" FontSize="20" Click="OnPrevImageClicked"
+                            AutomationProperties.Name="Immagine precedente" ToolTip.Tip="Immagine precedente (← o Pag su)" />
+                    <TextBlock x:Name="ImageIndexText" VerticalAlignment="Center" TextAlignment="Center" MinWidth="44"
+                               Foreground="{DynamicResource HeaderSubtextBrush}" FontSize="10" />
+                    <Button x:Name="BtnNextImage" Content="›" Classes="viewer-action" MinWidth="40" Height="32" FontSize="20" Click="OnNextImageClicked"
+                            AutomationProperties.Name="Immagine successiva" ToolTip.Tip="Immagine successiva (→ o Pag giù)" />
+                </StackPanel>
+                <TextBlock x:Name="ImageTitle" Grid.Column="1" Margin="10,0" FontFamily="Georgia" FontSize="14"
+                           Foreground="{DynamicResource HeaderForegroundBrush}" TextAlignment="Center" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+                <StackPanel Grid.Column="2" Orientation="Horizontal" Spacing="2" VerticalAlignment="Center">
+                    <StackPanel x:Name="ZoomActions" Orientation="Horizontal" Spacing="2">
+                        <Button x:Name="ZoomOutButton" Content="−" Classes="viewer-action" Click="OnZoomOutClicked"
+                                AutomationProperties.Name="Riduci zoom" ToolTip.Tip="Riduci zoom (−)" />
+                        <TextBlock x:Name="ZoomLabel" MinWidth="46" TextAlignment="Center" VerticalAlignment="Center" FontSize="10" Foreground="{DynamicResource HeaderSubtextBrush}" />
+                        <Button x:Name="ZoomInButton" Content="+" Classes="viewer-action" Click="OnZoomInClicked"
+                                AutomationProperties.Name="Aumenta zoom" ToolTip.Tip="Aumenta zoom (+)" />
+                        <Button x:Name="FitButton" Content="Adatta" Classes="viewer-action" Click="OnFitClicked" ToolTip.Tip="Mostra tutta l’immagine (F)" />
+                        <Button x:Name="ActualSizeButton" Content="1:1" Classes="viewer-action" Click="OnActualSizeClicked" ToolTip.Tip="Dimensioni originali (0)" />
+                    </StackPanel>
+                    <Button x:Name="ZoomMenuButton" Content="⋯" Classes="viewer-action" IsVisible="False" Click="OnZoomMenuClicked"
+                            AutomationProperties.Name="Comandi zoom" ToolTip.Tip="Zoom, adatta e dimensioni originali">
+                        <Button.ContextMenu>
+                            <ContextMenu>
+                                <MenuItem Header="Aumenta zoom (+)" Click="OnZoomInClicked" />
+                                <MenuItem Header="Riduci zoom (−)" Click="OnZoomOutClicked" />
+                                <Separator />
+                                <MenuItem Header="Adatta (F)" Click="OnFitClicked" />
+                                <MenuItem Header="Dimensioni originali (0)" Click="OnActualSizeClicked" />
+                            </ContextMenu>
+                        </Button.ContextMenu>
+                    </Button>
+                    <ContentControl x:Name="ViewerLayoutSlot" IsVisible="False" VerticalAlignment="Center" />
+                    <Button x:Name="NoteButton" Classes="viewer-action viewer-note" Click="OnNoteClicked" Margin="6,0,0,0"
+                            AutomationProperties.Name="Apri la nota dell’opera nel Blocco Note" ToolTip.Tip="Apri la nota di questa immagine (Ctrl+N)">
+                        <StackPanel Orientation="Horizontal" Spacing="5">
+                            <Path Width="13" Height="13" Stretch="Uniform" Stroke="{DynamicResource HeaderForegroundBrush}" StrokeThickness="1.5"
+                                  Data="M 3,2 L 1,2 L 1,15 L 12,15 L 12,13 M 6,10 L 6,7 L 13,0 L 16,3 L 9,10 Z M 11,2 L 14,5" />
+                            <TextBlock x:Name="NoteLabel" Foreground="{DynamicResource HeaderForegroundBrush}" Text="Nota" VerticalAlignment="Center" />
+                        </StackPanel>
+                    </Button>
+                    <ContentControl x:Name="ViewerSettingsSlot" IsVisible="False" VerticalAlignment="Center" />
+                </StackPanel>
+            </Grid>
+        </Border>
+        <Grid Grid.Row="1" ClipToBounds="True">
+            <local:ZoomableImage x:Name="ImageViewport" AutomationProperties.Name="Immagine della Raccolta: rotella per zoom, trascina per spostare"
+                                 ToolTip.Tip="← → per sfogliare · Maiusc + frecce o trascinamento per spostare · Rotella per zoom · Doppio clic per adattare o vedere al 100%" />
+            <StackPanel x:Name="LoadingPanel" VerticalAlignment="Center" HorizontalAlignment="Center" Margin="20" Spacing="10">
+                <ProgressBar x:Name="LoadingBar" Width="140" Height="4" IsIndeterminate="True" />
+                <TextBlock x:Name="ImageStatus" Text="Caricamento immagine…" Foreground="{DynamicResource HeaderForegroundBrush}"
+                           TextWrapping="Wrap" TextAlignment="Center" MaxWidth="320" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</UserControl>

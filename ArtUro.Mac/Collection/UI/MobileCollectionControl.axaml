@@ -1,0 +1,44 @@
+<UserControl xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="AtelierIndexDesktop.Collection.UI.MobileCollectionControl" Background="{DynamicResource PaperBrush}">
+  <UserControl.Styles>
+    <Style Selector="Grid#GalleryTabs"><Setter Property="Grid.ColumnSpan" Value="2" /></Style>
+    <Style Selector="Grid#GallerySearch"><Setter Property="Grid.Row" Value="1" /><Setter Property="Grid.ColumnSpan" Value="2" /><Setter Property="Margin" Value="0,8,0,0" /></Style>
+    <Style Selector=":is(UserControl).compact-gallery Grid#GalleryTabs"><Setter Property="Grid.ColumnSpan" Value="1" /></Style>
+    <Style Selector=":is(UserControl).compact-gallery Grid#GallerySearch">
+      <Setter Property="Grid.Row" Value="0" /><Setter Property="Grid.Column" Value="1" /><Setter Property="Grid.ColumnSpan" Value="1" /><Setter Property="Margin" Value="8,0,0,0" />
+    </Style>
+  </UserControl.Styles>
+  <Grid x:Name="CollectionLayout" ColumnDefinitions="*">
+    <Grid x:Name="GalleryPane" RowDefinitions="Auto,*,Auto">
+      <StackPanel Margin="16,8,16,8" Spacing="8">
+        <Grid ColumnDefinitions="*,Auto,Auto"><TextBlock Text="Raccolta" Classes="mobile-title" VerticalAlignment="Center" /><Button x:Name="AddArchiveButton" Grid.Column="1" Classes="editorial-link" Content="Cartella +" Click="OnMobileAddArchiveClicked" /><Button x:Name="ScanButton" Grid.Column="2" Classes="editorial-icon" Click="OnMobileScanClicked" AutomationProperties.Name="Aggiorna raccolta"><Path Classes="mobile-glyph" Data="M20,7 A9,9 0 1 0 21,15 M20,2 L20,8 L14,8" /></Button></Grid>
+        <TextBlock x:Name="StatusMessage" TextWrapping="Wrap" FontSize="13" />
+        <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto">
+          <Grid x:Name="GalleryTabs" ColumnDefinitions="*,*,*"><Button x:Name="MobileTabAll" Classes="chip-active" Content="Tutte" Click="OnMobileTabAllClicked" HorizontalAlignment="Stretch" /><Button Grid.Column="1" x:Name="MobileTabDuplicates" Classes="chip-inactive" Content="Duplicati" Click="OnMobileTabDuplicatesClicked" HorizontalAlignment="Stretch" /><Button Grid.Column="2" x:Name="MobileTabTrash" Classes="chip-inactive" Content="Cestino" Click="OnMobileTabTrashClicked" HorizontalAlignment="Stretch" /></Grid>
+          <Grid x:Name="GallerySearch" ColumnDefinitions="*,8,Auto"><TextBox x:Name="MobileSearchBox" Watermark="Titolo, autore o note" TextChanged="OnMobileSearchChanged" /><Button Grid.Column="2" x:Name="OpenCollectionFiltersButton" Content="Filtri" Classes="editorial-secondary" Click="OnToggleMobileFilters" /></Grid>
+        </Grid>
+      </StackPanel>
+      <ScrollViewer Grid.Row="1" x:Name="MobileScrollViewer" Padding="12,0,12,8" HorizontalScrollBarVisibility="Disabled"><StackPanel Spacing="8"><Border x:Name="MobileEmptyBorder" Padding="8,24" IsVisible="False"><StackPanel Spacing="8"><TextBlock x:Name="EmptyTitle" FontFamily="Georgia" FontSize="20" TextWrapping="Wrap" /><TextBlock x:Name="EmptyDescription" FontSize="14" TextWrapping="Wrap" /></StackPanel></Border><WrapPanel x:Name="MobileCardsPanel" HorizontalAlignment="Center" /></StackPanel></ScrollViewer>
+      <ContentControl x:Name="PagerHost" Grid.Row="2" HorizontalContentAlignment="Stretch" />
+    </Grid>
+    <Border x:Name="DetailOverlay" IsVisible="False" Background="{DynamicResource PaperBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1,0,0,0">
+      <Grid RowDefinitions="Auto,*,Auto">
+        <Grid ColumnDefinitions="*,Auto,Auto" Margin="16,4"><TextBlock Text="Opera" Classes="mobile-caption" VerticalAlignment="Center" /><Button Grid.Column="1" x:Name="EditDetailButton" Content="Modifica" Classes="editorial-link" Click="OnEditDetailClicked" /><Button Grid.Column="2" x:Name="CloseDetailButton" Content="Chiudi" Classes="editorial-link" Click="OnCloseDetail" /></Grid>
+        <ScrollViewer Grid.Row="1" x:Name="DetailScroll" Padding="16,0,16,16" HorizontalScrollBarVisibility="Disabled"><StackPanel x:Name="DetailPanel" Spacing="12" MaxWidth="720" /></ScrollViewer>
+        <Border Grid.Row="2" Background="{DynamicResource CardBrush}" Padding="16,8" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0"><StackPanel Spacing="4"><TextBlock x:Name="DetailStatus" TextWrapping="Wrap" FontSize="13" /><Grid ColumnDefinitions="*,8,*"><Button x:Name="DiscardDetailButton" Content="Scarta modifiche" Classes="editorial-link" IsVisible="False" Click="OnDiscardDetail" HorizontalAlignment="Stretch" /><Button Grid.Column="2" x:Name="SaveDetailButton" Content="Salva scheda" Classes="editorial-primary" IsVisible="False" Click="OnSaveDetail" HorizontalAlignment="Stretch" /><Button x:Name="ExpandImageButton" Content="Ingrandisci" Classes="editorial-secondary" Click="OnExpandImage" HorizontalAlignment="Stretch" /><Button Grid.Column="2" x:Name="AnnotateButton" Content="Annota" Classes="editorial-primary" Click="OnAnnotate" HorizontalAlignment="Stretch" /></Grid></StackPanel></Border>
+      </Grid>
+    </Border>
+    <Border x:Name="CollectionFilterOverlay" Grid.ColumnSpan="2" Background="{DynamicResource PaperBrush}" IsVisible="False" ZIndex="30">
+      <Grid RowDefinitions="Auto,*,Auto">
+        <Grid ColumnDefinitions="*,Auto" Margin="16,8"><TextBlock Text="Filtri della raccolta" Classes="mobile-title" VerticalAlignment="Center" /><Button Grid.Column="1" Content="Chiudi" Classes="editorial-link" Click="OnToggleMobileFilters" /></Grid>
+        <ScrollViewer Grid.Row="1" Padding="16" HorizontalScrollBarVisibility="Disabled"><StackPanel x:Name="FiltersPanel" Spacing="12">
+          <TextBlock Text="Archivio, collezione o tag" Classes="mobile-caption" /><ComboBox x:Name="OrganizationFilter" HorizontalAlignment="Stretch" SelectionChanged="OnOrganizationChanged" />
+          <TextBlock Text="Selezione" Classes="mobile-caption" /><ComboBox x:Name="MobileSmartFilter" SelectedIndex="0" HorizontalAlignment="Stretch" SelectionChanged="OnMobileAdvancedFilterChanged"><ComboBoxItem Content="Tutte le opere" /><ComboBoxItem Content="Senza autore" /><ComboBoxItem Content="Archivio HD (≥ 4.000 px)" /><ComboBoxItem Content="Acquisite negli ultimi 30 giorni" /><ComboBoxItem Content="File pesanti (≥ 20 MB)" /><ComboBoxItem Content="Da vagliare (foto e schizzi)" /><ComboBoxItem Content="Solo opere principali" /></ComboBox>
+          <TextBlock Text="Dimensioni" Classes="mobile-caption" /><ComboBox x:Name="MobileSizeFilter" SelectedIndex="0" HorizontalAlignment="Stretch" SelectionChanged="OnMobileAdvancedFilterChanged"><ComboBoxItem Content="Tutte le dimensioni" /><ComboBoxItem Content="Da 2.000 px · Stampa" /><ComboBoxItem Content="1.000–2.000 px · Piccolo" /><ComboBoxItem Content="Sotto 1.000 px · Schede" /><ComboBoxItem Content="Da 4.000 px · Archivio HD" /></ComboBox>
+          <TextBlock Text="Ordinamento" Classes="mobile-caption" /><ComboBox x:Name="MobileCollectionSort" SelectedIndex="0" HorizontalAlignment="Stretch" SelectionChanged="OnMobileAdvancedFilterChanged"><ComboBoxItem Content="Acquisizione: più recenti" /><ComboBoxItem Content="Titolo A–Z" /><ComboBoxItem Content="Autore A–Z" /><ComboBoxItem Content="Risoluzione: più grandi" /><ComboBoxItem Content="Acquisizione: meno recenti" /><ComboBoxItem Content="Titolo Z–A" /><ComboBoxItem Content="Autore Z–A" /><ComboBoxItem Content="Risoluzione: più piccole" /><ComboBoxItem Content="Peso: più grandi" /><ComboBoxItem Content="Peso: più piccole" /></ComboBox>
+          <WrapPanel IsVisible="False"><Button x:Name="MobileChipLarge" Content="Oltre 2.000 px" Click="OnMobileSizeChipClicked" /><Button x:Name="MobileChipSmall" Content="Sotto 1.000 px" Click="OnMobileSizeChipClicked" /></WrapPanel>
+        </StackPanel></ScrollViewer>
+        <Border Grid.Row="2" Background="{DynamicResource CardBrush}" Padding="16,8"><Button Content="Mostra opere" Classes="editorial-primary" HorizontalAlignment="Stretch" Click="OnToggleMobileFilters" /></Border>
+      </Grid>
+    </Border>
+  </Grid>
+</UserControl>

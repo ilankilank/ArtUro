@@ -1,0 +1,54 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AtelierIndexDesktop.Dialogs.DiagnosticsDialog"
+        Title="Diagnostica Ricerche — ArtUro"
+        Width="740" Height="480"
+        WindowStartupLocation="CenterOwner"
+        Background="{DynamicResource PaperBrush}">
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Header -->
+        <Border Grid.Row="0" Background="{DynamicResource InkBrush}" Padding="18,14">
+            <StackPanel Spacing="2">
+                <TextBlock Text="DIAGNOSTICA E STATO SORGENTI" FontFamily="Georgia"
+                           FontSize="16" FontWeight="Bold" Foreground="White" />
+                <TextBlock x:Name="ReportSubheaderText" Text="Riepilogo delle metriche e risposte dalle API nell'ultima ricerca."
+                           FontSize="12" Foreground="{DynamicResource HeaderSubtextBrush}" />
+            </StackPanel>
+        </Border>
+
+        <!-- Elenco diagnostica sorgenti -->
+        <ScrollViewer Grid.Row="1" Padding="14">
+            <ItemsControl x:Name="DiagnosticsItemsControl">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1"
+                                CornerRadius="6" Margin="0,0,0,8" Padding="12">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <StackPanel Grid.Column="0" Spacing="4">
+                                    <TextBlock Text="{Binding Source}" FontWeight="Bold"
+                                               FontSize="13" Foreground="{DynamicResource InkBrush}" />
+                                    <TextBlock Text="{Binding Details}" FontSize="11.5" Foreground="{DynamicResource TextMutedBrush}" />
+                                    <TextBlock Text="{Binding Error}" FontSize="11" Foreground="#D9381E"
+                                               IsVisible="{Binding HasError}" TextWrapping="Wrap" />
+                                </StackPanel>
+
+                                <Border Grid.Column="1" Background="{Binding StatusBackground}"
+                                        CornerRadius="4" Padding="8,4" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding Status}" FontSize="11" FontWeight="SemiBold"
+                                               Foreground="{Binding StatusForeground}" />
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+
+        <!-- Barra pulsanti inferiore -->
+        <Border Grid.Row="2" Background="{DynamicResource SageBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="16,10">
+            <Grid ColumnDefinitions="*,Auto">
+                <Button Grid.Column="1" x:Name="ExportJsonButton" Classes="secondary" Content="Esporta JSON ↗" />
+            </Grid>
+        </Border>
+    </Grid>
+</Window>

@@ -1,0 +1,28 @@
+<Project>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)..\ProductInfo.cs" Link="ProductInfo.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)..\Services\ApplicationDataPaths.cs" Link="Services/ApplicationDataPaths.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)..\Services\BackupService.cs" Link="Services/BackupService.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)..\Services\ProfileLease.cs" Link="Services/ProfileLease.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)..\Services\DiagnosticRedactor.cs" Link="Services/DiagnosticRedactor.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)..\Controls\BackupPanelControl.cs" Link="Controls/BackupPanelControl.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)..\Controls\MobileSearchControl.SearchState.cs" Link="Controls/MobileSearchControl.SearchState.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)..\Controls\MobileContainerControl.Panes.cs" Link="Controls/MobileContainerControl.Panes.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)..\Controls\AboutGuideControl.axaml.cs" Link="Controls/AboutGuideControl.axaml.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)..\Controls\MobileStartupControl.cs" Link="Controls/MobileStartupControl.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)..\Services\MobileWorkspaceBuilder.cs" Link="Services/MobileWorkspaceBuilder.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)..\Controls\LibraryPanelControl.Editorial.cs" Link="Controls/LibraryPanelControl.Editorial.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)..\Controls\LibraryPanelControl.Reading.cs" Link="Controls/LibraryPanelControl.Reading.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)..\Controls\LibraryPanelControl.Appearance.cs" Link="Controls/LibraryPanelControl.Appearance.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)..\Controls\LibraryPanelControl.Virtualization.cs" Link="Controls/LibraryPanelControl.Virtualization.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)..\Controls\MobilePathsControl.axaml.cs" Link="Controls/MobilePathsControl.axaml.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)..\Controls\MobileSearchControl.Editorial.cs" Link="Controls/MobileSearchControl.Editorial.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)..\Dialogs\MuseumSourcePresentation.cs" Link="Dialogs/MuseumSourcePresentation.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)..\Collection\Services\CollectionManager.Organization.cs" Link="Collection/Services/CollectionManager.Organization.cs" />
+    <AvaloniaXaml Include="$(MSBuildThisFileDirectory)..\Controls\MobilePathsControl.axaml" Link="Controls/MobilePathsControl.axaml" />
+    <AvaloniaXaml Include="$(MSBuildThisFileDirectory)..\Controls\AboutGuideControl.axaml" Link="Controls/AboutGuideControl.axaml" />
+    <AvaloniaXaml Include="$(MSBuildThisFileDirectory)..\Controls\EditorialPanelStyles.axaml" Link="Controls/EditorialPanelStyles.axaml" />
+    <AvaloniaXaml Include="$(MSBuildThisFileDirectory)..\Controls\MobileEditorialStyles.axaml" Link="Controls/MobileEditorialStyles.axaml" />
+    <AvaloniaXaml Include="$(MSBuildThisFileDirectory)..\Controls\LibraryEditorialStyles.axaml" Link="Controls/LibraryEditorialStyles.axaml" />
+  </ItemGroup>
+</Project>

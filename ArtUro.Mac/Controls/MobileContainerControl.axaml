@@ -1,0 +1,148 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:AtelierIndexDesktop.Controls"
+             x:Class="AtelierIndexDesktop.Controls.MobileContainerControl"
+             Background="{DynamicResource PaperBrush}">
+    <UserControl.Styles>
+        <StyleInclude Source="/Controls/EditorialPanelStyles.axaml" />
+        <StyleInclude Source="/Controls/MobileEditorialStyles.axaml" />
+        <Style Selector="Grid#TabletGuideAction"><Setter Property="Width" Value="48" /><Setter Property="Height" Value="48" /></Style>
+        <Style Selector="Border#TabletGuideGlow"><Setter Property="Width" Value="60" /><Setter Property="Height" Value="60" /></Style>
+        <Style Selector="controls|BrandLogoImage#TabletGuideLogo"><Setter Property="Width" Value="40" /><Setter Property="Height" Value="40" /></Style>
+        <Style Selector="Viewbox#SettingsGearIcon"><Setter Property="Width" Value="22" /><Setter Property="Height" Value="22" /></Style>
+        <Style Selector="ComboBox#LeftSelector, ComboBox#RightSelector"><Setter Property="FontSize" Value="16" /></Style>
+        <Style Selector="RadioButton.tablet-layout-button TextBlock"><Setter Property="FontSize" Value="22" /></Style>
+        <Style Selector="Border#PhoneNavigation PathIcon"><Setter Property="Width" Value="20" /><Setter Property="Height" Value="20" /></Style>
+        <Style Selector="Border#PhoneNavigation TextBlock"><Setter Property="FontSize" Value="11" /></Style>
+        <Style Selector=":is(UserControl).large-toolbar Grid#TabletGuideAction, :is(UserControl).large-toolbar RadioButton.tablet-layout-button, :is(UserControl).large-toolbar Button#OpenSettingsButton.tablet">
+            <Setter Property="Width" Value="64" /><Setter Property="Height" Value="64" />
+        </Style>
+        <Style Selector=":is(UserControl).large-toolbar Border#TabletGuideGlow"><Setter Property="Width" Value="76" /><Setter Property="Height" Value="76" /></Style>
+        <Style Selector=":is(UserControl).large-toolbar controls|BrandLogoImage#TabletGuideLogo"><Setter Property="Width" Value="52" /><Setter Property="Height" Value="52" /></Style>
+        <Style Selector=":is(UserControl).large-toolbar Button#OpenSettingsButton.tablet Viewbox#SettingsGearIcon"><Setter Property="Width" Value="28" /><Setter Property="Height" Value="28" /></Style>
+        <Style Selector=":is(UserControl).large-toolbar ComboBox#LeftSelector, :is(UserControl).large-toolbar ComboBox#RightSelector"><Setter Property="MinHeight" Value="64" /><Setter Property="FontSize" Value="18" /></Style>
+        <Style Selector=":is(UserControl).large-toolbar RadioButton.tablet-layout-button TextBlock"><Setter Property="FontSize" Value="28" /></Style>
+        <Style Selector=":is(UserControl).large-toolbar Border#PhoneNavigation Button"><Setter Property="MinHeight" Value="64" /></Style>
+        <Style Selector=":is(UserControl).large-toolbar Border#PhoneNavigation PathIcon"><Setter Property="Width" Value="26" /><Setter Property="Height" Value="26" /></Style>
+        <Style Selector=":is(UserControl).large-toolbar Border#PhoneNavigation TextBlock"><Setter Property="FontSize" Value="12" /></Style>
+    </UserControl.Styles>
+    <Grid x:Name="RootGrid" RowDefinitions="Auto,*,Auto">
+        <Grid x:Name="TopBar" IsVisible="False" ColumnDefinitions="Auto,*,Auto,*,Auto" ColumnSpacing="8" Margin="8,2">
+            <ContentControl x:Name="ShellGuideSlot" VerticalAlignment="Center">
+                <Grid x:Name="TabletGuideAction">
+                    <Border Background="{DynamicResource HeaderBackgroundBrush}" CornerRadius="8"
+                            IsHitTestVisible="False" IsVisible="{Binding #TabletGuideGlow.IsVisible}" />
+                    <Border x:Name="TabletGuideGlow" Classes="welcome-glow" Margin="-6"
+                            HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False" IsVisible="False">
+                        <Border.Background>
+                            <RadialGradientBrush RadiusX="50%" RadiusY="50%">
+                                <GradientStop Offset="0" Color="{DynamicResource GuideGlowColor}" />
+                                <GradientStop Offset="0.3" Color="{DynamicResource GuideGlowColor}" />
+                                <GradientStop Offset="1" Color="Transparent" />
+                            </RadialGradientBrush>
+                        </Border.Background>
+                    </Border>
+                    <Button x:Name="TabletGuideButton" Classes="brand-info" HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Padding="0" BorderThickness="0"
+                            Background="Transparent" Cursor="Hand" Click="OnTabletGuideClicked"
+                            ToolTip.Tip="Guida rapida, informazioni e crediti di ArtUro"
+                            AutomationProperties.Name="Guida rapida, informazioni e crediti di ArtUro">
+                        <controls:BrandLogoImage x:Name="TabletGuideLogo" />
+                    </Button>
+                </Grid>
+            </ContentControl>
+            <ComboBox x:Name="LeftSelector" Grid.Column="1" HorizontalAlignment="Stretch" AutomationProperties.Name="Sezione a sinistra" />
+            <ContentControl x:Name="ShellLayoutSlot" Grid.Column="2" VerticalAlignment="Center">
+                <StackPanel x:Name="TabletLayoutButtons" Orientation="Horizontal" Spacing="4">
+                    <RadioButton x:Name="TabletLeftOnlyButton" Classes="tablet-layout-button"
+                                 AutomationProperties.Name="Solo sinistra" ToolTip.Tip="Pannello sinistro a tutta larghezza">
+                        <TextBlock Classes="icon-glyph" Text="◧" FontWeight="Bold" />
+                    </RadioButton>
+                    <RadioButton x:Name="TabletSplitButton" Classes="tablet-layout-button"
+                                 AutomationProperties.Name="Vista divisa" ToolTip.Tip="Mostra entrambi i pannelli">
+                        <TextBlock Classes="icon-glyph" Text="◫" FontWeight="Bold" />
+                    </RadioButton>
+                    <RadioButton x:Name="TabletRightOnlyButton" Classes="tablet-layout-button"
+                                 AutomationProperties.Name="Solo destra" ToolTip.Tip="Pannello destro a tutta larghezza">
+                        <TextBlock Classes="icon-glyph" Text="◨" FontWeight="Bold" />
+                    </RadioButton>
+                </StackPanel>
+            </ContentControl>
+            <ComboBox x:Name="RightSelector" Grid.Column="3" HorizontalAlignment="Stretch" AutomationProperties.Name="Sezione a destra" />
+            <StackPanel x:Name="PhoneBrand" Grid.Column="1" Grid.ColumnSpan="3" Orientation="Horizontal" Spacing="7" VerticalAlignment="Center" IsVisible="False">
+                <controls:BrandLogoImage x:Name="PhoneBrandLogo" Width="28" Height="28" />
+                <TextBlock Text="ArtUro" FontFamily="{DynamicResource EditorialSerif}" FontSize="22" Foreground="{DynamicResource VermilionBrush}" VerticalAlignment="Center" />
+            </StackPanel>
+            <ContentControl x:Name="ShellSettingsSlot" Grid.Column="4" VerticalAlignment="Center">
+                <Button x:Name="OpenSettingsButton" Classes="mobile-header-action" Click="OnToolbarSettingsClicked" ToolTip.Tip="Preferenze e fonti" AutomationProperties.Name="Preferenze e fonti"><Viewbox x:Name="SettingsGearIcon"><Canvas Width="24" Height="24"><Path Classes="mobile-header-glyph" Data="M9.671,4.136 a2.34,2.34 0 0 1 4.659,0 a2.34,2.34 0 0 0 3.319,1.915 a2.34,2.34 0 0 1 2.33,4.033 a2.34,2.34 0 0 0 0,3.831 a2.34,2.34 0 0 1 -2.33,4.033 a2.34,2.34 0 0 0 -3.319,1.915 a2.34,2.34 0 0 1 -4.659,0 a2.34,2.34 0 0 0 -3.32,-1.915 a2.34,2.34 0 0 1 -2.33,-4.033 a2.34,2.34 0 0 0 0,-3.831 A2.34,2.34 0 0 1 6.35,6.051 a2.34,2.34 0 0 0 3.319,-1.915 M15,12 A3,3 0 1 1 9,12 A3,3 0 1 1 15,12" /></Canvas></Viewbox></Button>
+            </ContentControl>
+        </Grid>
+        <Grid x:Name="PagesHost" Grid.Row="1" ColumnDefinitions="*,0,0" ClipToBounds="True">
+            <Grid x:Name="LeftPaneHost" RowDefinitions="Auto,*" Background="{DynamicResource PaperBrush}" ClipToBounds="True">
+                <Button x:Name="ReturnToSource" IsVisible="False" Classes="editorial-link" Margin="8,2" HorizontalAlignment="Left" />
+            </Grid>
+            <GridSplitter x:Name="PaneDivider" Grid.Column="1" IsVisible="False" HorizontalAlignment="Stretch"
+                          ResizeDirection="Columns" ResizeBehavior="PreviousAndNext" Background="{DynamicResource BorderSubtleBrush}"
+                          Focusable="True" KeyboardIncrement="24" AutomationProperties.Name="Regola la larghezza dei pannelli"
+                          ToolTip.Tip="Trascina per regolare i pannelli. Doppio tocco o Invio per dividerli a metà.">
+                <GridSplitter.ContextMenu><ContextMenu><MenuItem Header="Due pannelli uguali" Click="OnBalancePanes" /></ContextMenu></GridSplitter.ContextMenu>
+            </GridSplitter>
+            <Grid x:Name="RightPaneHost" Grid.Column="2" RowDefinitions="Auto,*" IsVisible="False"
+                  Background="{DynamicResource PaperBrush}" ClipToBounds="True">
+                <Button x:Name="RightReturnToSource" IsVisible="False" Classes="editorial-link" Margin="8,2" HorizontalAlignment="Left" />
+            </Grid>
+        </Grid>
+
+        <!-- 2. Barra di Navigazione Inferiore Mobile (Bottom Navigation Bar) -->
+        <Border x:Name="PhoneNavigation" Grid.Row="2" Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="0,1,0,0" Padding="2,4" ZIndex="20">
+            <Grid ColumnDefinitions="*,*,*,*,*">
+                <!-- Scheda Ricerca -->
+                <Button Grid.Column="0" x:Name="TabSearchButton" Classes="mobile-nav-active"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="0,4"
+                        Margin="2,0" Click="OnTabSearchClicked">
+                    <StackPanel Spacing="1" HorizontalAlignment="Center">
+                        <PathIcon HorizontalAlignment="Center" Data="M10,2 A8,8 0 1 0 10,18 A8,8 0 0 0 10,2 M10,4 A6,6 0 1 1 10,16 A6,6 0 0 1 10,4 M16,15 L23,22 L21,24 L14,17 Z" />
+                        <TextBlock Text="Ricerca" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+
+                <!-- Scheda Percorsi -->
+                <Button Grid.Column="1" x:Name="TabPathsButton" Classes="mobile-nav-inactive"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="0,4"
+                        Margin="2,0" Click="OnTabPathsClicked">
+                    <StackPanel Spacing="1" HorizontalAlignment="Center">
+                        <PathIcon HorizontalAlignment="Center" Data="M12,0 A12,12 0 1 0 12,24 A12,12 0 0 0 12,0 M12,2 A10,10 0 1 1 12,22 A10,10 0 0 1 12,2 M17,6 L14,14 L6,18 L10,10 Z" />
+                        <TextBlock Text="Percorsi" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+
+                <!-- Scheda Biblioteca -->
+                <Button Grid.Column="2" x:Name="TabLibraryButton" Classes="mobile-nav-inactive"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="0,4"
+                        Margin="2,0" Click="OnTabLibraryClicked">
+                    <StackPanel Spacing="1" HorizontalAlignment="Center">
+                        <PathIcon HorizontalAlignment="Center" Data="M2,3 L10,3 L12,5 L14,3 L22,3 L22,21 L14,21 L12,23 L10,21 L2,21 Z M4,5 L4,19 L10,19 L11,20 L11,7 L9,5 Z M13,7 L13,20 L14,19 L20,19 L20,5 L15,5 Z" />
+                        <TextBlock Text="Biblioteca" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+
+                <!-- Scheda Raccolta -->
+                <Button Grid.Column="3" x:Name="TabCollectionButton" Classes="mobile-nav-inactive"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="0,4"
+                        Margin="2,0" Click="OnTabCollectionClicked">
+                    <StackPanel Spacing="1" HorizontalAlignment="Center">
+                        <PathIcon HorizontalAlignment="Center" Data="M1,2 L23,2 L23,22 L1,22 Z M3,4 L3,20 L21,20 L21,4 Z M5,18 L10,11 L14,15 L17,10 L20,18 Z M6,6 L9,6 L9,9 L6,9 Z" />
+                        <TextBlock Text="Raccolta" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+
+                <Button Grid.Column="4" x:Name="TabNotebookButton" Classes="mobile-nav-inactive"
+                        HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Padding="0,4" Margin="2,0" Click="OnTabNotebookClicked">
+                    <StackPanel Spacing="1" HorizontalAlignment="Center">
+                        <PathIcon HorizontalAlignment="Center" Data="M3,17 L16,4 L20,8 L7,21 L2,22 Z M17,3 L20,0 L24,4 L21,7 Z" />
+                        <TextBlock Text="Note" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                    </StackPanel>
+                </Button>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>

@@ -1,0 +1,11 @@
+* text=auto
+*.cs text eol=crlf
+*.csproj text eol=crlf
+*.manifest text eol=crlf
+*.config text eol=crlf
+*.md text eol=lf
+
+# Preserve upstream legal texts exactly, including their original whitespace.
+LICENSE -text
+LICENSES/** -text whitespace=-blank-at-eol,-blank-at-eof
+

@@ -1,0 +1,31 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="AtelierIndexDesktop.Collection.UI.CollectionImageNoteWindow"
+        Title="Nota sull’opera — ArtUro" Width="560" Height="470" MinWidth="300" MinHeight="320"
+        WindowStartupLocation="CenterOwner" Background="{DynamicResource PaperBrush}" Foreground="{DynamicResource InkBrush}">
+    <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="22,18">
+        <TextBlock Text="Blocco Note" FontFamily="Georgia" FontSize="21" Margin="0,0,0,14" />
+        <Border Grid.Row="1" Padding="10" CornerRadius="5" Background="{DynamicResource CardBrush}" BorderBrush="{DynamicResource BorderSubtleBrush}" BorderThickness="1" Margin="0,0,0,14">
+            <Grid ColumnDefinitions="48,*">
+                <Image x:Name="ArtworkThumbnail" Width="42" Height="54" Stretch="Uniform" />
+                <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="10,0,0,0" Spacing="3">
+                    <TextBlock x:Name="ArtworkTitle" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                    <TextBlock x:Name="ArtworkArtist" Foreground="{DynamicResource TextMutedBrush}" FontSize="12" TextTrimming="CharacterEllipsis" />
+                    <TextBlock Text="Nota collegata a questa immagine" Foreground="{DynamicResource TextMutedBrush}" FontSize="10" />
+                </StackPanel>
+            </Grid>
+        </Border>
+        <TextBox x:Name="NoteTextBox" Grid.Row="2" AcceptsReturn="True" TextWrapping="Wrap" VerticalContentAlignment="Top"
+                 ScrollViewer.VerticalScrollBarVisibility="Auto" Watermark="Scrivi una nota sull’opera…" Padding="12" FontSize="14"
+                 AutomationProperties.Name="Nota sull’opera" />
+        <Grid Grid.Row="3" RowDefinitions="Auto,Auto" Margin="0,12,0,0">
+            <TextBlock x:Name="NoteStatus" Text="La nota sarà disponibile anche nel Blocco Note e nella scheda dell’opera." FontSize="11"
+                       Foreground="{DynamicResource TextMutedBrush}" TextWrapping="Wrap" Margin="0,0,0,10" />
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+                <Button x:Name="DiscardNoteButton" Content="Scarta" Classes="secondary" Padding="10,6" FontSize="12" IsVisible="False" Click="OnDiscardClicked" />
+                <Button x:Name="CloseNoteButton" Content="Chiudi" Classes="secondary" Padding="10,6" FontSize="12" Click="OnCloseClicked" />
+                <Button x:Name="SaveNoteButton" Content="Salva nota" Classes="vermilion" Padding="10,6" FontSize="12" Click="OnSaveClicked" ToolTip.Tip="Salva la nota (Ctrl+Invio)" />
+            </StackPanel>
+        </Grid>
+    </Grid>
+</Window>
