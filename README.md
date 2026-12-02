@@ -6,14 +6,14 @@ ArtUro cerca opere d’arte nei cataloghi online e ti permette di salvare le imm
 
 | Piattaforma | Download | Avvio |
 | --- | --- | --- |
-| Windows 64 bit | **[Scarica installer (.exe)](https://github.com/ilankilank/ArtUro/releases/download/v2.8.0-beta.1/ArtUro-2.8.0-beta.1-win-x64-Setup.exe)** · [ZIP portatile](https://github.com/ilankilank/ArtUro/releases/download/v2.8.0-beta.1/ArtUro-2.8.0-beta.1-win-x64.zip) | Avvia il setup e cerca ArtUro nel menu Start. Per lo ZIP, estrai tutti i file e avvia `ArtUro.exe`. |
+| Windows 64 bit | **[Scarica installer (.exe)](https://github.com/ilankilank/ArtUro/releases/download/v2.8.0-beta.1/ArtUro-2.8.0-beta.1-win-x64-Setup-r2.exe)** · [ZIP portatile](https://github.com/ilankilank/ArtUro/releases/download/v2.8.0-beta.1/ArtUro-2.8.0-beta.1-win-x64.zip) | Avvia il setup, scegli la cartella e i collegamenti. Per lo ZIP, estrai tutti i file e avvia `ArtUro.exe`. |
 | Mac con chip Apple (serie M) | [Scarica ZIP per Apple Silicon](https://github.com/ilankilank/ArtUro/releases/download/v2.8.0-beta.1/ArtUro-2.8.0-beta.1-osx-arm64-unsigned.zip) | Estrai lo ZIP e apri `ArtUro-osx-arm64.app`. |
 | Mac con processore Intel | [Scarica ZIP per Intel](https://github.com/ilankilank/ArtUro/releases/download/v2.8.0-beta.1/ArtUro-2.8.0-beta.1-osx-x64-unsigned.zip) | Estrai lo ZIP e apri `ArtUro-osx-x64.app`. |
 | Linux 64 bit (Intel/AMD) | [Scarica archivio portatile (.tar.gz)](https://github.com/ilankilank/ArtUro/releases/download/v2.8.0-beta.1/ArtUro-2.8.0-beta.1-linux-x64.tar.gz) | Estrai l’archivio ed esegui `./arturo.sh` dalla cartella estratta. |
 
 La versione disponibile è la **2.8.0-beta.1**. I pacchetti macOS sono **sperimentali**, senza firma Developer ID e senza notarizzazione. Il collaudo di avvio su Mac è ancora in corso.
 
-Il setup Windows installa ArtUro per l’utente corrente e lascia raccolta, note e impostazioni al loro posto durante la disinstallazione. Il file è senza firma digitale e Windows può mostrare un avviso SmartScreen.
+Il setup Windows propone `%LOCALAPPDATA%\Programs\ArtUro` alla prima installazione e ricorda la cartella scelta. Puoi decidere se creare un collegamento sul desktop, nel menu Start o in entrambi. Immagini scaricate, note e impostazioni restano disponibili dopo aggiornamenti e disinstallazione. Il setup è senza firma digitale e Windows può mostrare un avviso SmartScreen.
 
 Il pacchetto Linux include .NET ed è stato collaudato su Ubuntu 24.04.5 LTS in WSL 2 con un display X11 virtuale. [Guida e dipendenze per Linux](tools/linux/LINUX.md)
 
