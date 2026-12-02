@@ -1,6 +1,6 @@
 # ArtUro
 
-ArtUro cerca opere d’arte nei cataloghi online e ti permette di salvare le immagini nella tua raccolta locale, organizzarle e aggiungere note. Questa edizione usa Avalonia per Windows e macOS.
+ArtUro cerca opere d’arte nei cataloghi online e ti permette di salvare le immagini nella tua raccolta locale, organizzarle e aggiungere note. Questa edizione usa Avalonia per Windows, macOS e Linux.
 
 ## Scarica ArtUro
 
@@ -9,10 +9,13 @@ ArtUro cerca opere d’arte nei cataloghi online e ti permette di salvare le imm
 | Windows 64 bit | **[Scarica installer (.exe)](https://github.com/ilankilank/ArtUro/releases/download/v2.8.0-beta.1/ArtUro-2.8.0-beta.1-win-x64-Setup.exe)** · [ZIP portatile](https://github.com/ilankilank/ArtUro/releases/download/v2.8.0-beta.1/ArtUro-2.8.0-beta.1-win-x64.zip) | Avvia il setup e cerca ArtUro nel menu Start. Per lo ZIP, estrai tutti i file e avvia `ArtUro.exe`. |
 | Mac con chip Apple (serie M) | [Scarica ZIP per Apple Silicon](https://github.com/ilankilank/ArtUro/releases/download/v2.8.0-beta.1/ArtUro-2.8.0-beta.1-osx-arm64-unsigned.zip) | Estrai lo ZIP e apri `ArtUro-osx-arm64.app`. |
 | Mac con processore Intel | [Scarica ZIP per Intel](https://github.com/ilankilank/ArtUro/releases/download/v2.8.0-beta.1/ArtUro-2.8.0-beta.1-osx-x64-unsigned.zip) | Estrai lo ZIP e apri `ArtUro-osx-x64.app`. |
+| Linux 64 bit (Intel/AMD) | [Scarica archivio portatile (.tar.gz)](https://github.com/ilankilank/ArtUro/releases/download/v2.8.0-beta.1/ArtUro-2.8.0-beta.1-linux-x64.tar.gz) | Estrai l’archivio ed esegui `./arturo.sh` dalla cartella estratta. |
 
 La versione disponibile è la **2.8.0-beta.1**. I pacchetti macOS sono **sperimentali**, senza firma Developer ID e senza notarizzazione. Il collaudo di avvio su Mac è ancora in corso.
 
 Il setup Windows installa ArtUro per l’utente corrente e lascia raccolta, note e impostazioni al loro posto durante la disinstallazione. Il file è senza firma digitale e Windows può mostrare un avviso SmartScreen.
+
+Il pacchetto Linux include .NET ed è stato collaudato su Ubuntu 24.04.5 LTS in WSL 2 con un display X11 virtuale. [Guida e dipendenze per Linux](tools/linux/LINUX.md)
 
 Le note di versione, l’archivio dei sorgenti e i checksum sono disponibili nella [pagina della release](https://github.com/ilankilank/ArtUro/releases/tag/v2.8.0-beta.1).
 
@@ -25,6 +28,8 @@ dotnet build ArtUro.Mac/ArtUro.Mac.csproj -c Release
 ```
 
 Per produrre i pacchetti usa `tools/Publish-WindowsBeta.ps1` su Windows oppure `ArtUro.Mac/Publish-Mac.ps1` con PowerShell e Python 3.
+
+Per compilare i binari Linux x64, esegui `dotnet publish ArtUro.Mac/ArtUro.Mac.csproj -c Release -r linux-x64 --self-contained true`. Il launcher, la guida inclusa e lo script Python che imposta i permessi nell’archivio sono in [tools/linux](tools/linux).
 
 Per ricostruire il setup della beta, salva lo ZIP Windows nella radice del repository ed estrai NSIS in `nsis-3.13`. Il comando richiede Python 3.11 o successivo e verifica lo SHA-256 dello ZIP prima di compilare. [NSIS 3.13](https://sourceforge.net/projects/nsis/files/NSIS%203/3.13/)
 
