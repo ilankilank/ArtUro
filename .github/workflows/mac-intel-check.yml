@@ -12,6 +12,12 @@ jobs:
     runs-on: macos-15-intel
     timeout-minutes: 12
     steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.402'
       - name: Verifica firma e ricrea il bundle
         shell: bash
         run: |
@@ -40,9 +46,29 @@ jobs:
           cat "$reports/gatekeeper-original.txt"
           set -e
 
-          while IFS= read -r -d '' lib; do
-            codesign --force --sign - --timestamp=none "$lib"
-          done < <(find "$app/Contents/MacOS" -type f -name '*.dylib' -print0)
+          # Keep managed assemblies and application data with the .NET runtime.
+          # Sign Mach-O libraries in Frameworks and make them accessible to the runtime via relative links.
+          payload="$app/Contents/Resources/Runtime"
+          frameworks="$app/Contents/Frameworks"
+          mv "$app/Contents/MacOS" "$payload"
+          mkdir "$app/Contents/MacOS" "$frameworks"
+          rm "$payload/ArtUro"
+          for lib in "$payload"/*.dylib; do
+            name="$(basename "$lib")"
+            mv "$lib" "$frameworks/$name"
+            codesign --force --sign - --timestamp=none "$frameworks/$name"
+            ln -s "../../Frameworks/$name" "$lib"
+          done
+          # Use the .NET SDK to bind a fresh macOS apphost to the relocated managed entry point.
+          host_package=microsoft.netcore.app.host.osx-x64.10.0.13.nupkg
+          curl --fail --location --silent --show-error --retry 2 --max-time 100 --output "$host_package" \
+            "https://api.nuget.org/v3-flatcontainer/microsoft.netcore.app.host.osx-x64/10.0.13/$host_package"
+          printf '%s  %s\n' 21c9c72991627ef0661d1d457e1021df906319b64b4b6d24b9562e4198933df3 "$host_package" | shasum -a 256 -c
+          unzip -p "$host_package" runtimes/osx-x64/native/apphost >mac-apphost
+          dotnet msbuild "$GITHUB_WORKSPACE/ArtUro.Mac/Create-BundleAppHost.proj" -t:Create -nologo -v:minimal \
+            "-p:Template=$work/mac-apphost" "-p:Launcher=$work/$app/Contents/MacOS/ArtUro" \
+            "-p:ManagedAssembly=$work/$payload/ArtUro.dll"
+          chmod 755 "$app/Contents/MacOS/ArtUro"
           codesign --force --sign - --timestamp=none "$app"
           codesign --verify --deep --strict --verbose=4 "$app"
           candidate="$RUNNER_TEMP/ArtUro-2.8.0-beta.1-osx-x64-adhoc-test.zip"
