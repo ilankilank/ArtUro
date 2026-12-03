@@ -1,0 +1,61 @@
+name: Verifica ArtUro su macOS Tahoe Intel
+
+on:
+  push:
+    branches: [codex/mac-intel-tahoe-check-20261203]
+
+permissions: {}
+
+jobs:
+  verify:
+    runs-on: macos-26-intel
+    timeout-minutes: 8
+    steps:
+      - name: Verifica lo ZIP della release e la firma del bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          sw_vers
+          test "$(uname -m)" = x86_64
+          test "$(sw_vers -productVersion | cut -d. -f1)" = 26
+          work="$RUNNER_TEMP/arturo-tahoe-check"
+          mkdir "$work"
+          cd "$work"
+          zip=ArtUro-2.8.0-beta.1-osx-x64-r2-adhoc.zip
+          curl --fail --location --silent --show-error --retry 2 --max-time 100 \
+            --output "$zip" "https://github.com/ilankilank/ArtUro/releases/download/v2.8.0-beta.1/$zip"
+          printf '%s  %s\n' efe8f214616dae4ee1f0aaa229d0c13ac8b88e92ea67db14dc79e560c16d67ef "$zip" | shasum -a 256 -c
+          ditto -x -k "$zip" "$work"
+          app=ArtUro-osx-x64.app
+          codesign --verify --deep --strict --verbose=4 "$app"
+          spctl --status || true
+          syspolicy_check distribution "$app" || echo "Controllo distribuzione, esito $?"
+      - name: Avvia ArtUro e verifica raccolta e finestra
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - "$RUNNER_TEMP/arturo-tahoe-check" <<'PY'
+          import json, os, pathlib, subprocess, sys
+
+          work = pathlib.Path(sys.argv[1])
+          app = work / "ArtUro-osx-x64.app"
+          self_report = work / "self-test.json"
+          startup_report = work / "startup-smoke.json"
+          subprocess.run(
+              [app / "Contents" / "MacOS" / "ArtUro", f"--self-test={self_report}"],
+              env=dict(os.environ, ARTURO_TEST_DATA_DIRECTORY=str(work / "self-test-profile")),
+              cwd=work, check=True, timeout=60,
+          )
+          result = json.loads(self_report.read_text())
+          print(result)
+          assert result["ok"] and result["collectionDbOk"] and result["cryptoOk"]
+          subprocess.run(
+              ["/usr/bin/open", "-n", "-W", "--env", f"ARTURO_TEST_DATA_DIRECTORY={work / 'startup-profile'}",
+               str(app), "--args", f"--startup-smoke={startup_report}"],
+              cwd=work, check=True, timeout=60,
+          )
+          result = json.loads(startup_report.read_text())
+          print(result)
+          assert result["ok"] and result["nativeWindow"] and result["visible"] and result["versionMatches"]
+          assert result["version"] == "2.8.0-beta.1"
+          PY
