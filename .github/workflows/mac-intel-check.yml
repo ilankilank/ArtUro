@@ -1,0 +1,107 @@
+name: Verifica pacchetto Mac Intel
+
+on:
+  push:
+    branches: [codex/mac-intel-check-20261203]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: macos-15-intel
+    timeout-minutes: 12
+    steps:
+      - name: Verifica firma e ricrea il bundle
+        shell: bash
+        run: |
+          set -euo pipefail
+          sw_vers
+          test "$(uname -m)" = x86_64
+          work="$RUNNER_TEMP/arturo-mac-check"
+          reports="$RUNNER_TEMP/arturo-mac-reports"
+          mkdir -p "$work/original" "$work/reopened" "$reports"
+          cd "$work"
+          original_zip=ArtUro-2.8.0-beta.1-osx-x64-unsigned.zip
+          curl --fail --location --silent --show-error --retry 2 --max-time 100 \
+            --output "$original_zip" \
+            "https://github.com/ilankilank/ArtUro/releases/download/v2.8.0-beta.1/$original_zip"
+          printf '%s  %s\n' 685aedc2385986a27b807e098159da90f3e1b7200da038f705c4c58f56d23615 "$original_zip" | shasum -a 256 -c
+          ditto -x -k "$original_zip" original
+          app=original/ArtUro-osx-x64.app
+          plutil -lint "$app/Contents/Info.plist"
+          file "$app/Contents/MacOS/ArtUro"
+          set +e
+          codesign --verify --deep --strict --verbose=4 "$app" >"$reports/codesign-original.txt" 2>&1
+          echo "codesign originale: $?"
+          cat "$reports/codesign-original.txt"
+          syspolicy_check distribution "$app" >"$reports/gatekeeper-original.txt" 2>&1
+          echo "syspolicy_check originale: $?"
+          cat "$reports/gatekeeper-original.txt"
+          set -e
+
+          while IFS= read -r -d '' lib; do
+            codesign --force --sign - --timestamp=none "$lib"
+          done < <(find "$app/Contents/MacOS" -type f -name '*.dylib' -print0)
+          codesign --force --sign - --timestamp=none "$app"
+          codesign --verify --deep --strict --verbose=4 "$app"
+          candidate="$RUNNER_TEMP/ArtUro-2.8.0-beta.1-osx-x64-adhoc-test.zip"
+          ditto -c -k --sequesterRsrc --keepParent "$app" "$candidate"
+          ditto -x -k "$candidate" reopened
+          app=reopened/ArtUro-osx-x64.app
+          codesign --verify --deep --strict --verbose=4 "$app" >"$reports/codesign-rebuilt.txt" 2>&1
+          cat "$reports/codesign-rebuilt.txt"
+          test -f "$app/Contents/_CodeSignature/CodeResources"
+          set +e
+          syspolicy_check distribution "$app" >"$reports/gatekeeper-rebuilt.txt" 2>&1
+          echo "syspolicy_check ricostruito: $?"
+          cat "$reports/gatekeeper-rebuilt.txt"
+          set -e
+          shasum -a 256 "$candidate" | tee "$reports/sha256.txt"
+      - name: Avvia la build appena estratta su Mac Intel
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$RUNNER_TEMP/arturo-mac-check"
+          reports="$RUNNER_TEMP/arturo-mac-reports"
+          python3 - "$work" "$reports" <<'PY'
+          import json, os, pathlib, subprocess, sys
+          work, reports = map(pathlib.Path, sys.argv[1:])
+          app = work / "reopened" / "ArtUro-osx-x64.app"
+          executable = app / "Contents" / "MacOS" / "ArtUro"
+          assert os.access(executable, os.X_OK)
+          for kind in ("self-test", "startup-smoke"):
+              env = dict(os.environ, ARTURO_TEST_DATA_DIRECTORY=str(work / (kind + "-profile")))
+              report = reports / (kind + ".json")
+              with (reports / (kind + ".log")).open("w") as log:
+                  try:
+                      result = subprocess.run([executable, f"--{kind}={report}"], env=env, cwd=work, stdout=log, stderr=subprocess.STDOUT, timeout=60)
+                  except subprocess.TimeoutExpired:
+                      print((reports / (kind + ".log")).read_text(errors="replace"))
+                      raise
+              if report.is_file():
+                  print(report.read_text())
+              if result.returncode:
+                  print((reports / (kind + ".log")).read_text(errors="replace"))
+                  raise SystemExit(result.returncode)
+              status = json.loads(report.read_text())
+              assert status["ok"]
+              if kind == "startup-smoke":
+                  assert status["nativeWindow"] and status["visible"] and status["versionMatches"]
+                  assert status["version"] == "2.8.0-beta.1"
+          PY
+      - name: Archivia gli esiti
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-intel-check-reports
+          path: ${{ runner.temp }}/arturo-mac-reports/
+          retention-days: 7
+      - name: Archivia il pacchetto verificato
+        uses: actions/upload-artifact@v4
+        with:
+          name: mac-intel-adhoc-test
+          path: ${{ runner.temp }}/ArtUro-2.8.0-beta.1-osx-x64-adhoc-test.zip
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
