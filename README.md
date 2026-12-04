@@ -6,7 +6,7 @@ Al motore di ricerca vengono affiancati un blocco note, una biblioteca di saggi 
 Questa edizione usa Avalonia per Windows, macOS e Linux.
 Ulteriori versioni mobile saranno disponibili in futuro, ottimizzate per tablet e smartphone.
 
-Lo spirito che anima questo progetto è la promozione libera della cultura, nella convinzione che un mondo educato sia un mondo più libero, consapevole, giusto.
+La volontà che anima questo progetto è la promozione libera della cultura, nella convinzione che un mondo educato sia un mondo più libero, consapevole, giusto.
 
 ## Scarica ArtUro
 
