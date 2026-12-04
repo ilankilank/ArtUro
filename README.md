@@ -1,6 +1,12 @@
 # ArtUro
 
-ArtUro cerca opere d’arte nei cataloghi online e ti permette di salvare le immagini nella tua raccolta locale, organizzarle e aggiungere note. Questa edizione usa Avalonia per Windows, macOS e Linux.
+ArtUro è un progetto open source atto a promuovere la divulgazione della storia dell'arte.
+Si tratta di una piattaforma multifunzione che si fonda su un motore di ricerca di immagini open di alta qualità, e permette di salvare, organizzare, ingrandire o commentare le immagini ricercate.
+Al motore di ricerca vengono affiancati un blocco note, una biblioteca di saggi brevi attualmente in corso di revisione ed una serie di percorsi tematici da cui partire.
+Questa edizione usa Avalonia per Windows, macOS e Linux.
+Ulteriori versioni mobile saranno disponibili in futuro, ottimizzate per tablet e smartphone.
+
+Lo spirito che anima questo progetto è la promozione libera della cultura, nella convinzione che un mondo educato sia un mondo più libero, consapevole, giusto.
 
 ## Scarica ArtUro
 
